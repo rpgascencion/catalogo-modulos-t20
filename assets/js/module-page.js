@@ -95,13 +95,7 @@
               <img class="reliquias-cover" src="${esc(mod.reliquiasArt.cover)}" alt="Capa de As Relíquias do Apocalipse" data-zoom-src="${esc(mod.reliquiasArt.cover)}" data-zoom-cap="As Relíquias do Apocalipse — Capa do Livro Básico" />
               <div class="reliquias-map-box">
                 <img class="reliquias-map" src="${esc(mod.reliquiasArt.map)}" alt="Mapa de Gudar" data-zoom-src="${esc(mod.reliquiasArt.map)}" data-zoom-cap="Mapa de Gudar — Clique fora para fechar" />
-                <div class="art-showcase-grid">
-                  ${mod.reliquiasArt.items.map(([src, label]) => `
-                    <div class="art-card">
-                      <img src="${esc(src)}" alt="${esc(label)}" data-zoom-src="${esc(src)}" data-zoom-cap="${esc(label)}" loading="lazy" />
-                      <span>${esc(label)}</span>
-                    </div>`).join("")}
-                </div>
+                <span style="font-size:12px;color:var(--text-muted);">Clique na capa ou no Mapa de Gudar para ampliar em tela cheia.</span>
               </div>
             </div>
           </section>` : ""}

@@ -1080,7 +1080,7 @@ table.t20-table tbody td {
 }
 .reliquias-map {
   width: 100%;
-  max-height: 290px;
+  max-height: 360px;
   object-fit: cover;
   border-radius: 4px;
   border: 1.5px solid var(--border-strong);
