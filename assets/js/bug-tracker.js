@@ -220,10 +220,28 @@
     });
   }
 
-  function isConfiguredAdminEmail(email) {
-    if (!email) return false;
-    const list = (cfg.adminEmails || []).map((e) => String(e).toLowerCase());
-    return list.includes(String(email).toLowerCase());
+  function normalizeUsername(raw) {
+    return String(raw || "")
+      .trim()
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9._-]+/g, "-")
+      .replace(/^[._-]+|[._-]+$/g, "");
+  }
+
+  function toInternalEmail(usernameOrEmail) {
+    const raw = String(usernameOrEmail || "").trim();
+    if (raw.includes("@")) return raw.toLowerCase();
+    const slug = normalizeUsername(raw);
+    return slug ? `${slug}@mesa.t20.app` : "";
+  }
+
+  function isConfiguredAdmin(usernameOrEmail) {
+    if (!usernameOrEmail) return false;
+    const targetEmail = toInternalEmail(usernameOrEmail);
+    const list = (cfg.adminUsernames || cfg.adminEmails || []).map((x) => toInternalEmail(x));
+    return list.includes(targetEmail);
   }
 
   async function sbFetch(path, opts = {}) {
@@ -246,17 +264,17 @@
 
   function translateAuthError(msg) {
     const m = String(msg || "").toLowerCase();
-    if (m.includes("invalid login credentials")) return "E-mail ou senha incorretos.";
-    if (m.includes("already registered")) return "Este e-mail já possui uma conta cadastrada.";
+    if (m.includes("invalid login credentials")) return "Usuário ou senha incorretos.";
+    if (m.includes("already registered")) return "Este nome de usuário já está em uso. Escolha outro.";
     if (m.includes("password should be at least")) return "A senha precisa ter pelo menos 6 caracteres.";
-    if (m.includes("email not confirmed")) return "Confirme seu e-mail pelo link enviado antes de entrar (ou desative a confirmação no painel do Supabase).";
-    if (m.includes("invalid email")) return "Informe um endereço de e-mail válido.";
+    if (m.includes("email not confirmed")) return "No painel do Supabase, desmarque 'Confirm email' em Authentication → Providers → Email para permitir login sem e-mail.";
+    if (m.includes("invalid email")) return "Nome de usuário inválido. Use letras, números, ponto, traço ou underline.";
     return msg || "Não foi possível concluir a autenticação.";
   }
 
   async function checkAdminRemote(user) {
     if (!IS_SUPABASE || !user || !user.accessToken) return false;
-    if (isConfiguredAdminEmail(user.email)) return true;
+    if (isConfiguredAdmin(user.email)) return true;
     try {
       const rows = await sbFetch(`/rest/v1/admin_users?select=email&limit=1`, { token: user.accessToken });
       return Array.isArray(rows) && rows.length > 0;
@@ -320,6 +338,21 @@
   }
 
   function seedDemoData() {
+    // Pré-cria conta de Admin local "rpgascencion" (senha demo: tormenta20) no modo demonstração
+    const users = JSON.parse(localStorage.getItem(DEMO_USERS_KEY) || "[]");
+    const adminEmail = toInternalEmail("rpgascencion");
+    if (!users.some((u) => u.email === adminEmail)) {
+      users.unshift({
+        id: "local-admin-rpgascencion",
+        username: "rpgascencion",
+        email: adminEmail,
+        name: "rpgascencion",
+        password: "tormenta20",
+        isAdmin: true
+      });
+      localStorage.setItem(DEMO_USERS_KEY, JSON.stringify(users));
+    }
+
     if (localStorage.getItem(DEMO_BUGS_KEY) !== null) return;
     const sample = [
       {
@@ -331,7 +364,7 @@
         severity: "medio",
         status: "aberto",
         title: "[Exemplo] Como funciona o reporte de erros com prints",
-        description: "Este é um registro de exemplo do Modo Demonstração Local.\n\n1. Crie sua conta clicando em 'Entrar / Registrar' no topo.\n2. Publique um erro escolhendo o módulo, gravidade e anexando até 4 prints.\n3. Quando você preencher a URL e a chave do Supabase em assets/js/supabase-config.js, todos os jogadores passarão a ver e publicar no mesmo banco compartilhado.",
+        description: "Este é um registro de exemplo do Modo Demonstração Local.\n\n1. Clique em 'Entrar' (conta admin local: usuário rpgascencion / senha tormenta20) ou crie qualquer usuário sem precisar de e-mail.\n2. Publique um erro escolhendo o módulo, gravidade e anexando até 4 prints.\n3. Quando conectar seu Supabase em assets/js/supabase-config.js, basta clicar em 'Criar Conta' com o usuário rpgascencion e escolher sua senha definitiva — ela já entra como Mestre (Admin) automaticamente.",
         images: [],
         created_at: new Date().toISOString()
       }
@@ -340,11 +373,11 @@
     localStorage.setItem(DEMO_COMMENTS_KEY, JSON.stringify([]));
   }
 
-  async function signUp(name, email, password) {
-    const cleanName = name.trim();
-    const cleanEmail = email.trim().toLowerCase();
-    if (cleanName.length < 2) throw new Error("Informe um nome ou apelido com pelo menos 2 letras.");
-    if (!cleanEmail.includes("@")) throw new Error("Informe um e-mail válido.");
+  async function signUp(username, password) {
+    const display = String(username || "").trim();
+    const slug = normalizeUsername(display);
+    const internalEmail = toInternalEmail(display);
+    if (slug.length < 3) throw new Error("Escolha um usuário com pelo menos 3 letras ou números.");
     if (password.length < 6) throw new Error("A senha precisa ter pelo menos 6 caracteres.");
 
     if (IS_SUPABASE) {
@@ -353,16 +386,16 @@
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            email: cleanEmail,
+            email: internalEmail,
             password,
-            data: { display_name: cleanName }
+            data: { display_name: display, username: slug }
           })
         });
         if (data && data.access_token && data.user) {
           currentUser = {
             id: data.user.id,
             email: data.user.email,
-            name: (data.user.user_metadata && data.user.user_metadata.display_name) || cleanName,
+            name: (data.user.user_metadata && data.user.user_metadata.display_name) || display,
             accessToken: data.access_token,
             refreshToken: data.refresh_token,
             expiresAt: Math.floor(Date.now() / 1000) + (data.expires_in || 3600),
@@ -379,38 +412,41 @@
       }
     } else {
       const users = JSON.parse(localStorage.getItem(DEMO_USERS_KEY) || "[]");
-      if (users.some((u) => u.email === cleanEmail)) {
-        throw new Error("Este e-mail já está cadastrado no modo local.");
+      if (users.some((u) => u.email === internalEmail)) {
+        throw new Error("Este nome de usuário já está cadastrado. Escolha outro ou faça login.");
       }
+      const isAdmin = isConfiguredAdmin(internalEmail);
       const u = {
         id: "local-" + Date.now(),
-        email: cleanEmail,
-        name: cleanName,
+        username: slug,
+        email: internalEmail,
+        name: display,
         password,
-        isAdmin: true
+        isAdmin
       };
       users.push(u);
       localStorage.setItem(DEMO_USERS_KEY, JSON.stringify(users));
-      currentUser = { id: u.id, email: u.email, name: u.name, isAdmin: true };
+      currentUser = { id: u.id, email: u.email, name: u.name, isAdmin };
       localStorage.setItem(DEMO_SESSION_KEY, JSON.stringify(currentUser));
       notifyAuth();
       return { needsConfirmation: false };
     }
   }
 
-  async function signIn(email, password) {
-    const cleanEmail = email.trim().toLowerCase();
+  async function signIn(username, password) {
+    const internalEmail = toInternalEmail(username);
+    if (!internalEmail) throw new Error("Informe seu nome de usuário.");
     if (IS_SUPABASE) {
       try {
         const data = await sbFetch("/auth/v1/token?grant_type=password", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: cleanEmail, password })
+          body: JSON.stringify({ email: internalEmail, password })
         });
         currentUser = {
           id: data.user.id,
           email: data.user.email,
-          name: (data.user.user_metadata && data.user.user_metadata.display_name) || cleanEmail.split("@")[0],
+          name: (data.user.user_metadata && data.user.user_metadata.display_name) || String(username).trim(),
           accessToken: data.access_token,
           refreshToken: data.refresh_token,
           expiresAt: Math.floor(Date.now() / 1000) + (data.expires_in || 3600),
@@ -424,9 +460,9 @@
       }
     } else {
       const users = JSON.parse(localStorage.getItem(DEMO_USERS_KEY) || "[]");
-      const found = users.find((u) => u.email === cleanEmail && u.password === password);
-      if (!found) throw new Error("E-mail ou senha incorretos.");
-      currentUser = { id: found.id, email: found.email, name: found.name, isAdmin: true };
+      const found = users.find((u) => u.email === internalEmail && u.password === password);
+      if (!found) throw new Error("Usuário ou senha incorretos.");
+      currentUser = { id: found.id, email: found.email, name: found.name, isAdmin: Boolean(found.isAdmin) };
       localStorage.setItem(DEMO_SESSION_KEY, JSON.stringify(currentUser));
       notifyAuth();
     }
@@ -602,7 +638,7 @@
         <div class="modal-head">
           <div>
             <h2 id="auth-modal-title">Entrar na Conta</h2>
-            <div class="modal-sub">${IS_SUPABASE ? "Autenticação via Supabase" : "Modo Demonstração Local (salvo neste navegador)"}</div>
+            <div class="modal-sub">${IS_SUPABASE ? "Login simples · sem precisar de e-mail" : "Modo Demonstração Local · sem precisar de e-mail"}</div>
           </div>
           <button type="button" class="modal-close" id="auth-close">Fechar ✕</button>
         </div>
@@ -612,18 +648,18 @@
         </div>
         <form id="auth-form" class="modal-body" novalidate>
           <div id="auth-msg" class="form-msg hidden"></div>
-          <div id="auth-name-wrap" class="field-group hidden">
-            <label for="auth-name">Nome ou Apelido (como aparece nos reportes)</label>
-            <input id="auth-name" type="text" class="t20-input" placeholder="Ex.: Mestre Rafael" autocomplete="nickname" />
-          </div>
           <div class="field-group">
-            <label for="auth-email">E-mail</label>
-            <input id="auth-email" type="email" class="t20-input" placeholder="voce@exemplo.com" autocomplete="email" required />
+            <label for="auth-user">Usuário (ou apelido)</label>
+            <input id="auth-user" type="text" class="t20-input" placeholder="Ex.: rpgascencion ou joao_t20" autocomplete="username" required />
           </div>
           <div class="field-group">
             <label for="auth-pass">Senha (mínimo 6 caracteres)</label>
             <input id="auth-pass" type="password" class="t20-input" placeholder="••••••" autocomplete="current-password" required />
           </div>
+          ${!IS_SUPABASE ? `
+            <div style="font-size:12px;color:var(--text-muted);line-height:1.45;padding:7px 10px;border:1px dashed var(--border-soft);border-radius:3px;background:var(--bg-row-a);">
+              <strong>Conta Admin de teste (modo local):</strong> usuário <code>rpgascencion</code> · senha <code>tormenta20</code>
+            </div>` : ""}
           <button id="auth-submit" type="submit" class="btn-t20" style="width:100%;">Entrar</button>
         </form>
       </div>
@@ -631,7 +667,6 @@
     document.body.appendChild(authDialog);
 
     const msgEl = authDialog.querySelector("#auth-msg");
-    const nameWrap = authDialog.querySelector("#auth-name-wrap");
     const submitBtn = authDialog.querySelector("#auth-submit");
     const titleEl = authDialog.querySelector("#auth-modal-title");
     const passEl = authDialog.querySelector("#auth-pass");
@@ -643,12 +678,10 @@
         b.setAttribute("aria-selected", b.dataset.authTab === mode ? "true" : "false")
       );
       if (mode === "register") {
-        nameWrap.classList.remove("hidden");
         titleEl.textContent = "Criar Conta";
         submitBtn.textContent = "Criar Conta e Entrar";
         passEl.autocomplete = "new-password";
       } else {
-        nameWrap.classList.add("hidden");
         titleEl.textContent = "Entrar na Conta";
         submitBtn.textContent = "Entrar";
         passEl.autocomplete = "current-password";
@@ -664,8 +697,7 @@
     authDialog.querySelector("#auth-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       msgEl.classList.add("hidden");
-      const name = authDialog.querySelector("#auth-name").value;
-      const email = authDialog.querySelector("#auth-email").value;
+      const username = authDialog.querySelector("#auth-user").value;
       const pass = authDialog.querySelector("#auth-pass").value;
 
       submitBtn.disabled = true;
@@ -673,18 +705,18 @@
       submitBtn.textContent = "Aguarde...";
       try {
         if (authMode === "register") {
-          const res = await signUp(name, email, pass);
+          const res = await signUp(username, pass);
           if (res.needsConfirmation) {
-            msgEl.className = "form-msg success";
-            msgEl.textContent = "Conta criada! Verifique seu e-mail para confirmar o cadastro e depois faça login.";
+            msgEl.className = "form-msg error";
+            msgEl.textContent = "Para cadastrar sem e-mail, desmarque 'Confirm email' em Authentication → Providers → Email no painel do Supabase.";
             msgEl.classList.remove("hidden");
           } else {
-            showToast("Conta criada com sucesso!");
+            showToast(currentUser && currentUser.isAdmin ? "Conta de Mestre (Admin) criada!" : "Conta criada com sucesso!");
             authDialog.close();
           }
         } else {
-          await signIn(email, pass);
-          showToast("Login efetuado!");
+          await signIn(username, pass);
+          showToast(currentUser && currentUser.isAdmin ? "Bem-vindo, Mestre!" : "Login efetuado!");
           authDialog.close();
         }
       } catch (err) {
