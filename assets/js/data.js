@@ -104,7 +104,7 @@ window.T20_DATA = {
       id: "importador-fichas-t20",
       title: "Importador de Fichas (T20)",
       shortTitle: "Importador de Fichas",
-      version: "0.6.9",
+      version: "0.6.10",
       status: "ativo",
       category: "automacao",
       style: "t20",
