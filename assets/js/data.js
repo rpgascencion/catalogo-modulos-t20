@@ -275,6 +275,45 @@ window.T20_DATA = {
       integrations: ["reliquias-do-apocalipse", "importador-fichas-t20", "origens-t20"]
     },
     {
+      id: "coracao-de-rubi-t20",
+      title: "Jornada Heroica: Coração de Rubi (T20)",
+      shortTitle: "Coração de Rubi",
+      version: "1.0.0",
+      status: "ativo",
+      category: "campanha",
+      style: "t20",
+      compat: "Foundry v13 – v14 (T20 1.5+)",
+      eyebrow: "Jornada Heroica Completa · Aventuras 1 a 6 · Tokens & Mapas",
+      summary: "Adaptação completa da Jornada Heroica: Coração de Rubi (2ª Edição — Jogo do Ano) para Foundry VTT: todas as 79 ameaças e NPCs das Aventuras 1 a 6, todos os 7 Perigos Complexos, 81 itens/armas/artefatos/poderes (incluindo as 28 propriedades das Armas de Rhond), 71 mapas táticos em .webp e tokens locais com molduras oficiais do Tormenta20.",
+      manifest: "https://raw.githubusercontent.com/rpgascencion/coracao-de-rubi-t20/main/module.json",
+      github: "https://github.com/rpgascencion/coracao-de-rubi-t20",
+      stats: "3 compêndios · 238 documentos · 71 mapas · 99 tokens oficiais T20",
+      kpis: [
+        { val: "86", label: "Ameaças & Perigos", sub: "79 criaturas Av. 1–6 + 7 Perigos Complexos" },
+        { val: "81", label: "Itens & Poderes", sub: "Armas, artefatos, parceiros e 28 prop. Rhond" },
+        { val: "71", label: "Mapas Táticos", sub: "Todas as 6 aventuras em .webp leve" },
+        { val: "100%", label: "Assets Locais", sub: "Molduras oficiais T20 (1q–6q e PJ)" }
+      ],
+      showcaseIcons: [],
+      packs: [
+        { nome: "Coração de Rubi — Ameaças e Perigos", id: "coracao-de-rubi-ameacas", docs: "86 atores em 7 pastas", desc: "Aventuras 1 a 6 completas (incluindo Mamãe Glop, Mago Matador, Três Espectros Invisíveis, ARQUEMIS-B, Príncipe Conrad Kor Kovith, Reator de Tormenta, os 4 Cardeais de Aharadak, Ezequias Heldret e Rhond) + todos os 7 Perigos Complexos." },
+        { nome: "Coração de Rubi — Itens, Armas e Poderes", id: "coracao-de-rubi-itens", docs: "81 itens em 7 pastas", desc: "13 armas (Arsenal de Rhond, Espada da Tormenta, Adaga do Último Suspiro, Bacamarte), 8 armaduras/acessórios, 2 artefatos (Parvathar e Coração de Rubi), 11 alquímicos/consumíveis, 9 tesouros, 10 poderes/parceiros (Mahou-Jutsu, Reynard, Masaru) e as 28 Propriedades das Armas de Rhond." },
+        { nome: "Coração de Rubi — Mapas e Cenas", id: "coracao-de-rubi-cenas", docs: "71 cenas em 6 pastas", desc: "Todos os mapas das Aventuras 1 a 6 (Yuvalin, Minas Heldret 1º–4º Andar, Bac Arat, Vectora, Sckharshantallas, Uivantes, Batalha ARQUEMIS-B, Arena Rhond, Ahar'kadhan e Ritual da Essência) com grade métrica 1,5m." }
+      ],
+      automated: [
+        "100% das 79 ameaças e NPCs das Aventuras 1 a 6 com ataques e habilidades roláveis embutidos, perícias e Defesas calibradas pela 2ª Edição (Jogo do Ano)",
+        "Todos os 7 Perigos Complexos como atores nativos (type: hazard) com objetivo, efeitos e ações completas (Fuga dos Papa-Dim, Burocracia Arcana, Jogo de Influências, Desmoronamento, Perseguição Celeste, O Código Lefeu e O Ritual da Essência)",
+        "Tokens circulares locais (.webp) montados com as molduras oficiais do Tormenta20 conforme o tamanho da criatura (1q Médio, 2q Grande, 3q Enorme, 6q Colossal e PJ para Aliados) — zero links externos",
+        "81 itens com efeitos ativos (Mahou-Jutsu, Armadura Rubra, Manopla dos Anões, Couraça Cáustica, Pomada Protetora, Lançador Alquímico, Parceiros e Propriedades das Armas de Rhond) com compatibilidade automática v13/v14 via compat-v14.mjs",
+        "71 mapas táticos das Aventuras 1 a 6 otimizados em .webp com grade métrica pré-configurada em 6 pastas no compêndio de Cenas"
+      ],
+      manual: [
+        "Personalização das melhorias/encantos escolhidos pelos jogadores nas Armas de Rhond e Armaduras Rubras",
+        "Paredes de iluminação dinâmica e posicionamento de tokens nas cenas ficam livres para ajuste do mestre"
+      ],
+      integrations: ["tormenta20"]
+    },
+    {
       id: "condicoes-automaticas-t20",
       title: "Condições Automáticas (T20)",
       shortTitle: "Condições Automáticas",
@@ -329,6 +368,8 @@ window.T20_DATA = {
     { nome: "Cetro do Poder Usurpado", icon: "cetro-usurpado", tipo: "item", fonte: "Revista T20 #6 (p. 24)", modulo: "classes-extras-t20", detalhe: "Acessório menor (T$ 9.000) com Raio Arcano embutido ((max(1,@circulo))d8 essência) + efeitos para +1 passo, Kallyanach, Feiticeiro Dracônico (+2 CD) e Devoto de Kallyadranoch (Raio Elemental)." },
     { nome: "Controlar Ar", icon: "", tipo: "item", fonte: "Dragão Brasil #233 (p. 33)", modulo: "classes-extras-t20", detalhe: "Magia Divina 2 (Transmutação, 3 PM, médio, cena) com efeitos Ascender/Sopro/Vento, aprimoramento +2 PM (+1 passo de tamanho) e efeito Ascender (–2 ataque)." },
     { nome: "Armas de Fogo Arcanas, Armaduras e Forja", icon: "", tipo: "item", fonte: "As Relíquias do Apocalipse", modulo: "reliquias-do-apocalipse", detalhe: "5 armas de fogo arcanas com pente, 3 armaduras + 2 escudos, Pedras/Ladrilhos +1 a +10, 15 materiais ancestrais escaláveis e Runas." },
+    { nome: "Coração de Rubi — Armas, Artefatos, Itens e Poderes (81)", icon: "", tipo: "item", fonte: "Jornada Heroica: Coração de Rubi (JdA)", modulo: "coracao-de-rubi-t20", detalhe: "Parvathar, Coração de Rubi (Lança de Aharadak), Espada da Tormenta, Arsenal de Rhond (6 armas lendárias), Armadura Rubra, Mahou-Jutsu, Itens de Salistick, Itens do Leilão de Bac Arat, Parceiros e todas as 28 Propriedades Específicas das Armas de Rhond." },
+    { nome: "Coração de Rubi — Ameaças, Perigos (86) e Mapas (71)", icon: "", tipo: "sistema", fonte: "Jornada Heroica: Coração de Rubi (JdA)", modulo: "coracao-de-rubi-t20", detalhe: "Aventuras 1 a 6 completas com 79 ameaças e NPCs, 7 Perigos Complexos (type: hazard), 71 cenas táticas em .webp e 99 tokens locais com molduras oficiais do Tormenta20." },
 
     { nome: "Origens do Livro Básico (35)", icon: "", tipo: "origem", fonte: "Tormenta20 JdA (p. 85–95)", modulo: "origens-t20", detalhe: "Caixa interativa de escolha de 2 benefícios (perícias, ofícios, poderes gerais/combate/Tormenta) + fluxo especial para Amnésico." },
     { nome: "Origens Especiais — Heróis de Arton (30)", icon: "", tipo: "origem", fonte: "Heróis de Arton (p. 46–53)", modulo: "origens-t20", detalhe: "Adição automática do poder único + diálogos dedicados para escolhas extras (atributo, poder, magia, habilidade de outra classe)." },
