@@ -129,7 +129,14 @@ create policy "Dono ou admin exclui imagem de erro"
   on storage.objects for delete
   using (bucket_id = 'bug-images' and (auth.uid() = owner or public.is_bug_admin()));
 
--- 5. Pré-autoriza sua conta de Administrador (Mestre) usando login sem e-mail:
+-- 5. Permissões explícitas de tabela/função para as roles anon e authenticated
+grant usage on schema public to anon, authenticated;
+grant select on public.bug_reports, public.bug_comments to anon, authenticated;
+grant insert, update, delete on public.bug_reports, public.bug_comments to authenticated;
+grant select on public.admin_users to authenticated;
+grant execute on function public.is_bug_admin() to anon, authenticated;
+
+-- 6. Pré-autoriza sua conta de Administrador (Mestre) usando login sem e-mail:
 --    O site converte o usuário "rpgascencion" internamente para "rpgascencion.t20user@gmail.com".
 --    Assim que você criar a conta "rpgascencion" no site com sua senha pessoal,
 --    ela já terá poderes de Mestre (Admin) automaticamente!
