@@ -234,7 +234,7 @@
     const raw = String(usernameOrEmail || "").trim();
     if (raw.includes("@")) return raw.toLowerCase();
     const slug = normalizeUsername(raw);
-    return slug ? `${slug}@mesa.t20.app` : "";
+    return slug ? `${slug}.t20user@gmail.com` : "";
   }
 
   function isConfiguredAdmin(usernameOrEmail) {
@@ -271,7 +271,7 @@
     if (m.includes("already registered")) return "Este nome de usuário já está em uso. Escolha outro.";
     if (m.includes("password should be at least")) return "A senha precisa ter pelo menos 6 caracteres.";
     if (m.includes("email not confirmed")) return "No painel do Supabase, desmarque 'Confirm email' em Authentication → Providers → Email para permitir login sem e-mail.";
-    if (m.includes("invalid email")) return "Nome de usuário inválido. Use letras, números, ponto, traço ou underline.";
+    if (m.includes("invalid email") || m.includes("is invalid")) return "Nome de usuário inválido. Use apenas letras, números, ponto, traço ou underline.";
     return msg || "Não foi possível concluir a autenticação.";
   }
 
