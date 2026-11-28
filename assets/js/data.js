@@ -316,6 +316,48 @@ window.T20_DATA = {
       integrations: ["tormenta20"]
     },
     {
+      id: "duelo-de-dragoes-t20",
+      title: "Revista Tormenta20: Duelo de Dragões (T20)",
+      shortTitle: "Duelo de Dragões",
+      version: "1.0.0",
+      status: "ativo",
+      category: "campanha",
+      style: "t20",
+      compat: "Foundry v13 – v14 (T20 1.5+)",
+      eyebrow: "Campanha Completa #01 a #20 · Importador 1-Clique · 6 Dragões-Reis",
+      summary: "Adaptação completa da campanha Duelo de Dragões (Revista Tormenta20 #01 a #20, do 1º ao 20º nível) para Foundry VTT: 20 Aventuras nativas com botão 'Importar Aventura' e capas oficiais, 185 atores (170 ameaças/NPCs incluindo os 6 Dragões-Reis, Edauros e Uriel + 15 Perigos Complexos), 31 itens/armas/artefatos/culinária/venenos/materiais/poderes, 53 mapas táticos (7 com paredes e iluminação) e 14 diários/handouts ilustrados — 100% local em .webp.",
+      manifest: "https://raw.githubusercontent.com/rpgascencion/duelo-de-dragoes-t20/main/module.json",
+      github: "https://github.com/rpgascencion/duelo-de-dragoes-t20",
+      stats: "5 compêndios · 20 Aventuras (Importar) · 303 documentos · 53 mapas",
+      kpis: [
+        { val: "20", label: "Aventuras (Importar)", sub: "Edições #01–#20 com 'Importar Aventura' em 1 clique" },
+        { val: "185", label: "Ameaças & Perigos", sub: "170 criaturas (6 Dragões-Reis + Edauros) + 15 Perigos" },
+        { val: "31", label: "Itens & Poderes", sub: "Armas, artefatos, pratos, venenos, materiais e Método Zaratt" },
+        { val: "53", label: "Mapas & 14 Diários", sub: "7 cenas com paredes/luz + cartas e handouts oficiais" }
+      ],
+      showcaseIcons: [],
+      packs: [
+        { nome: "Duelo de Dragões — Aventuras (Importar)", id: "duelo-de-dragoes-aventuras", docs: "20 Aventuras nativas (type: Adventure)", desc: "Todas as 20 edições (Inverno Inesperado #01 até Duelo de Dragões #20) com capas oficiais, resumo, pastas organizadas e botão nativo 'Importar Aventura' de 1 clique." },
+        { nome: "Duelo de Dragões — Ameaças e Perigos", id: "duelo-de-dragoes-ameacas", docs: "185 atores em 21 pastas", desc: "Todas as ameaças e NPCs de #01 a #20 (incluindo Uriel #07, Trishantyr, Stridnix, Khirollandra, Mojo'sarindi, Ullgrivizztan, Lyuba, Edauros e todos os 6 Dragões-Reis: Sckhar, Benthos, Hydora, Mzzileyn, Zadbblein e Beluhga) + todos os 15 Perigos Complexos." },
+        { nome: "Duelo de Dragões — Itens, Armas e Poderes", id: "duelo-de-dragoes-itens", docs: "31 itens em 4 pastas", desc: "Espada Enigma, Lança do Guerreiro Dragão, Pistola-Punhal, Katar, Arpão, Casaco Braseiro, Cetro do Poder Usurpado, Coroa das Serpes, Pentalépide de Kryzzaorin, Hexalépide Draco-Real, Culinária (Pequenos e Sckharjagar), Venenos, Soro Supremo, Vidro Selentino, Quitina Razza, Melhorias Guarda/Tesoura, Método Zaratt e Parceiros." },
+        { nome: "Duelo de Dragões — Mapas e Cenas", id: "duelo-de-dragoes-cenas", docs: "53 cenas em 20 pastas", desc: "Mapas táticos para todas as 20 edições em .webp com grade métrica 1,5m — incluindo 7 cenas com paredes e iluminação pré-configuradas (Prisma Prudente, Estalagem dos Pequenos, Porão, Ermos Gelados, Carruagem Aérea, A Casa Oculta e Floresta Sombria) e mapas oficiais das revistas." },
+        { nome: "Duelo de Dragões — Diários e Handouts", id: "duelo-de-dragoes-diarios", docs: "14 diários em 2 pastas", desc: "Guia geral dos 4 Patamares, notas de aventura importadas (#01 e #02) e handouts ilustrados locais: 4 Cartas no Alojamento, Jogo da Concha, Mapa da Mão de Safira, Carta da Cerise, todas as 6 Correspondências de Edauros e Hexalépide Draco-Real." }
+      ],
+      automated: [
+        "Compêndio nativo de Aventuras (type: Adventure) com botão 'Importar Aventura' em 1 clique para cada uma das 20 edições (#01 a #20), trazendo pastas organizadas de Atores, Itens, Cenas e Diários",
+        "100% das ameaças e NPCs de #01 a #20 (incluindo todas as edições #11 a #20 inéditas no Foundry, os 6 Dragões-Reis, Edauros e Uriel #07) com ataques e habilidades roláveis embutidos",
+        "Todos os 15 Perigos Complexos como atores nativos (type: hazard): Jornada pelos Esgotos, Fuga da Torre, Obter Recursos, Avalanche Menor, Ermos Gelados, Céus Hostis, Deslizamento, Tempestade Fluvial, Tyros, Thenarallan, Incêndio, Museu de Durtras, Presentes para Sckhar, Jornada Subaquática e Vagalhão Kobold",
+        "163 tokens locais (.webp) com as molduras oficiais do Tormenta20 conforme o tamanho da criatura (1q Médio, 2q Grande, 3q Enorme, 6q Colossal e PJ para Aliados) — zero links externos",
+        "31 itens exclusivos com Active Effects (Casaco Braseiro, Lança do Guerreiro Dragão, Pentalépide, Hexalépide, Coroa das Serpes, Bolo de Linhaça, Licor de Lágrimas, Melhoria Guarda e Parceiros) + compatibilidade transparente v13/v14 via compat-v14.mjs",
+        "53 mapas táticos locais em .webp (7 com paredes e iluminação do Foundry já escaladas) + 14 diários com todas as cartas e handouts oficiais em .webp"
+      ],
+      manual: [
+        "Escolha de presentes no Dia do Tributo (#16) e aliança entre Stridnix ou Khirollandra conduzidas narrativamente pelo mestre",
+        "Posicionamento inicial de tokens nas cenas táticas livre para ajuste conforme o ritmo da mesa"
+      ],
+      integrations: ["tormenta20"]
+    },
+    {
       id: "condicoes-automaticas-t20",
       title: "Condições Automáticas (T20)",
       shortTitle: "Condições Automáticas",
