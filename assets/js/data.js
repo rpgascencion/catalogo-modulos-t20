@@ -158,20 +158,14 @@ window.T20_DATA = {
       showcaseIcons: [],
       reliquiasArt: {
         cover: "../assets/reliquias/img/capa-livro.webp",
-        map: "../assets/reliquias/img/mapa-gudar.webp",
-        items: [
-          ["../assets/reliquias/img/espada-do-nada.webp", "Espada do Nada"],
-          ["../assets/reliquias/img/reliquia-do-tempo.webp", "Relíquia do Tempo"],
-          ["../assets/reliquias/img/runa-do-eco-profano.webp", "Runa do Eco Profano"],
-          ["../assets/reliquias/img/runa-do-nada.webp", "Runa do Nada"]
-        ]
+        map: "../assets/reliquias/img/mapa-gudar.webp"
       },
       packs: [
         { nome: "Relíquias: Livro Básico", id: "livro", docs: "7 diários", desc: "Livro completo da ambientação com regras, história, mapa de Gudar e links clicáveis para todos os itens." },
         { nome: "Relíquias: Armas e Armaduras", id: "equipamentos", docs: "10 itens · 3 efeitos", desc: "5 armas de fogo arcanas com pente, 3 armaduras e 2 escudos próprios." },
         { nome: "Relíquias: Forja e Materiais", id: "forja", docs: "35 itens", desc: "Pedras de Aprimoramento +1 a +10, Ladrilhos +1 a +10 e 15 Materiais Ancestrais." },
         { nome: "Relíquias: Bênçãos e Técnicas", id: "bencaos", docs: "13 modelos", desc: "Modelos prontos de Bênção, Marca e Técnicas Divinas (Níveis 0 a 5)." },
-        { nome: "Relíquias: Itens do Mestre", id: "reliquias", docs: "8 itens · 2 efeitos", desc: "Relíquias do Apocalipse, Runas (Nada, Eco Profano) e magias exclusivas." }
+        { nome: "Relíquias: Itens do Mestre", id: "reliquias", docs: "8 itens · 2 efeitos", desc: "Relíquias, Runas e magias exclusivas reservadas ao Mestre." }
       ],
       automated: [
         "Energia Divina (ED) e Sanidade calculados e expostos em system.resources.ed e system.resources.sanidade (compatíveis com barras de token)",
