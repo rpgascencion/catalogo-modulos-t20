@@ -251,15 +251,47 @@
 
       initTheme("#btn-theme", "#theme-label");
 
-      // Abas
-      function activateTab(panelId) {
+      // Abas (salva no hash da URL e no localStorage para manter a última aba após F5)
+      const TAB_HASH_TO_PANEL = {
+        modulos: "panel-modulos",
+        catalogo: "panel-catalogo",
+        integracoes: "panel-integracoes",
+        manifestos: "panel-manifestos",
+        erros: "panel-erros"
+      };
+      const PANEL_TO_HASH = Object.fromEntries(Object.entries(TAB_HASH_TO_PANEL).map(([k, v]) => [v, k]));
+      const LAST_TAB_KEY = "t20_last_tab_v1";
+
+      function activateTab(panelId, { save = true } = {}) {
+        if (!PANEL_TO_HASH[panelId]) panelId = "panel-modulos";
         document.querySelectorAll('[role="tab"]').forEach((b) =>
           b.setAttribute("aria-selected", b.dataset.panel === panelId ? "true" : "false")
         );
         document.querySelectorAll('[role="tabpanel"]').forEach((p) =>
           p.classList.toggle("hidden", p.id !== panelId)
         );
+        if (save) {
+          try { localStorage.setItem(LAST_TAB_KEY, panelId); } catch {}
+          const newHash = "#" + PANEL_TO_HASH[panelId];
+          if (location.hash !== newHash) {
+            try { history.replaceState(null, "", location.pathname + location.search + newHash); } catch {}
+          }
+        }
       }
+
+      // Restaura imediatamente (antes do carregamento assíncrono) para evitar piscar a Aba I no F5
+      const initParams = new URLSearchParams(location.search);
+      const qTab = TAB_HASH_TO_PANEL[(initParams.get("tab") || "").toLowerCase()];
+      const hTab = TAB_HASH_TO_PANEL[location.hash.replace(/^#/, "").toLowerCase()];
+      let savedTab = null;
+      try { savedTab = localStorage.getItem(LAST_TAB_KEY); } catch {}
+      activateTab(qTab || hTab || savedTab || "panel-modulos", { save: true });
+
+      window.addEventListener("hashchange", () => {
+        const target = TAB_HASH_TO_PANEL[location.hash.replace(/^#/, "").toLowerCase()];
+        if (target) activateTab(target, { save: true });
+      });
+
       document.querySelectorAll('[role="tab"]').forEach((btn) =>
         btn.addEventListener("click", () => activateTab(btn.dataset.panel))
       );
@@ -469,11 +501,10 @@
         }
       });
 
-      // Suporte a deep link (#erros ou ?tab=erros&modulo=...)
-      const params = new URLSearchParams(location.search);
-      if (location.hash === "#erros" || params.get("tab") === "erros") {
+      // Se veio por link com ?modulo=..., pré-seleciona o módulo na aba de erros
+      if (initParams.get("modulo")) {
         activateTab("panel-erros");
-        if (params.get("modulo")) tracker.preselectModule(params.get("modulo"));
+        tracker.preselectModule(initParams.get("modulo"));
       }
     })();
   </script>
