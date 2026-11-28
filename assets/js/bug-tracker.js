@@ -249,8 +249,11 @@
       { apikey: SUPABASE_KEY },
       opts.headers || {}
     );
-    if (opts.token) headers.Authorization = `Bearer ${opts.token}`;
-    else if (!headers.Authorization) headers.Authorization = `Bearer ${SUPABASE_KEY}`;
+    if (opts.token) {
+      headers.Authorization = `Bearer ${opts.token}`;
+    } else if (!headers.Authorization && SUPABASE_KEY.startsWith("eyJ")) {
+      headers.Authorization = `Bearer ${SUPABASE_KEY}`;
+    }
     const res = await fetch(`${SUPABASE_URL}${path}`, { ...opts, headers });
     const text = await res.text();
     let data = null;
@@ -391,14 +394,16 @@
             data: { display_name: display, username: slug }
           })
         });
-        if (data && data.access_token && data.user) {
+        const sess = (data && data.session) || data;
+        const userObj = (sess && sess.user) || (data && data.user);
+        if (sess && sess.access_token && userObj) {
           currentUser = {
-            id: data.user.id,
-            email: data.user.email,
-            name: (data.user.user_metadata && data.user.user_metadata.display_name) || display,
-            accessToken: data.access_token,
-            refreshToken: data.refresh_token,
-            expiresAt: Math.floor(Date.now() / 1000) + (data.expires_in || 3600),
+            id: userObj.id,
+            email: userObj.email,
+            name: (userObj.user_metadata && userObj.user_metadata.display_name) || display,
+            accessToken: sess.access_token,
+            refreshToken: sess.refresh_token,
+            expiresAt: Math.floor(Date.now() / 1000) + (sess.expires_in || 3600),
             isAdmin: false
           };
           currentUser.isAdmin = await checkAdminRemote(currentUser);
