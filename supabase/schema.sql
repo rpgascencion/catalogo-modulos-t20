@@ -129,5 +129,11 @@ create policy "Dono ou admin exclui imagem de erro"
   on storage.objects for delete
   using (bucket_id = 'bug-images' and (auth.uid() = owner or public.is_bug_admin()));
 
--- 5. OPCIONAL: cadastre seu e-mail de administrador (Mestre) descomentando abaixo:
--- insert into public.admin_users (email) values ('seu-email@exemplo.com') on conflict do nothing;
+-- 5. Pré-autoriza sua conta de Administrador (Mestre) usando login sem e-mail:
+--    O site converte o usuário "rpgascencion" internamente para "rpgascencion@mesa.t20.app".
+--    Assim que você criar a conta "rpgascencion" no site com sua senha pessoal,
+--    ela já terá poderes de Mestre (Admin) automaticamente!
+insert into public.admin_users (email)
+values ('rpgascencion@mesa.t20.app')
+on conflict do nothing;
+
