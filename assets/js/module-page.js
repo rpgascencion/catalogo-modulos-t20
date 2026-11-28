@@ -249,7 +249,9 @@
       <footer class="t20-footer container">
         <div class="t20-divider" aria-hidden="true"></div>
         <p>${isReliquias ? "As Relíquias do Apocalipse · Ambientação Própria para Tormenta20 (Foundry VTT)" : "Catálogo dos Módulos <strong>rpgascencion</strong> · Foundry VTT v13 &amp; v14 · Sistema Tormenta20 1.5+"}</p>
-        <small>${isReliquias ? "Identidade visual oficial do módulo As Relíquias do Apocalipse (fonte Relíquias & Trade Winds)." : "Identidade visual baseada no Kit da Iniciativa T20 / Livro Básico de Tormenta20 (Jambô Editora)."}</small>
+        <div class="legal-disclaimer">
+          <strong>Aviso Legal — Conteúdo Não Oficial:</strong> Este site e os módulos aqui apresentados <strong>não são oficiais da Jambô Editora</strong>, <strong>não possuem fins lucrativos</strong> e foram criados exclusivamente para fins de <strong>estudo e aprendizado</strong>, <strong>não tendo uso nem redistribuição liberados</strong>. <strong>Tormenta20</strong> e todo o material original, regras, nomes, revistas e elementos gráficos de referência pertencem à <strong>Jambô Editora — todos os direitos reservados</strong>.
+        </div>
       </footer>
     `;
 

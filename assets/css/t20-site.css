@@ -1545,6 +1545,21 @@ dialog.t20-modal::backdrop {
 }
 .t20-footer p { margin: 4px 0; font-family: var(--font-serif); font-size: 13px; color: var(--text-heading); }
 .t20-footer small { font-size: 12px; color: var(--text-muted); }
+.legal-disclaimer {
+  max-width: 820px;
+  margin: 14px auto 0;
+  padding: 12px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid var(--t20-vermelho);
+  border-radius: 3px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  text-align: left;
+}
+.legal-disclaimer strong { color: var(--text-heading); }
 
 .empty-box {
   padding: 28px 18px;
