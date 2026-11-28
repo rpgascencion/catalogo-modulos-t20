@@ -278,29 +278,31 @@ window.T20_DATA = {
       id: "coracao-de-rubi-t20",
       title: "Jornada Heroica: Coração de Rubi (T20)",
       shortTitle: "Coração de Rubi",
-      version: "1.0.0",
+      version: "1.1.0",
       status: "ativo",
       category: "campanha",
       style: "t20",
       compat: "Foundry v13 – v14 (T20 1.5+)",
-      eyebrow: "Jornada Heroica Completa · Aventuras 1 a 6 · Tokens & Mapas",
-      summary: "Adaptação completa da Jornada Heroica: Coração de Rubi (2ª Edição — Jogo do Ano) para Foundry VTT: todas as 79 ameaças e NPCs das Aventuras 1 a 6, todos os 7 Perigos Complexos, 81 itens/armas/artefatos/poderes (incluindo as 28 propriedades das Armas de Rhond), 71 mapas táticos em .webp e tokens locais com molduras oficiais do Tormenta20.",
+      eyebrow: "Jornada Heroica Completa · Importador 1-Clique · Aventuras 1 a 6",
+      summary: "Adaptação completa da Jornada Heroica: Coração de Rubi (2ª Edição — Jogo do Ano) para Foundry VTT: compêndio nativo de Aventuras com botão 'Importar Aventura' para as 6 aventuras, todas as 79 ameaças e NPCs, todos os 7 Perigos Complexos, 81 itens/armas/artefatos/poderes (incluindo as 28 propriedades das Armas de Rhond), 71 mapas táticos em .webp e tokens locais com molduras oficiais do Tormenta20.",
       manifest: "https://raw.githubusercontent.com/rpgascencion/coracao-de-rubi-t20/main/module.json",
       github: "https://github.com/rpgascencion/coracao-de-rubi-t20",
-      stats: "3 compêndios · 238 documentos · 71 mapas · 99 tokens oficiais T20",
+      stats: "4 compêndios · 6 Aventuras (Importar) · 238 documentos · 71 mapas",
       kpis: [
+        { val: "6", label: "Aventuras (Importar)", sub: "Botão nativo 'Importar Aventura' em 1 clique" },
         { val: "86", label: "Ameaças & Perigos", sub: "79 criaturas Av. 1–6 + 7 Perigos Complexos" },
         { val: "81", label: "Itens & Poderes", sub: "Armas, artefatos, parceiros e 28 prop. Rhond" },
-        { val: "71", label: "Mapas Táticos", sub: "Todas as 6 aventuras em .webp leve" },
-        { val: "100%", label: "Assets Locais", sub: "Molduras oficiais T20 (1q–6q e PJ)" }
+        { val: "71", label: "Mapas Táticos", sub: "Todas as 6 aventuras + molduras oficiais T20" }
       ],
       showcaseIcons: [],
       packs: [
+        { nome: "Coração de Rubi — Aventuras (Importar)", id: "coracao-de-rubi-aventuras", docs: "6 Aventuras nativas (type: Adventure)", desc: "Igual aos módulos oficiais de campanha: abra a Aventura 1 a 6 com capa e resumo e clique em 'Importar Aventura' para trazer automaticamente atores, perigos, itens e mapas já separados em pastas." },
         { nome: "Coração de Rubi — Ameaças e Perigos", id: "coracao-de-rubi-ameacas", docs: "86 atores em 7 pastas", desc: "Aventuras 1 a 6 completas (incluindo Mamãe Glop, Mago Matador, Três Espectros Invisíveis, ARQUEMIS-B, Príncipe Conrad Kor Kovith, Reator de Tormenta, os 4 Cardeais de Aharadak, Ezequias Heldret e Rhond) + todos os 7 Perigos Complexos." },
         { nome: "Coração de Rubi — Itens, Armas e Poderes", id: "coracao-de-rubi-itens", docs: "81 itens em 7 pastas", desc: "13 armas (Arsenal de Rhond, Espada da Tormenta, Adaga do Último Suspiro, Bacamarte), 8 armaduras/acessórios, 2 artefatos (Parvathar e Coração de Rubi), 11 alquímicos/consumíveis, 9 tesouros, 10 poderes/parceiros (Mahou-Jutsu, Reynard, Masaru) e as 28 Propriedades das Armas de Rhond." },
         { nome: "Coração de Rubi — Mapas e Cenas", id: "coracao-de-rubi-cenas", docs: "71 cenas em 6 pastas", desc: "Todos os mapas das Aventuras 1 a 6 (Yuvalin, Minas Heldret 1º–4º Andar, Bac Arat, Vectora, Sckharshantallas, Uivantes, Batalha ARQUEMIS-B, Arena Rhond, Ahar'kadhan e Ritual da Essência) com grade métrica 1,5m." }
       ],
       automated: [
+        "Compêndio nativo de Aventuras (type: Adventure) com botão 'Importar Aventura' em 1 clique para cada uma das 6 aventuras, criando automaticamente pastas organizadas de Atores, Itens e Cenas no mundo",
         "100% das 79 ameaças e NPCs das Aventuras 1 a 6 com ataques e habilidades roláveis embutidos, perícias e Defesas calibradas pela 2ª Edição (Jogo do Ano)",
         "Todos os 7 Perigos Complexos como atores nativos (type: hazard) com objetivo, efeitos e ações completas (Fuga dos Papa-Dim, Burocracia Arcana, Jogo de Influências, Desmoronamento, Perseguição Celeste, O Código Lefeu e O Ritual da Essência)",
         "Tokens circulares locais (.webp) montados com as molduras oficiais do Tormenta20 conforme o tamanho da criatura (1q Médio, 2q Grande, 3q Enorme, 6q Colossal e PJ para Aliados) — zero links externos",
