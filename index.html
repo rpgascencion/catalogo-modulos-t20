@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="bingbot" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%233f0f12'/%3E%3Crect x='4' y='4' width='56' height='56' rx='7' fill='none' stroke='%23b02b2e' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='30' fill='%23f0dc82'%3ET20%3C/text%3E%3C/svg%3E" />
+  <title>Módulos Tormenta20 · rpgascencion (Foundry VTT)</title>
+  <style>
+    /* =====================================================================
+       FONTES OFICIAIS TORMENTA20 (Livro Básico — Kit da Iniciativa T20)
+       Tormenta20.ttf tem glifos vazios para alguns caracteres acentuados;
+       unicode-range redireciona automaticamente para IowanOldStyle-Caps.
+       ===================================================================== */
+    @font-face {
+      font-family: "T20 Tormenta";
+      src: url("./assets/fonts/Tormenta20.ttf") format("truetype");
+      unicode-range: U+0000, U+000D, U+0020-0021, U+0026, U+0028-002A, U+002C-003A, U+003F, U+0041-0058, U+005A, U+0061-007A, U+00B4, U+00B8, U+00BA, U+00C0-00C2, U+00C9, U+00CD, U+00E1-00E3, U+00E7, U+00E9-00EA, U+00ED, U+00F3-00F5, U+00FA, U+02C6, U+02DC, U+2019, U+201C;
+    }
+    @font-face {
+      font-family: "T20 Fallback";
+      src: url("./assets/fonts/IowanOldStyle-Caps.otf") format("opentype");
+    }
+    @font-face {
+      font-family: "T20 Iowan";
+      src: url("./assets/fonts/IowanOldStyle-Regular.ttf") format("truetype");
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: "T20 Iowan";
+      src: url("./assets/fonts/IowanOldStyle-Bold.otf") format("opentype");
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: "T20 Sans";
+      src: url("./assets/fonts/SourceSansPro-Regular.ttf") format("truetype");
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: "T20 Sans";
+      src: url("./assets/fonts/SourceSansPro-Bold.ttf") format("truetype");
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       PALETA OFICIAL TORMENTA20 (paleta.png & t20-sidebar.css)
+       ===================================================================== */
+    :root {
+      --t20-preto: #000000;
+      --t20-vinho: #3f0f12;
+      --t20-marrom: #6f3c27;
+      --t20-vermelho: #b02b2e;
+      --t20-vermelho-escuro: #8b1e21;
+      --t20-ouro: #f0dc82;
+      --t20-pergaminho: #e8d1b5;
+      --t20-cinza: #727175;
+      --t20-verde: #266039;
+
+      /* Modo Pergaminho (Claro — Padrão do Livro Básico) */
+      --bg-page: #f4f1ea;
+      --bg-card: rgba(250, 248, 243, 0.92);
+      --bg-surface: #ece6db;
+      --bg-row-a: rgba(246, 246, 246, 0.85);
+      --bg-row-b: rgba(221, 217, 209, 0.88);
+      --bg-row-hover: #e8d1b5;
+      --text-main: #120d0b;
+      --text-muted: #5a5552;
+      --text-heading: #6f3c27;
+      --text-accent: #b02b2e;
+      --border-soft: rgba(111, 60, 39, 0.30);
+      --border-strong: #6f3c27;
+      --input-bg: #ffffff;
+      --chip-bg: rgba(255, 255, 255, 0.8);
+      --shadow-card: 0 2px 10px rgba(63, 15, 18, 0.08);
+      --badge-ok-bg: #e4f0e8;
+      --badge-ok-text: #1f5430;
+      --badge-leg-bg: #f3e4cd;
+      --badge-leg-text: #7a4a12;
+      --papel-opacity: 0.55;
+    }
+
+    :root[data-t20-theme="dark"] {
+      --bg-page: #1a0c0d;
+      --bg-card: rgba(37, 18, 19, 0.94);
+      --bg-surface: #2c1516;
+      --bg-row-a: rgba(26, 12, 13, 0.90);
+      --bg-row-b: rgba(41, 20, 21, 0.92);
+      --bg-row-hover: #3f0f12;
+      --text-main: #e8d1b5;
+      --text-muted: #b6a596;
+      --text-heading: #f0dc82;
+      --text-accent: #e06164;
+      --border-soft: rgba(240, 220, 130, 0.20);
+      --border-strong: rgba(240, 220, 130, 0.42);
+      --input-bg: #120809;
+      --chip-bg: #251213;
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.40);
+      --badge-ok-bg: rgba(46, 125, 74, 0.25);
+      --badge-ok-text: #95e0ad;
+      --badge-leg-bg: rgba(212, 160, 62, 0.22);
+      --badge-leg-text: #f0dc82;
+      --papel-opacity: 0.16;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "T20 Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Camada de textura de pergaminho oficial (papel.jpg) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: url("./assets/img/papel.jpg") center top / cover no-repeat;
+      opacity: var(--papel-opacity);
+      pointer-events: none;
+    }
+
+    .font-tormenta { font-family: "T20 Tormenta", "T20 Fallback", Georgia, serif; letter-spacing: 0.03em; }
+    .font-iowan { font-family: "T20 Iowan", Georgia, serif; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =====================================================================
+       CABEÇALHO EDITORIAL (CAPA / ABERTURA DE CAPÍTULO T20)
+       ===================================================================== */
+    .masthead {
+      position: relative;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(176, 43, 46, 0.34), transparent 72%),
+        linear-gradient(180deg, #2b090b 0%, #3f0f12 62%, #2c090b 100%);
+      color: #f6efe4;
+      border-bottom: 3px solid var(--t20-vermelho);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+    }
+    .masthead-inner {
+      padding: 28px 0 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .masthead-eyebrow {
+      font-family: "T20 Iowan", Georgia, serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--t20-pergaminho);
+      margin-bottom: 6px;
+      opacity: 0.92;
+    }
+    .masthead h1 {
+      margin: 0;
+      font-family: "T20 Tormenta", "T20 Fallback", Georgia, serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      line-height: 1.08;
+      color: var(--t20-ouro);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.72), 0 0 1px #000;
+    }
+    .masthead-desc {
+      margin: 10px 0 0;
+      max-width: 660px;
+      font-family: "T20 Iowan", Georgia, serif;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--t20-pergaminho);
+    }
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Faixa dentada vermelha na base do cabeçalho */
+    .masthead-edge {
+      height: 10px;
+      width: 100%;
+      background: url("./assets/img/divisor_capa.png") center center / min(960px, 96%) 10px no-repeat;
+      margin-top: -5px;
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Botão oficial Tormenta20 (botao.png) */
+    .btn-t20 {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 18px;
+      background: var(--t20-vinho) url("./assets/img/botao.webp") center / 100% 100% no-repeat;
+      color: var(--t20-ouro);
+      font-family: "T20 Tormenta", "T20 Fallback", Georgia, serif;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+      border: 1px solid #260709;
+      border-radius: 3px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: filter 0.15s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+    .btn-t20:hover {
+      filter: brightness(1.18) saturate(1.08);
+      color: #ffffff;
+    }
+    .btn-t20:active { transform: translateY(1px); }
+    .btn-t20-sm {
+      padding: 6px 14px;
+      font-size: 13.5px;
+    }
+
+    /* Botão secundário pergaminho / borda marrom */
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      background: var(--chip-bg);
+      color: var(--text-heading);
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      font-family: "T20 Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-outline:hover {
+      background: var(--t20-vermelho);
+      border-color: var(--t20-vermelho);
+      color: #ffffff;
+    }
+
+    .btn-theme {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--t20-pergaminho);
+      border: 1px solid rgba(240, 220, 130, 0.35);
+      border-radius: 3px;
+      font-family: "T20 Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .btn-theme:hover {
+      background: rgba(240, 220, 130, 0.18);
+      color: var(--t20-ouro);
+    }
+
+    /* =====================================================================
+       FAIXA DE KPIs (PLACAS DE CAPÍTULO)
+       ===================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 22px 0 24px;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-top: 3px solid var(--t20-vermelho);
+      border-radius: 3px;
+      padding: 14px 16px 13px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+    .kpi-val {
+      font-family: "T20 Tormenta", "T20 Fallback", Georgia, serif;
+      font-size: 30px;
+      line-height: 1.05;
+      color: var(--text-accent);
+    }
+    .kpi-label {
+      margin-top: 4px;
+      font-family: "T20 Iowan", Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-heading);
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* =====================================================================
+       ABAS DE NAVEGAÇÃO (CAPÍTULOS DO LIVRO)
+       ===================================================================== */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      background: url("./assets/img/faixa_intertitulo.png") left bottom / 100% 7px no-repeat;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      border: 1px solid var(--border-soft);
+      border-radius: 3px 3px 0 0;
+      background: var(--bg-card);
+      color: var(--text-heading);
+      font-family: "T20 Iowan", Georgia, serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      border-color: var(--t20-vermelho);
+      color: var(--text-accent);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--t20-vermelho) url("./assets/img/faixa-pasta.png") center / 100% 100% no-repeat;
+      border-color: var(--t20-vinho);
+      color: var(--t20-ouro);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+    }
+
+    /* =====================================================================
+       CONTROLES DE BUSCA E FILTROS
+       ===================================================================== */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .search-input {
+      width: 100%;
+      max-width: 340px;
+      padding: 9px 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-family: "T20 Sans", sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-input:focus {
+      border-color: var(--t20-vermelho);
+      box-shadow: 0 0 0 2px rgba(176, 43, 46, 0.22);
+    }
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: 3px;
+      background: var(--chip-bg);
+      color: var(--text-main);
+      font-family: "T20 Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip-btn:hover {
+      border-color: var(--t20-vermelho);
+      color: var(--text-accent);
+    }
+    .chip-btn[aria-pressed="true"] {
+      background: var(--t20-vermelho);
+      border-color: var(--t20-vinho);
+      color: var(--t20-ouro);
+    }
+
+    /* =====================================================================
+       CARDS DE MÓDULOS (ESTILO PASTA + FICHA T20)
+       ===================================================================== */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .mod-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 4px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .mod-card:hover {
+      border-color: var(--t20-vermelho);
+    }
+    .mod-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      background: var(--t20-vermelho) url("./assets/img/faixa-pasta.png") center / 100% 100% no-repeat;
+      border-bottom: 2px solid var(--t20-vinho);
+    }
+    .mod-banner.is-legacy {
+      background: linear-gradient(90deg, #4b3124, #634231);
+      border-bottom-color: #2f1d14;
+    }
+    .mod-title {
+      margin: 0;
+      font-family: "T20 Tormenta", "T20 Fallback", Georgia, serif;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--t20-ouro);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.78);
+    }
+    .mod-ver-badge {
+      flex-shrink: 0;
+      padding: 2px 8px;
+      border-radius: 2px;
+      font-family: "T20 Sans", sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(63, 15, 18, 0.78);
+      color: var(--t20-ouro);
+      border: 1px solid rgba(240, 220, 130, 0.45);
+    }
+    .mod-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 1;
+    }
+    .mod-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .status-pill {
+      padding: 2px 8px;
+      border-radius: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .status-pill.ativo { background: var(--badge-ok-bg); color: var(--badge-ok-text); }
+    .status-pill.legado { background: var(--badge-leg-bg); color: var(--badge-leg-text); }
+
+    .mod-summary {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+    .mod-stats {
+      padding: 7px 0;
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      font-family: "T20 Iowan", Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+
+    /* Galeria de ícones reais do módulo classes-extras-t20 */
+    .emblem-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .emblem-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 3px;
+      border: 1.5px solid var(--t20-vinho);
+      box-shadow: inset 0 0 0 1px rgba(240, 220, 130, 0.55), 0 1px 3px rgba(0,0,0,0.22);
+      object-fit: cover;
+      background: #22090a;
+      transition: transform 0.14s ease;
+    }
+    .emblem-thumb:hover {
+      transform: scale(1.16);
+      z-index: 2;
+    }
+
+    .mod-bullets {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mod-bullets li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 12.8px;
+      line-height: 1.48;
+      color: var(--text-muted);
+    }
+    .mod-bullets li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-size: 9px;
+      color: var(--text-accent);
+    }
+
+    .mod-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .tag-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 2px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+    }
+    .mod-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    /* =====================================================================
+       TABELAS OFICIAIS TORMENTA20 (tabela_barra.png + linhas alternadas)
+       ===================================================================== */
+    .t20-table-block {
+      margin-top: 6px;
+    }
+    .t20-table-title {
+      margin: 0 0 6px;
+      font-family: "T20 Iowan", Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-heading);
+    }
+    .t20-table-bar {
+      height: 13px;
+      width: 100%;
+      background: url("./assets/img/tabela_barra.webp") center / 100% 100% no-repeat;
+    }
+    .t20-table-bar.bottom {
+      transform: scaleY(-1);
+    }
+    .t20-table-scroll {
+      overflow-x: auto;
+      border-left: 1px solid var(--border-soft);
+      border-right: 1px solid var(--border-soft);
+      background: var(--bg-card);
+    }
+    table.t20-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    table.t20-table thead th {
+      padding: 10px 12px;
+      background: var(--bg-row-b);
+      font-family: "T20 Iowan", Georgia, serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-heading);
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    table.t20-table tbody tr:nth-child(odd) { background: var(--bg-row-a); }
+    table.t20-table tbody tr:nth-child(even) { background: var(--bg-row-b); }
+    table.t20-table tbody tr:hover { background: var(--bg-row-hover); }
+    table.t20-table tbody td {
+      padding: 10px 12px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-soft);
+      color: var(--text-main);
+    }
+
+    .cat-name-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 200px;
+    }
+    .cat-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 3px;
+      border: 1.5px solid var(--t20-vinho);
+      box-shadow: inset 0 0 0 1px rgba(240, 220, 130, 0.55);
+      object-fit: cover;
+      background: #240a0b;
+    }
+    .cat-seal {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 3px;
+      border: 1.5px solid var(--t20-vinho);
+      background: linear-gradient(135deg, #5d1518, #3f0f12);
+      color: var(--t20-ouro);
+      font-family: "T20 Tormenta", "T20 Fallback", Georgia, serif;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cat-title {
+      font-family: "T20 Iowan", Georgia, serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-heading);
+      line-height: 1.25;
+    }
+    .type-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 2px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-accent);
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       SEÇÕES DE INTERTÍTULO E BOX VERMELHO OFICIAL T20
+       ===================================================================== */
+    .t20-section-title {
+      margin: 0 0 14px;
+      padding-bottom: 9px;
+      font-family: "T20 Tormenta", "T20 Fallback", Georgia, serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--text-accent);
+      background: url("./assets/img/faixa_intertitulo.png") left bottom / min(420px, 100%) 6px no-repeat;
+    }
+
+    /* Box Vermelho (igual "Raças Longevas" do Livro Básico — paleta.png) */
+    .t20-red-box {
+      position: relative;
+      background: linear-gradient(180deg, #b02b2e 0%, #992225 100%);
+      color: #ffffff;
+      border: 2px solid var(--t20-vinho);
+      border-radius: 3px;
+      padding: 18px 22px;
+      box-shadow: 0 4px 14px rgba(63, 15, 18, 0.25);
+      margin-bottom: 20px;
+    }
+    .t20-red-box h3 {
+      margin: 0 0 8px;
+      font-family: "T20 Tormenta", "T20 Fallback", Georgia, serif;
+      font-size: 21px;
+      font-weight: 400;
+      color: var(--t20-ouro);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    }
+    .t20-red-box p, .t20-red-box li {
+      font-family: "T20 Sans", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #fff8f0;
+    }
+    .t20-red-box strong { color: var(--t20-ouro); }
+    .t20-red-box code {
+      white-space: nowrap;
+      padding: 1px 6px;
+      border-radius: 2px;
+      background: rgba(63, 15, 18, 0.55);
+      color: var(--t20-ouro);
+      font-size: 13px;
+    }
+    .t20-red-box ol {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .int-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+    .editorial-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 4px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+    }
+    .int-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .int-item {
+      padding: 11px 13px;
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid var(--t20-vermelho);
+      border-radius: 2px;
+      background: var(--bg-row-a);
+    }
+    .int-route {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 4px;
+    }
+    .int-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       MODAL DE DETALHES (PERGAMINHO + FAIXA RUBRA)
+       ===================================================================== */
+    dialog.t20-modal {
+      width: min(740px, 94vw);
+      max-height: 88vh;
+      padding: 0;
+      border: 2px solid var(--t20-vinho);
+      border-radius: 4px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+    dialog.t20-modal::backdrop {
+      background: rgba(20, 6, 7, 0.72);
+      backdrop-filter: blur(2px);
+    }
+    .modal-shell {
+      display: flex;
+      flex-direction: column;
+      max-height: 88vh;
+    }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--t20-vermelho) url("./assets/img/faixa-pasta.png") center / 100% 100% no-repeat;
+      border-bottom: 2px solid var(--t20-vinho);
+      color: var(--t20-ouro);
+    }
+    .modal-head h2 {
+      margin: 0;
+      font-family: "T20 Tormenta", "T20 Fallback", Georgia, serif;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--t20-ouro);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    }
+    .modal-sub {
+      margin-top: 3px;
+      font-size: 12.5px;
+      color: #f9e6d0;
+    }
+    .modal-close {
+      padding: 5px 11px;
+      background: rgba(63, 15, 18, 0.78);
+      color: var(--t20-ouro);
+      border: 1px solid rgba(240, 220, 130, 0.5);
+      border-radius: 3px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: #260709; color: #ffffff; }
+    .modal-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .modal-h3 {
+      margin: 0 0 8px;
+      padding-bottom: 6px;
+      font-family: "T20 Iowan", Georgia, serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-heading);
+      background: url("./assets/img/faixa_intertitulo.png") left bottom / 260px 5px no-repeat;
+    }
+    .modal-h3.ok { color: var(--badge-ok-text); }
+    .modal-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13.5px;
+    }
+    .modal-list li {
+      display: flex;
+      gap: 8px;
+      line-height: 1.48;
+    }
+    .modal-pack {
+      padding: 8px 11px;
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid var(--t20-marrom);
+      background: var(--bg-card);
+      border-radius: 2px;
+      font-size: 13px;
+    }
+    .modal-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-surface);
+    }
+    .modal-link {
+      color: var(--text-accent);
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .modal-link:hover { text-decoration: underline; }
+
+    /* =====================================================================
+       RODAPÉ E TOAST
+       ===================================================================== */
+    .t20-footer {
+      margin-top: 42px;
+      padding: 20px 0 32px;
+      text-align: center;
+    }
+    .t20-divider {
+      height: 12px;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto 14px;
+      background: url("./assets/img/divisor_capa.png") center / contain no-repeat;
+    }
+    .t20-footer p {
+      margin: 4px 0;
+      font-family: "T20 Iowan", Georgia, serif;
+      font-size: 13px;
+      color: var(--text-heading);
+    }
+    .t20-footer small {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 99;
+      padding: 10px 16px;
+      background: var(--t20-vinho);
+      color: var(--t20-ouro);
+      border: 1px solid var(--t20-ouro);
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden { display: none !important; }
+    .empty-box {
+      padding: 28px 18px;
+      text-align: center;
+      font-family: "T20 Iowan", Georgia, serif;
+      font-size: 14px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 3px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .modules-grid, .int-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .container { padding: 0 14px; }
+      .masthead-inner { padding: 20px 0 18px; }
+      .kpi-val { font-size: 25px; }
+      .tab-btn { padding: 7px 11px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO EDITORIAL TORMENTA20 -->
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div>
+        <div class="masthead-eyebrow">Foundry VTT v13 &amp; v14 · Ecossistema rpgascencion</div>
+        <h1>Módulos Tormenta20</h1>
+        <p class="masthead-desc">
+          Catálogo oficial de tudo o que já está pronto e automatizado nos seus módulos de Tormenta20 — classes, distinções, origens, raças, itens, condições, importador de fichas, forja e interface.
+        </p>
+      </div>
+      <div class="masthead-actions">
+        <button id="btn-theme" type="button" class="btn-theme" title="Alternar entre Modo Pergaminho e Modo Rubro Escuro">
+          <span id="theme-label">Modo Rubro Escuro</span>
+        </button>
+        <button id="btn-copy-all" type="button" class="btn-t20">
+          Copiar todos os manifestos
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="masthead-edge" aria-hidden="true"></div>
+
+  <main class="container">
+    <!-- FAIXA DE KPIs -->
+    <section class="kpi-grid" aria-label="Resumo geral do ecossistema">
+      <div class="kpi-card">
+        <div class="kpi-val">7</div>
+        <div class="kpi-label">Módulos ativos</div>
+        <div class="kpi-sub">+ 1 legado absorvido</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">10</div>
+        <div class="kpi-label">Compêndios LevelDB</div>
+        <div class="kpi-sub">Prontos para v13 e v14</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">411</div>
+        <div class="kpi-label">Documentos prontos</div>
+        <div class="kpi-sub">Itens, origens e diários</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">215</div>
+        <div class="kpi-label">Active Effects</div>
+        <div class="kpi-sub">Automação real na ficha</div>
+      </div>
+    </section>
+
+    <!-- ABAS DE CAPÍTULO -->
+    <nav class="tabs-bar" role="tablist" aria-label="Seções do catálogo">
+      <button role="tab" aria-selected="true" data-panel="panel-modulos" class="tab-btn">
+        I · Módulos (8)
+      </button>
+      <button role="tab" aria-selected="false" data-panel="panel-catalogo" class="tab-btn">
+        II · Catálogo Automatizado
+      </button>
+      <button role="tab" aria-selected="false" data-panel="panel-integracoes" class="tab-btn">
+        III · Mapa de Integrações
+      </button>
+      <button role="tab" aria-selected="false" data-panel="panel-manifestos" class="tab-btn">
+        IV · Manifestos &amp; Instalação
+      </button>
+    </nav>
+
+    <!-- ABA I: MÓDULOS -->
+    <section id="panel-modulos" role="tabpanel">
+      <div class="controls-row">
+        <input id="search-modulos" type="search" class="search-input"
+          placeholder="Buscar módulo, classe, poder ou automação..." />
+        <div id="filter-modulos" class="filter-chips" role="group" aria-label="Filtrar módulos por categoria">
+          <button type="button" data-cat="todos" aria-pressed="true" class="chip-btn">Todos (8)</button>
+          <button type="button" data-cat="conteudo" aria-pressed="false" class="chip-btn">Conteúdo</button>
+          <button type="button" data-cat="automacao" aria-pressed="false" class="chip-btn">Automação</button>
+          <button type="button" data-cat="ui" aria-pressed="false" class="chip-btn">Interface</button>
+          <button type="button" data-cat="campanha" aria-pressed="false" class="chip-btn">Campanha</button>
+        </div>
+      </div>
+      <div id="grid-modulos" class="modules-grid"></div>
+    </section>
+
+    <!-- ABA II: CATÁLOGO AUTOMATIZADO -->
+    <section id="panel-catalogo" role="tabpanel" class="hidden">
+      <div class="controls-row">
+        <input id="search-catalogo" type="search" class="search-input"
+          placeholder="Buscar por nome, revista (ex.: DB #233, Revista #6)..." />
+        <div id="filter-catalogo" class="filter-chips" role="group" aria-label="Filtrar catálogo por tipo">
+          <button type="button" data-tipo="todos" aria-pressed="true" class="chip-btn">Tudo</button>
+          <button type="button" data-tipo="classe" aria-pressed="false" class="chip-btn">Classes (6)</button>
+          <button type="button" data-tipo="distincao" aria-pressed="false" class="chip-btn">Distinções (4)</button>
+          <button type="button" data-tipo="raca" aria-pressed="false" class="chip-btn">Raças (2)</button>
+          <button type="button" data-tipo="item" aria-pressed="false" class="chip-btn">Itens &amp; Magias</button>
+          <button type="button" data-tipo="origem" aria-pressed="false" class="chip-btn">Origens (135)</button>
+          <button type="button" data-tipo="sistema" aria-pressed="false" class="chip-btn">Regras &amp; Sistemas</button>
+        </div>
+      </div>
+
+      <div class="t20-table-block">
+        <h2 class="t20-table-title">Tabela 1: Conteúdo e Automações Implementadas</h2>
+        <div class="t20-table-bar" aria-hidden="true"></div>
+        <div class="t20-table-scroll">
+          <table class="t20-table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Categoria</th>
+                <th>Fonte</th>
+                <th>Módulo</th>
+                <th>O que está automatizado</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-catalogo"></tbody>
+          </table>
+          <div id="empty-catalogo" class="empty-box hidden">
+            Nenhum item encontrado para esse filtro.
+          </div>
+        </div>
+        <div class="t20-table-bar bottom" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ABA III: MAPA DE INTEGRAÇÕES -->
+    <section id="panel-integracoes" role="tabpanel" class="hidden">
+      <div class="t20-red-box">
+        <h3>Cadeia de Integração Automática</h3>
+        <p>
+          Os módulos conversam entre si sem configuração extra: <strong>classes-extras-t20</strong> injeta melhorias, materiais, encantos e 31 maldições direto no catálogo do <strong>t20-hayd-itens</strong> (chaves <code>cx-*</code>), o que automaticamente os torna visíveis na <strong>T20 Hayd Loja</strong> e reconhecíveis pelo <strong>importador-fichas-t20</strong> ao ler PDFs e planilhas.
+        </p>
+      </div>
+
+      <div class="int-grid">
+        <div class="editorial-panel">
+          <h2 class="t20-section-title">Entre os seus módulos</h2>
+          <ul id="list-int-internas" class="int-list"></ul>
+        </div>
+        <div class="editorial-panel">
+          <h2 class="t20-section-title">Com o ecossistema externo</h2>
+          <ul id="list-int-externas" class="int-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA IV: MANIFESTOS & INSTALAÇÃO -->
+    <section id="panel-manifestos" role="tabpanel" class="hidden">
+      <div class="t20-red-box">
+        <h3>Como instalar ou atualizar no Foundry VTT</h3>
+        <ol>
+          <li>No menu inicial do Foundry, abra <strong>Add-on Modules → Install Module</strong>.</li>
+          <li>Cole a <strong>Manifest URL</strong> abaixo no campo <em>Manifest URL</em> e clique em <strong>Install</strong>.</li>
+          <li>Para atualizar versões já instaladas, basta clicar em <strong>Update All</strong> direto pelo Foundry.</li>
+        </ol>
+        <p style="margin: 10px 0 0;">
+          <strong>Nota importante:</strong> o módulo <strong>condicoes-automaticas-t20</strong> já foi absorvido pelo <strong>classes-extras-t20</strong> — mantenha apenas o <em>Classes e Extras</em> ativo no mundo para evitar botões duplicados no chat.
+        </p>
+      </div>
+
+      <div class="t20-table-block">
+        <h2 class="t20-table-title">Tabela 2: Manifest URLs dos Repositórios</h2>
+        <div class="t20-table-bar" aria-hidden="true"></div>
+        <div class="t20-table-scroll">
+          <table class="t20-table">
+            <thead>
+              <tr>
+                <th>Módulo</th>
+                <th>Versão</th>
+                <th>Foundry</th>
+                <th>Manifest URL</th>
+                <th style="text-align:right;">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-manifestos"></tbody>
+          </table>
+        </div>
+        <div class="t20-table-bar bottom" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="t20-footer container">
+    <div class="t20-divider" aria-hidden="true"></div>
+    <p>Catálogo dos Módulos <strong>rpgascencion</strong> · Compatível com Foundry VTT v13 &amp; v14 · Sistema Tormenta20 1.5+</p>
+    <small>Identidade visual baseada no Kit da Iniciativa T20 / Livro Básico de Tormenta20 (Jambô Editora).</small>
+  </footer>
+
+  <!-- MODAL DE DETALHES -->
+  <dialog id="modal-detalhe" class="t20-modal">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-titulo"></h2>
+          <div id="modal-sub" class="modal-sub"></div>
+        </div>
+        <button id="modal-fechar" type="button" class="modal-close">Fechar ✕</button>
+      </div>
+      <div id="modal-corpo" class="modal-body"></div>
+      <div class="modal-foot">
+        <a id="modal-github" href="#" target="_blank" rel="noopener noreferrer" class="modal-link">
+          Abrir repositório no GitHub ↗
+        </a>
+        <button id="modal-copiar" type="button" class="btn-t20 btn-t20-sm">
+          Copiar Manifest URL
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite" class="toast"></div>
+
+  <script>
+    const ICONS = {"mistico": "./assets/icons/mistico.webp", "capanga": "./assets/icons/capanga.webp", "cruzado": "./assets/icons/cruzado.webp", "miragem": "./assets/icons/miragem.webp", "sentinela": "./assets/icons/sentinela.webp", "comandante": "./assets/icons/comandante.webp", "cavaleiro-ceruleo": "./assets/icons/cavaleiro-ceruleo.webp", "gemeo-do-trovao": "./assets/icons/gemeo-do-trovao.webp", "retalhador-panzajiri": "./assets/icons/retalhador-panzajiri.webp", "senhor-das-chamas": "./assets/icons/senhor-das-chamas.webp", "naidora": "./assets/icons/naidora.webp", "zipana": "./assets/icons/zipana.webp", "espada-enigma": "./assets/icons/espada-enigma.webp", "cetro-usurpado": "./assets/icons/cetro-usurpado.webp"};
+    const MODULES = [{"id": "classes-extras-t20", "title": "Classes e Extras (T20)", "version": "0.14.2", "status": "ativo", "category": "conteudo", "compat": "v13 – v14 (T20 1.5+)", "summary": "Núcleo de conteúdo extra e automações para Tormenta20: 6 classes, 4 distinções, 2 raças, armas e itens mágicos, 25 defeitos, 28 condições extras, melhorias/encantos/maldições e ponte automática com o T20 Hayd Itens.", "manifest": "https://raw.githubusercontent.com/rpgascencion/classes-extras-t20/main/module.json", "github": "https://github.com/rpgascencion/classes-extras-t20", "stats": "4 compêndios · 198 documentos · 202 Active Effects", "showcaseIcons": [["mistico", "Místico"], ["capanga", "Capanga"], ["cruzado", "Cruzado"], ["sentinela", "Sentinela"], ["comandante", "Comandante"], ["cavaleiro-ceruleo", "Cavaleiro Cerúleo"], ["gemeo-do-trovao", "Gêmeo do Trovão"], ["naidora", "Naidora"], ["espada-enigma", "Espada Enigma"], ["cetro-usurpado", "Cetro do Poder Usurpado"]], "packs": ["Classes Extras (134 itens · 95 efeitos): Sentinela, Comandante, Cruzado, Miragem, Capanga e Místico (DB #233)", "Classes Extras – Distinções (24 itens · 54 efeitos): Gêmeo do Trovão, Retalhador Panzajiri, Senhor das Chamas e Cavaleiro Cerúleo", "Classes Extras – Itens e Magias (15 itens · 40 efeitos): Zipana, Espada Enigma, Cetro do Poder Usurpado, Controlar Ar, Naidora e Qareen Ubaneri", "Classes Extras – Defeitos (25 itens · 13 efeitos): 19 complicações de idade + Criado na Cidade, Paladar Infantil, Assombrado, Cria de Nimb, Maneta e Emotivo"], "automated": ["6 classes completas com PV/PM, perícias, conjuração, flags de classe/nível para o importador e poderes automatizados (incluindo Místico DB #233 com 10 habilidades, 33 poderes, 13 Ditames e 18 ordens de Guias Elementais)", "4 distinções com rolltags oficiais (@GemeoDoTrovao, @RetalhadorPanzajiri, @SenhorDasChamas, @CavaleiroCeruleo) escalando RD, dano, Defesa e perícias sozinhas", "Raça Naidora (type: race) com atributos e grants automáticos das 3 habilidades raciais, mais Qareen Ubaneri (6 Linhagens Kipane)", "Armas e Itens: Zipana (Borir em 6 elementos), Espada Enigma (formas Escudo/Lua/Pilar) e Cetro do Poder Usurpado (Raio Arcano + sinergias dracônicas)", "Botão 'Aplicar Condição' no chat com duração em rodadas/cena, dano por turno e 28 condições extras (DB) registradas no HUD (compatível v13 e v14)", "Enricher @STATUS[id] portado da v14 para a v13 em descrições, chat e diários", "33+ melhorias novas, 13 materiais, 26 encantos de arma e 31 maldições registrados na ficha do sistema e injetados automaticamente no catálogo do t20-hayd-itens (chaves cx-*)", "Conversão automática de efeitos onuse/durationScene para o formato da v14 via compat-v14.mjs"], "manual": ["Escolhas narrativas ou de mesa (ex.: poderes escolhidos ao subir de nível, magias de Ditames, condição de descanso, efeitos de maldições dependentes do mestre)", "Materiais com vestuário (Tixonessica) e Magistral/Obra-Prima não entram no catálogo do t20-hayd-itens"], "integrations": ["tormenta20", "t20-hayd-itens", "t20-hayd-loja", "importador-fichas-t20"]}, {"id": "origens-t20", "title": "Origens Automáticas (T20)", "version": "0.2.5", "status": "ativo", "category": "conteudo", "compat": "v13 – v14 (T20 1.5+)", "summary": "Compêndio com 135 origens do Tormenta20 (Livro Básico, Heróis de Arton, Atlas de Arton e Dragão Brasil #233). Arrastar uma origem para a ficha aplica perícias, poderes e escolhas extras automaticamente.", "manifest": "https://raw.githubusercontent.com/rpgascencion/origens-t20/main/module.json", "github": "https://github.com/rpgascencion/origens-t20", "stats": "1 compêndio · 140 itens · 8 Active Effects embutidos", "showcaseIcons": [], "packs": ["Origens (140 itens): Livro Básico (35), Heróis de Arton (30), Atlas de Arton (66) e Dragão Brasil #233 — Ubani (4) + 5 poderes embutidos"], "automated": ["Origens do Livro Básico abrem diálogo interativo para escolher exatamente 2 benefícios (perícia treinada, ofício ou poder geral/combate/Tormenta)", "Amnésico abre caixa dedicada para o mestre escolher perícia + poder e adiciona Lembranças Graduais automaticamente", "Origens de benefício único (Heróis, Atlas e DB #233) adicionam o poder único e preenchem o campo Origem na ficha sem cliques extras", "Escolhas extras automatizadas: Aspirante a herói (+1 atributo), Cosmopolita, Futura Lenda, Estandarte Vivo, Menestrel, Estudante da Academia, De Outro Mundo, Duplo Feérico, Citadino Abastado, Espião e Ajudante Nato (DB #233)", "4 origens de Ubani (DB #233) com poderes próprios embutidos e automatizados (Ajudante Nato, Bori Enredado, Celebrante da Vida, Verdugo da Morte)", "Subtipo ajustado para o nome da origem (compatível com T20 Hayd GMTools) + conversão automática de efeitos onuse no Foundry v14"], "manual": ["Itens físicos iniciais da origem aparecem descritos no texto, mas não são adicionados ao inventário", "Troca por perícia de classe quando o personagem já era treinado na perícia da origem (Heróis/Atlas)"], "integrations": ["tormenta20", "suplementos-de-arton", "t20-sidebar", "importador-fichas-t20"]}, {"id": "importador-fichas-t20", "title": "Importador de Fichas (T20)", "version": "0.6.9", "status": "ativo", "category": "automacao", "compat": "v13 – v14 (T20 1.5+)", "summary": "Importa fichas completas de personagem a partir de PDF editável (2 páginas), ficha Área de RPG (4 páginas), planilha .xlsx ou qualquer arquivo de texto/PDF/docx com leitura genérica.", "manifest": "https://raw.githubusercontent.com/rpgascencion/importador-fichas-t20/main/module.json", "github": "https://github.com/rpgascencion/importador-fichas-t20", "stats": "API pública · pdf.js embutido · prévia interativa", "showcaseIcons": [], "packs": [], "automated": ["Leitura nativa de PDF editável (2 pág.), ficha Área de RPG (4 pág.), planilha .xlsx (com leitura de notas/comentários de célula) e leitor genérico para PDF/docx/txt/md/csv/json/html", "Importa nome, raça, classes e multiclasse, origem (+ poder único via origens-t20), atributos, perícias treinadas e bônus, PV/PM, T$, divindade, poderes, defeitos, magias, armas, armadura/escudo e equipamentos", "Casa nomes nos compêndios do sistema, suplementos-de-arton, origens-t20 e classes-extras-t20 (adicionando habilidades fixas de nível de Cruzado, Sentinela, Comandante, Miragem, Capanga e Místico)", "Extrai melhorias, encantos e materiais direto do nome dos itens, armas, armaduras e escudos e aplica pela API do t20-hayd-itens (ou fallback via classes-extras-t20)", "Expõe API em game.modules.get('importador-fichas-t20').api (importarFicha, lerFicha, planImport, applyImport)"], "manual": ["Conferência final da ficha após importação (o sistema recalcula PV, PM e Defesa)", "Raças com atributos de escolha livre (ex.: Humano) em planilhas sem bônus racial explícito"], "integrations": ["tormenta20", "t20-hayd-itens", "t20-hayd-loja", "classes-extras-t20", "origens-t20", "suplementos-de-arton", "t20-sidebar"]}, {"id": "reliquias-do-apocalipse", "title": "As Relíquias do Apocalipse (T20)", "version": "1.2.2", "status": "ativo", "category": "campanha", "compat": "v13 (T20 1.5+)", "summary": "Módulo completo de ambientação própria sobre o Tormenta20: Energia Divina (ED), Sanidade, Técnicas Divinas, A Forja de Gudar (+1 a +10 + 15 materiais + Runas), crítico próprio e livro inteiro em diários.", "manifest": "https://raw.githubusercontent.com/rpgascencion/Reliquias-do-Apocalipse/main/module.json", "github": "https://github.com/rpgascencion/Reliquias-do-Apocalipse", "stats": "5 compêndios · 73 documentos · 5 Active Effects", "showcaseIcons": [], "packs": ["Relíquias: Livro Básico (7 diários com mapa de Gudar e links)", "Relíquias: Armas e Armaduras (10 itens · 3 efeitos)", "Relíquias: Forja e Materiais (35 itens: Pedras +1 a +10, Ladrilhos +1 a +10 e 15 Materiais)", "Relíquias: Bênçãos e Técnicas (13 modelos de Bênção, Marca e Técnicas Nv 0–5)", "Relíquias: Itens do Mestre (8 relíquias, runas e magias · 2 efeitos)"], "automated": ["Energia Divina (ED) e Sanidade calculados e expostos em system.resources.ed e system.resources.sanidade (compatíveis com barras de token)", "Técnicas Divinas ativas descontam ED (bloqueiam sem saldo) e passivas reservam ED do máximo; descanso recupera ED", "A Forja de Gudar (+1 a +10) integrada tanto na aba nativa enhancements quanto na aba hayd-itens: consome pedra/ladrilho e Midares, escala passos/Defesa, aplica materiais ancestrais (+1/+4/+7/+10) e slot de Runa", "Crítico do livro: no 20 natural rola d100 de confirmação (≤ 25) e oferece botão de dano multiplicado pelo atributo de ataque", "Distribuidor de atributos do livro (inicia em 1, 6 pontos, faixa –3 a +3) + tema escuro integrado ao t20-sidebar e ao t20-hayd-ui (.t20a-dm)"], "manual": ["Efeitos situacionais de cena (Mirar, Coronha, Pente Estendido, Infusão Elemental, Injeção Alquímica, recarga de armas de fogo e efeitos +10 de materiais)"], "integrations": ["tormenta20", "t20-sidebar", "t20-hayd-itens", "t20-hayd-ui"]}, {"id": "agrupador-t20", "title": "Agrupador de Magias e Poderes (T20)", "version": "1.0.2", "status": "ativo", "category": "ui", "compat": "v11 – v14", "summary": "Módulo unificado que organiza Magias (mantendo círculos internos) e Poderes em pastas customizáveis com cor e arrastar-e-soltar direto na ficha do personagem.", "manifest": "https://raw.githubusercontent.com/rpgascencion/agrupador-t20/main/module.json", "github": "https://github.com/rpgascencion/agrupador-t20", "stats": "Drag-and-drop · Cores customizáveis · Contraste automático", "showcaseIcons": [], "packs": [], "automated": ["Unifica agrupador-magias-t20 e modulo-agrupamento-poderes sem colisão de classes", "Preserva 100% das pastas já criadas nas fichas existentes (flags legadas em agrupador-magias-t20 e tormenta20)", "Contraste automático no tema escuro t20-hayd-ui via cascata CSS (--t20a-text-* → --t20dm-text-* → --color-text-dark-*)", "Override seguro de templates compatível com Foundry v13/v14 (sem dependência de _templateCache global)"], "manual": ["Organização e nomeação das pastas é livre por personagem na própria ficha"], "integrations": ["tormenta20", "t20-hayd-ui"]}, {"id": "passo-critico-t20", "title": "Passo no Crítico (T20)", "version": "1.0.1", "status": "ativo", "category": "automacao", "compat": "v12 – v14 (requer lib-wrapper)", "summary": "Aumenta automaticamente o passo de dano de armas configuradas (ex.: Espada de Obsidiana) em 1 ou mais passos ANTES da multiplicação de crítico.", "manifest": "https://raw.githubusercontent.com/rpgascencion/passo-critico-t20/main/module.json", "github": "https://github.com/rpgascencion/passo-critico-t20", "stats": "100% automático no acerto crítico", "showcaseIcons": [], "packs": [], "automated": ["Intercepta CONFIG.Item.documentClass.prototype.rollDamage via libWrapper (corrigido para Foundry v13+)", "Detecta crítico automaticamente e sobe o dado na tabela oficial de passos de dano de Tormenta20 antes da multiplicação"], "manual": ["Configurar quais armas recebem a regra (nas configurações do módulo)"], "integrations": ["tormenta20", "lib-wrapper"]}, {"id": "t20-sidebar", "title": "T20 Sidebar", "version": "2.1.3", "status": "ativo", "category": "ui", "compat": "v13 – v14", "summary": "Estiliza todas as abas da barra lateral do Foundry com a identidade visual do Livro Básico de Tormenta20, com modo claro e escuro individual por jogador.", "manifest": "https://raw.githubusercontent.com/rpgascencion/t20-sidebar/main/module.json", "github": "https://github.com/rpgascencion/t20-sidebar", "stats": "Modo claro/escuro por jogador · Kit visual compartilhado", "showcaseIcons": [], "packs": [], "automated": ["Aplica automaticamente a classe .t20-tab em todas as abas (inclusive abas de novos módulos) e dispara o hook t20-sidebar.tabStyled", "Fornece o kit de fontes (Tormenta20, Iowan Old Style, Source Sans Pro) e texturas (papel, faixas, botões) reutilizado por origens-t20, importador-fichas-t20 e Relíquias do Apocalipse"], "manual": ["Escolha entre modo claro e escuro nas configurações de cliente de cada jogador"], "integrations": ["reliquias-do-apocalipse", "importador-fichas-t20", "origens-t20"]}, {"id": "condicoes-automaticas-t20", "title": "Condições Automáticas (T20)", "version": "1.1.1", "status": "legado", "category": "automacao", "compat": "v12 – v14 (absorvido pelo classes-extras-t20)", "summary": "Módulo avulso original do botão 'Aplicar Condição' no chat com duração em rodadas e dano automático por turno. Hoje já está embutido dentro do classes-extras-t20.", "manifest": "https://raw.githubusercontent.com/rpgascencion/condicoes-automaticas-t20/main/module.json", "github": "https://github.com/rpgascencion/condicoes-automaticas-t20", "stats": "Substituído pelo classes-extras-t20 (use só se quiser avulso)", "showcaseIcons": [], "packs": [], "automated": ["Botão 'Aplicar Condição' no chat (ao lado do dano) com duração em rodadas/cena/manual", "Dano contínuo automático no início do turno do alvo com diálogo de teste de resistência padrão (ex.: Sangrando Fort CD 15)", "Lê também as 28 condições extras registradas em CONFIG.statusEffects"], "manual": ["Desative este módulo se já estiver usando o classes-extras-t20 no mesmo mundo"], "integrations": ["tormenta20"]}];
+    const CATALOGO = [{"nome": "Místico", "icon": "mistico", "tipo": "classe", "fonte": "Dragão Brasil #233 (p. 22–32)", "modulo": "classes-extras-t20", "detalhe": "16+4 PV, 4 PM + Sab, 10 habilidades (Afinidade Elemental com RD escalável em 6 elementos, Combate Elemental +1d6/PM + ataque +2×círculo, Sexto Sentido min(@sab,@nvl.mistico), Afinidade Concentrada +2 CD/+1d, Comunhão Suprema), 33 poderes, 13 Ditames e 18 ordens de Guias Elementais."}, {"nome": "Capanga", "icon": "capanga", "tipo": "classe", "fonte": "Dragão Brasil #223 (p. 63–65)", "modulo": "classes-extras-t20", "detalhe": "Variante do Ladino (12+3 PV, 4 PM): Ataque Furtivo Brutal ((floor((@nvl.capanga+1)/2))d8), Rápido e Rasteiro (+2/+4/+6 Defesa/Iniciativa/dano), Cara Feia (+5), Flanquear Aprimorado (+2) e Debulhar Inimigos (5 PM)."}, {"nome": "Cruzado", "icon": "cruzado", "tipo": "classe", "fonte": "Dragão Brasil #223 (p. 65–67)", "modulo": "classes-extras-t20", "detalhe": "16+4 PV, 5 PM + Sab, conjuração Sabedoria, perícias e habilidades de classe marcadas com nível para o importador."}, {"nome": "Miragem", "icon": "miragem", "tipo": "classe", "fonte": "Dragão Brasil #211 (p. 49–51)", "modulo": "classes-extras-t20", "detalhe": "Variante do Caçador (3 PM/nível): Dança da Areia com dado escalando a cada 4 níveis, RD 20 do Mestre do Deserto, mais 5 poderes de caçador."}, {"nome": "Sentinela", "icon": "sentinela", "tipo": "classe", "fonte": "Dragão Brasil #222 (p. 60–61)", "modulo": "classes-extras-t20", "detalhe": "12+4 PV, 5 PM + Int, conjuração Inteligência, Gladiomancia (Defesa/Luta/dano com Int + Mago de Combate) e Ataque Extra (2 PM)."}, {"nome": "Comandante", "icon": "comandante", "tipo": "classe", "fonte": "Dragão Brasil #222 (p. 57–60)", "modulo": "classes-extras-t20", "detalhe": "Autoconfiança (Car na Defesa), Coordenar (rolagem por patamar), Presença de Liderança (+2 Intimidação / +2 Carisma na cena) e 10 Direcionamentos."}, {"nome": "Gêmeo do Trovão", "icon": "gemeo-do-trovao", "tipo": "distincao", "fonte": "Dragão Brasil #233 (p. 34–37)", "modulo": "classes-extras-t20", "detalhe": "rolltag @GemeoDoTrovao · Marca Comunhão Elétrica (RD eletricidade 10+5×poderes, vuln. ácido, troca atributo CD) + Dínamo Vivo (raios/cargas), Atração e Repulsão, Escudo Cintilante, Salto Trovejante e Super Choque (d12/ignora RD)."}, {"nome": "Retalhador Panzajiri", "icon": "retalhador-panzajiri", "tipo": "distincao", "fonte": "Dragão Brasil #233 (p. 38–40)", "modulo": "classes-extras-t20", "detalhe": "rolltag @RetalhadorPanzajiri · Marca Instinto Assassino (+2+floor/2 Furtividade e dano corte) + Talho Tenebroso (danoMultiplicavel 1d8/1d10/1d12 trevas), Ardil da Lâmina, Cortar Almas, Mortalha Afiada e Passo Instantâneo (+3m, +2 Acrobacia)."}, {"nome": "Senhor das Chamas", "icon": "senhor-das-chamas", "tipo": "distincao", "fonte": "Dragão Brasil #233 (p. 41–43)", "modulo": "classes-extras-t20", "detalhe": "rolltag @SenhorDasChamas · Marca Abraço da Chama (RD fogo 10+5×poderes, vuln. frio, troca atributo CD) + Labaredas (flamejante escalável, Bola de Fogo CD Con + passos, rajada), Contos nas Cinzas (–1 PM), Em Chamas (voo/aura), Moldar Fogo (–1 PM) e Obliterar (+1d/PM)."}, {"nome": "Cavaleiro Cerúleo", "icon": "cavaleiro-ceruleo", "tipo": "distincao", "fonte": "Revista T20 #6 — Duelo de Dragões (p. 16–17)", "modulo": "classes-extras-t20", "detalhe": "rolltag @CavaleiroCeruleo · Marca Voar é Viver (Voo 12m ou +6m) + Investida Cerúlea (+1d8/+1d10/+1d12), Acrobacia Aérea (pda=false em Acrobacia, +Defesa armadura pesada), Criar o Firmamento, Nuvem de Aço (rolagem Acrobacia –5 acumulável) e Proteger Sempre (aliados +2 Def/Ref + troca com RD/resistências)."}, {"nome": "Naidora", "icon": "naidora", "tipo": "raca", "fonte": "Revista T20 #6 — Duelo de Dragões (p. 15–16)", "modulo": "classes-extras-t20", "detalhe": "Item type: race completo (Des +2, Car +1, Con –1) com grants automáticos de Alma das Nuvens (+2 vs encantamento), Asas Emplumadas (1 PM → Voo 12m, +2 Def/Ref) e Sentidos Élficos (penumbra, +2 Mist/Perc)."}, {"nome": "Qareen Ubaneri (Variante)", "icon": "mistico", "tipo": "raca", "fonte": "Dragão Brasil #233 (p. 17)", "modulo": "classes-extras-t20", "detalhe": "Sab +1, +1 em dois atributos + 6 habilidades Linhagem Kipane (Água, Ar, Fogo, Luz, Terra, Trevas) com perícias, dano psíquico d*1, manobras e resistência a veneno."}, {"nome": "Zipana", "icon": "zipana", "tipo": "item", "fonte": "Dragão Brasil #233 (p. 21)", "modulo": "classes-extras-t20", "detalhe": "Arma Marcial Leve (T$ 500, 1d4 corte, 19/x2) com 6 efeitos de uso (1 PM) e 6 efeitos de cena para Borir Zipana → 1d8 do elemento escolhido."}, {"nome": "Espada Enigma", "icon": "espada-enigma", "tipo": "item", "fonte": "Revista T20 #6 (p. 23)", "modulo": "classes-extras-t20", "detalhe": "Arma Exótica Híbrida (T$ 750, 1d6 corte, 19/x2, ágil/alongada/desbalanceada) com efeitos para Forma Escudo (+1 Def), Forma Lua (arremesso/Pontaria) e Forma Pilar (adaptável 1d8 perfuração)."}, {"nome": "Cetro do Poder Usurpado", "icon": "cetro-usurpado", "tipo": "item", "fonte": "Revista T20 #6 (p. 24)", "modulo": "classes-extras-t20", "detalhe": "Acessório menor (T$ 9.000) com Raio Arcano embutido ((max(1,@circulo))d8 essência) + efeitos para +1 passo, Kallyanach, Feiticeiro Dracônico (+2 CD) e Devoto de Kallyadranoch (Raio Elemental)."}, {"nome": "Controlar Ar", "icon": "", "tipo": "item", "fonte": "Dragão Brasil #233 (p. 33)", "modulo": "classes-extras-t20", "detalhe": "Magia Divina 2 (Transmutação, 3 PM, médio, cena) com efeitos Ascender/Sopro/Vento, aprimoramento +2 PM (+1 passo de tamanho) e efeito Ascender (–2 ataque)."}, {"nome": "Armas de Fogo Arcanas, Armaduras e Forja", "icon": "", "tipo": "item", "fonte": "As Relíquias do Apocalipse", "modulo": "reliquias-do-apocalipse", "detalhe": "5 armas de fogo arcanas com pente, 3 armaduras + 2 escudos, Pedras/Ladrilhos +1 a +10, 15 materiais ancestrais escaláveis e Runas."}, {"nome": "Origens do Livro Básico (35)", "icon": "", "tipo": "origem", "fonte": "Tormenta20 JdA (p. 85–95)", "modulo": "origens-t20", "detalhe": "Caixa interativa de escolha de 2 benefícios (perícias, ofícios, poderes gerais/combate/Tormenta) + fluxo especial para Amnésico."}, {"nome": "Origens Especiais — Heróis de Arton (30)", "icon": "", "tipo": "origem", "fonte": "Heróis de Arton (p. 46–53)", "modulo": "origens-t20", "detalhe": "Adição automática do poder único + diálogos dedicados para escolhas extras (atributo, poder, magia, habilidade de outra classe)."}, {"nome": "Origens Regionais — Atlas de Arton (66)", "icon": "", "tipo": "origem", "fonte": "Atlas de Arton (p. 470–479)", "modulo": "origens-t20", "detalhe": "Adição automática do poder único (incluindo Desertor da Supremacia embutido no módulo) + escolhas de Ofício/Carisma."}, {"nome": "Origens Regionais de Ubani (4)", "icon": "", "tipo": "origem", "fonte": "Dragão Brasil #233 (p. 20–21)", "modulo": "origens-t20", "detalhe": "Ajudante Nato (caixa de perícia treinada + +10 ajudar), Bori Enredado (+3 PM, +2 Mist, +1 CD), Celebrante da Vida (Dipl/Reli + +5 ubaneris) e Verdugo da Morte (Reli, proficiências, 1 PM +1d corte)."}, {"nome": "Melhorias, Materiais, Encantos e Maldições", "icon": "", "tipo": "sistema", "fonte": "DB / Heróis / Ameaças / Wiki", "modulo": "classes-extras-t20", "detalhe": "33+ melhorias, 13 materiais, 26 encantos de arma e 31 maldições automatizados no sistema e injetados no t20-hayd-itens (chaves cx-*), visíveis também na T20 Hayd Loja e no Importador."}, {"nome": "28 Condições Extras (DB) + Aplicador no Chat", "icon": "", "tipo": "sistema", "fonte": "Wiki Tormenta Collab / DB", "modulo": "classes-extras-t20", "detalhe": "Botão 'Aplicar Condição' no chat, contagem de rodadas, dano por turno com teste de resistência, 28 novas condições no HUD (v13 e v14) e enricher @STATUS[id]."}, {"nome": "25 Defeitos / Complicações de Idade", "icon": "", "tipo": "sistema", "fonte": "Heróis de Arton (p. 291) + Gerais", "modulo": "classes-extras-t20", "detalhe": "19 complicações de idade + 6 defeitos gerais com efeitos automáticos de perícias, PV/PM, deslocamento, Carisma e efeitos de uso (Tosse, Paladar Infantil)."}, {"nome": "Passo de Dano no Crítico", "icon": "", "tipo": "sistema", "fonte": "Regra de arma / homebrew", "modulo": "passo-critico-t20", "detalhe": "Wrapper global em CONFIG.Item.documentClass.prototype.rollDamage que aumenta o passo do dado antes da multiplicação de crítico."}, {"nome": "Energia Divina, Sanidade e Forja de Gudar", "icon": "", "tipo": "sistema", "fonte": "As Relíquias do Apocalipse", "modulo": "reliquias-do-apocalipse", "detalhe": "Recursos automáticos na ficha e token, controle de ED em Técnicas ativas/passivas, aprimoramento +1 a +10 na aba Forja e crítico d100."}];
+    const INT_INTERNAS = [{"from": "importador-fichas-t20", "to": "classes-extras-t20", "desc": "Lê melhorias/encantos via API (criarEfeitosMelhorias, chavePorNome) e adiciona automaticamente habilidades fixas de classe (Cruzado, Sentinela, Comandante, Miragem, Capanga e Místico) usando flags de classe/nível."}, {"from": "importador-fichas-t20", "to": "origens-t20", "desc": "Reconhece as origens importadas da ficha e adiciona o poder único correspondente automaticamente."}, {"from": "origens-t20 & importador-fichas-t20", "to": "t20-sidebar", "desc": "Reutilizam as fontes (Tormenta20, Iowan, Source Sans) e texturas (papel, faixa, botões) direto da pasta do t20-sidebar."}, {"from": "reliquias-do-apocalipse", "to": "t20-sidebar", "desc": "Estiliza a barra lateral com a paleta escura/roxa e a fonte oficial do livro quando o t20-sidebar está ativo."}];
+    const INT_EXTERNAS = [{"from": "classes-extras-t20", "to": "t20-hayd-itens → t20-hayd-loja", "desc": "ponte-itens.mjs injeta melhorias, encantos, materiais e as 31 maldições (chaves cx-*) no catálogo do Hayd Itens; a Hayd Loja e o Importador passam a enxergar tudo sem configuração extra."}, {"from": "importador-fichas-t20", "to": "t20-hayd-itens", "desc": "Quando ativo, aplica melhorias/encantos/materiais direto pela API do t20-hayd-itens (flags, efeitos e preço compatíveis com a T20 Hayd Loja)."}, {"from": "reliquias-do-apocalipse", "to": "t20-hayd-itens & t20-hayd-ui", "desc": "forja.mjs funciona tanto na aba nativa enhancements quanto na aba hayd-itens; reliquias.css sincroniza acentos no modo escuro .t20a-dm."}, {"from": "agrupador-t20", "to": "t20-hayd-ui", "desc": "Usa cascata CSS (--t20a-text-* → --t20dm-text-* → --color-text-dark-*) para contraste perfeito no tema escuro e no tema padrão."}, {"from": "origens-t20 & importador-fichas-t20", "to": "suplementos-de-arton", "desc": "Buscam poderes de origem (Heróis/Atlas), poderes de classe, magias e equipamentos nos 7 compêndios do Suplementos de Arton."}, {"from": "passo-critico-t20", "to": "lib-wrapper", "desc": "Dependência obrigatória para envolver CONFIG.Item.documentClass.prototype.rollDamage com segurança na v13/v14."}];
+
+    const $ = (s) => document.querySelector(s);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    // Tema Pergaminho / Rubro Escuro
+    const root = document.documentElement;
+    function updateThemeBtn() {
+      const isDark = root.getAttribute("data-t20-theme") === "dark";
+      $("#theme-label").textContent = isDark ? "Modo Pergaminho" : "Modo Rubro Escuro";
+    }
+    $("#btn-theme").addEventListener("click", () => {
+      const isDark = root.getAttribute("data-t20-theme") === "dark";
+      if (isDark) root.removeAttribute("data-t20-theme");
+      else root.setAttribute("data-t20-theme", "dark");
+      updateThemeBtn();
+    });
+    updateThemeBtn();
+
+    // Toast & Clipboard
+    let toastTimer;
+    function showToast(msg) {
+      const el = $("#toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      showToast(label || "Copiado para a área de transferência!");
+    }
+
+    // Tabs
+    document.querySelectorAll('[role="tab"]').forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll('[role="tab"]').forEach((b) => b.setAttribute("aria-selected", "false"));
+        document.querySelectorAll('[role="tabpanel"]').forEach((p) => p.classList.add("hidden"));
+        btn.setAttribute("aria-selected", "true");
+        $("#" + btn.dataset.panel).classList.remove("hidden");
+      });
+    });
+
+    // Render Módulos
+    let modCat = "todos";
+    function renderModulos() {
+      const q = $("#search-modulos").value.trim().toLowerCase();
+      const list = MODULES.filter((m) => {
+        if (modCat !== "todos" && m.category !== modCat) return false;
+        if (!q) return true;
+        return [m.title, m.id, m.summary, m.stats, ...m.automated, ...m.integrations, ...m.packs].join(" ").toLowerCase().includes(q);
+      });
+
+      const grid = $("#grid-modulos");
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-box" style="grid-column: 1 / -1;">Nenhum módulo encontrado para "${esc(q)}".</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((m) => {
+        const isLegacy = m.status !== "ativo";
+        const highlights = m.automated.slice(0, 3).map((a) => `<li>${esc(a)}</li>`).join("");
+        const ints = m.integrations.map((i) => `<span class="tag-pill">${esc(i)}</span>`).join("");
+        const iconStrip = m.showcaseIcons && m.showcaseIcons.length
+          ? `<div class="emblem-strip">${m.showcaseIcons.map(([key, label]) =>
+              `<img class="emblem-thumb" src="${ICONS[key]}" alt="${esc(label)}" title="${esc(label)}" loading="lazy" />`
+            ).join("")}</div>`
+          : "";
+
+        return `
+          <article class="mod-card">
+            <div class="mod-banner ${isLegacy ? "is-legacy" : ""}">
+              <h2 class="mod-title">${esc(m.title)}</h2>
+              <span class="mod-ver-badge">v${esc(m.version)}</span>
+            </div>
+            <div class="mod-body">
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div class="mod-meta">
+                  <span class="font-mono">${esc(m.id)} · ${esc(m.compat)}</span>
+                  <span class="status-pill ${isLegacy ? "legado" : "ativo"}">${isLegacy ? "Legado" : "Ativo"}</span>
+                </div>
+                <p class="mod-summary">${esc(m.summary)}</p>
+                <div class="mod-stats">${esc(m.stats)}</div>
+                ${iconStrip}
+                <ul class="mod-bullets">${highlights}</ul>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div class="mod-tags">${ints}</div>
+                <div class="mod-footer">
+                  <button type="button" data-open="${esc(m.id)}" class="btn-t20 btn-t20-sm">
+                    Ver automações (${m.automated.length})
+                  </button>
+                  <button type="button" data-copy-manifest="${esc(m.manifest)}" data-copy-name="${esc(m.title)}" class="btn-outline">
+                    Copiar manifesto
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+
+      grid.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => openModal(b.dataset.open)));
+      grid.querySelectorAll("[data-copy-manifest]").forEach((b) =>
+        b.addEventListener("click", () => copyText(b.dataset.copyManifest, `Manifesto de ${b.dataset.copyName} copiado!`))
+      );
+    }
+
+    $("#search-modulos").addEventListener("input", renderModulos);
+    $("#filter-modulos").querySelectorAll("button").forEach((b) => {
+      b.addEventListener("click", () => {
+        $("#filter-modulos").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true");
+        modCat = b.dataset.cat;
+        renderModulos();
+      });
+    });
+
+    // Modal
+    const modal = $("#modal-detalhe");
+    let modalManifest = "";
+    function openModal(id) {
+      const m = MODULES.find((x) => x.id === id);
+      if (!m) return;
+      modalManifest = m.manifest;
+      $("#modal-titulo").textContent = m.title;
+      $("#modal-sub").textContent = `${m.id} · v${m.version} · ${m.status === "ativo" ? "Ativo" : "Legado"} · ${m.compat}`;
+      $("#modal-github").href = m.github;
+
+      const packsHtml = m.packs.length
+        ? `<div>
+            <h3 class="modal-h3">Compêndios incluídos</h3>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              ${m.packs.map((p) => `<div class="modal-pack">${esc(p)}</div>`).join("")}
+            </div>
+          </div>`
+        : "";
+
+      $("#modal-corpo").innerHTML = `
+        <p style="margin:0;font-family:'T20 Iowan',Georgia,serif;font-size:15px;">${esc(m.summary)}</p>
+        ${packsHtml}
+        <div>
+          <h3 class="modal-h3 ok">O que é automático</h3>
+          <ul class="modal-list">
+            ${m.automated.map((a) => `<li><span style="color:var(--badge-ok-text);font-weight:700;">✓</span><span>${esc(a)}</span></li>`).join("")}
+          </ul>
+        </div>
+        <div>
+          <h3 class="modal-h3">O que continua manual / notas</h3>
+          <ul class="modal-list" style="color:var(--text-muted);">
+            ${m.manual.map((a) => `<li><span>–</span><span>${esc(a)}</span></li>`).join("")}
+          </ul>
+        </div>
+        <div>
+          <h3 class="modal-h3">Integrações</h3>
+          <div class="mod-tags">${m.integrations.map((i) => `<span class="tag-pill">${esc(i)}</span>`).join("")}</div>
+        </div>
+      `;
+      modal.showModal();
+    }
+    $("#modal-fechar").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
+    $("#modal-copiar").addEventListener("click", () => copyText(modalManifest, "Manifest URL copiada!"));
+
+    // Render Catálogo
+    let catTipo = "todos";
+    const TIPO_LABEL = {
+      classe: "Classe",
+      distincao: "Distinção",
+      raca: "Raça",
+      item: "Item / Magia",
+      origem: "Origens",
+      sistema: "Sistema / Regra"
+    };
+    const TIPO_SEAL = {
+      classe: "C",
+      distincao: "D",
+      raca: "R",
+      item: "I",
+      origem: "O",
+      sistema: "S"
+    };
+    function renderCatalogo() {
+      const q = $("#search-catalogo").value.trim().toLowerCase();
+      const rows = CATALOGO.filter((c) => {
+        if (catTipo !== "todos" && c.tipo !== catTipo) return false;
+        if (!q) return true;
+        return [c.nome, c.fonte, c.modulo, c.detalhe, TIPO_LABEL[c.tipo]].join(" ").toLowerCase().includes(q);
+      });
+      $("#empty-catalogo").classList.toggle("hidden", rows.length > 0);
+      $("#tbody-catalogo").innerHTML = rows.map((c) => {
+        const visual = c.icon && ICONS[c.icon]
+          ? `<img class="cat-icon" src="${ICONS[c.icon]}" alt="${esc(c.nome)}" loading="lazy" />`
+          : `<div class="cat-seal" aria-hidden="true">${TIPO_SEAL[c.tipo] || "T"}</div>`;
+        return `
+          <tr>
+            <td>
+              <div class="cat-name-cell">
+                ${visual}
+                <div class="cat-title">${esc(c.nome)}</div>
+              </div>
+            </td>
+            <td><span class="type-badge">${esc(TIPO_LABEL[c.tipo])}</span></td>
+            <td style="font-size:12.5px;color:var(--text-muted);white-space:nowrap;">${esc(c.fonte)}</td>
+            <td class="font-mono" style="font-size:12px;white-space:nowrap;">${esc(c.modulo)}</td>
+            <td style="font-size:13px;line-height:1.5;min-width:260px;">${esc(c.detalhe)}</td>
+          </tr>`;
+      }).join("");
+    }
+    $("#search-catalogo").addEventListener("input", renderCatalogo);
+    $("#filter-catalogo").querySelectorAll("button").forEach((b) => {
+      b.addEventListener("click", () => {
+        $("#filter-catalogo").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true");
+        catTipo = b.dataset.tipo;
+        renderCatalogo();
+      });
+    });
+
+    // Render Integrações
+    function renderIntegracoes() {
+      const mk = (x) => `
+        <li class="int-item">
+          <div class="int-route">${esc(x.from)} → ${esc(x.to)}</div>
+          <p class="int-desc">${esc(x.desc)}</p>
+        </li>`;
+      $("#list-int-internas").innerHTML = INT_INTERNAS.map(mk).join("");
+      $("#list-int-externas").innerHTML = INT_EXTERNAS.map(mk).join("");
+    }
+
+    // Render Manifestos
+    function renderManifestos() {
+      $("#tbody-manifestos").innerHTML = MODULES.map((m) => `
+        <tr>
+          <td>
+            <div class="cat-title">${esc(m.title)}</div>
+            <div style="font-size:12px;color:var(--text-muted);">${m.status === "ativo" ? "Recomendado" : "Legado — absorvido pelo classes-extras-t20"}</div>
+          </td>
+          <td class="font-mono" style="font-size:12.5px;white-space:nowrap;">v${esc(m.version)}</td>
+          <td style="font-size:12.5px;color:var(--text-muted);white-space:nowrap;">${esc(m.compat)}</td>
+          <td class="font-mono" style="font-size:12px;word-break:break-all;max-width:300px;color:var(--text-muted);">${esc(m.manifest)}</td>
+          <td style="text-align:right;white-space:nowrap;">
+            <button type="button" data-copy="${esc(m.manifest)}" data-name="${esc(m.title)}" class="btn-outline">
+              Copiar
+            </button>
+          </td>
+        </tr>`).join("");
+
+      $("#tbody-manifestos").querySelectorAll("[data-copy]").forEach((b) =>
+        b.addEventListener("click", () => copyText(b.dataset.copy, `Manifesto de ${b.dataset.name} copiado!`))
+      );
+    }
+
+    $("#btn-copy-all").addEventListener("click", () => {
+      const urls = MODULES.filter((m) => m.status === "ativo").map((m) => `${m.title} (v${m.version}):\n${m.manifest}`).join("\n\n");
+      copyText(urls, "Todos os 7 manifestos ativos foram copiados!");
+    });
+
+    renderModulos();
+    renderCatalogo();
+    renderIntegracoes();
+    renderManifestos();
+  </script>
+</body>
+</html>
