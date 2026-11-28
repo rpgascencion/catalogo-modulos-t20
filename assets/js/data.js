@@ -1,0 +1,366 @@
+/**
+ * Fonte única de dados verificados de todos os módulos Tormenta20 (rpgascencion).
+ * Usada por index.html e pelas 8 páginas dedicadas em modulos/*.html.
+ */
+window.T20_DATA = {
+  modules: [
+    {
+      id: "classes-extras-t20",
+      title: "Classes e Extras (T20)",
+      shortTitle: "Classes e Extras",
+      version: "0.14.2",
+      status: "ativo",
+      category: "conteudo",
+      style: "t20",
+      compat: "Foundry v13 – v14 (T20 1.5+)",
+      eyebrow: "Compêndios & Automações · Dragão Brasil & Revista T20",
+      summary: "Núcleo de conteúdo extra e automações para Tormenta20: 6 classes, 4 distinções, 2 raças, armas e itens mágicos, 25 defeitos, 28 condições extras, melhorias/encantos/maldições e ponte automática com o T20 Hayd Itens.",
+      manifest: "https://raw.githubusercontent.com/rpgascencion/classes-extras-t20/main/module.json",
+      github: "https://github.com/rpgascencion/classes-extras-t20",
+      stats: "4 compêndios · 198 documentos · 202 Active Effects",
+      kpis: [
+        { val: "4", label: "Compêndios", sub: "LevelDB v13/v14" },
+        { val: "198", label: "Documentos", sub: "Classes, distinções, itens e defeitos" },
+        { val: "202", label: "Active Effects", sub: "Automação real na ficha" },
+        { val: "103+", label: "Melhorias & Condições", sub: "Injetadas no Hayd Itens + HUD" }
+      ],
+      showcaseIcons: [
+        ["mistico", "Místico"],
+        ["capanga", "Capanga"],
+        ["cruzado", "Cruzado"],
+        ["miragem", "Miragem"],
+        ["sentinela", "Sentinela"],
+        ["comandante", "Comandante"],
+        ["cavaleiro-ceruleo", "Cavaleiro Cerúleo"],
+        ["gemeo-do-trovao", "Gêmeo do Trovão"],
+        ["retalhador-panzajiri", "Retalhador Panzajiri"],
+        ["senhor-das-chamas", "Senhor das Chamas"],
+        ["naidora", "Naidora"],
+        ["zipana", "Zipana"],
+        ["espada-enigma", "Espada Enigma"],
+        ["cetro-usurpado", "Cetro do Poder Usurpado"]
+      ],
+      packs: [
+        { nome: "Classes Extras", id: "classes-v2", docs: "134 itens · 95 efeitos", desc: "Sentinela, Comandante, Cruzado, Miragem, Capanga e Místico (DB #233 com 10 habilidades, 33 poderes, 13 Ditames e 18 ordens de Guias Elementais)." },
+        { nome: "Classes Extras – Distinções", id: "distincoes", docs: "24 itens · 54 efeitos", desc: "Gêmeo do Trovão, Retalhador Panzajiri, Senhor das Chamas (DB #233) e Cavaleiro Cerúleo (Revista T20 #6)." },
+        { nome: "Classes Extras – Itens e Magias", id: "itens", docs: "15 itens · 40 efeitos", desc: "Zipana, Espada Enigma, Cetro do Poder Usurpado, Controlar Ar, Naidora (raça) e Qareen Ubaneri (6 Linhagens Kipane)." },
+        { nome: "Classes Extras – Defeitos", id: "complicacoes-v2", docs: "25 itens · 13 efeitos", desc: "19 complicações de idade (Heróis de Arton) + Criado na Cidade, Paladar Infantil, Assombrado, Cria de Nimb, Maneta e Emotivo." }
+      ],
+      automated: [
+        "6 classes completas com PV/PM, perícias, conjuração, flags de classe/nível para o importador e poderes automatizados (incluindo Místico DB #233 com 10 habilidades, 33 poderes, 13 Ditames e 18 ordens de Guias Elementais)",
+        "4 distinções com rolltags oficiais (@GemeoDoTrovao, @RetalhadorPanzajiri, @SenhorDasChamas, @CavaleiroCeruleo) escalando RD, dano, Defesa e perícias sozinhas",
+        "Raça Naidora (type: race) com atributos e grants automáticos das 3 habilidades raciais, mais Qareen Ubaneri (6 Linhagens Kipane)",
+        "Armas e Itens: Zipana (Borir em 6 elementos), Espada Enigma (formas Escudo/Lua/Pilar) e Cetro do Poder Usurpado (Raio Arcano + sinergias dracônicas)",
+        "Botão 'Aplicar Condição' no chat com duração em rodadas/cena, dano por turno e 28 condições extras (DB) registradas no HUD (compatível v13 e v14)",
+        "Enricher @STATUS[id] portado da v14 para a v13 em descrições, chat e diários",
+        "33+ melhorias novas, 13 materiais, 26 encantos de arma e 31 maldições registrados na ficha do sistema e injetados automaticamente no catálogo do t20-hayd-itens (chaves cx-*)",
+        "Conversão automática de efeitos onuse/durationScene para o formato da v14 via compat-v14.mjs"
+      ],
+      manual: [
+        "Escolhas narrativas ou de mesa (ex.: poderes escolhidos ao subir de nível, magias de Ditames, condição de descanso, efeitos de maldições dependentes do mestre)",
+        "Materiais com vestuário (Tixonessica) e Magistral/Obra-Prima não entram no catálogo do t20-hayd-itens"
+      ],
+      integrations: ["tormenta20", "t20-hayd-itens", "t20-hayd-loja", "importador-fichas-t20"]
+    },
+    {
+      id: "origens-t20",
+      title: "Origens Automáticas (T20)",
+      shortTitle: "Origens Automáticas",
+      version: "0.2.5",
+      status: "ativo",
+      category: "conteudo",
+      style: "t20",
+      compat: "Foundry v13 – v14 (T20 1.5+)",
+      eyebrow: "Livro Básico · Heróis de Arton · Atlas de Arton · DB #233",
+      summary: "Compêndio com 135 origens do Tormenta20 (Livro Básico, Heróis de Arton, Atlas de Arton e Dragão Brasil #233). Arrastar uma origem para a ficha aplica perícias, poderes e escolhas extras automaticamente.",
+      manifest: "https://raw.githubusercontent.com/rpgascencion/origens-t20/main/module.json",
+      github: "https://github.com/rpgascencion/origens-t20",
+      stats: "1 compêndio · 140 itens · 8 Active Effects embutidos",
+      kpis: [
+        { val: "135", label: "Origens jogáveis", sub: "LB + Heróis + Atlas + DB #233" },
+        { val: "5", label: "Poderes embutidos", sub: "Desertor + 4 poderes de Ubani" },
+        { val: "8", label: "Active Effects", sub: "Bônus de perícias, PM e CD" },
+        { val: "100%", label: "Drag-and-Drop", sub: "Aplica ao arrastar para a ficha" }
+      ],
+      showcaseIcons: [],
+      packs: [
+        { nome: "Origens", id: "origens", docs: "140 itens · 8 efeitos", desc: "35 do Livro Básico, 30 Especiais (Heróis de Arton), 66 Regionais (Atlas de Arton), 4 de Ubani (DB #233) + 5 poderes de origem embutidos." }
+      ],
+      automated: [
+        "Origens do Livro Básico abrem diálogo interativo para escolher exatamente 2 benefícios (perícia treinada, ofício ou poder geral/combate/Tormenta)",
+        "Amnésico abre caixa dedicada para o mestre escolher perícia + poder e adiciona Lembranças Graduais automaticamente",
+        "Origens de benefício único (Heróis, Atlas e DB #233) adicionam o poder único e preenchem o campo Origem na ficha sem cliques extras",
+        "Escolhas extras automatizadas: Aspirante a herói (+1 atributo), Cosmopolita, Futura Lenda, Estandarte Vivo, Menestrel, Estudante da Academia, De Outro Mundo, Duplo Feérico, Citadino Abastado, Espião e Ajudante Nato (DB #233)",
+        "4 origens de Ubani (DB #233) com poderes próprios embutidos e automatizados (Ajudante Nato, Bori Enredado, Celebrante da Vida, Verdugo da Morte)",
+        "Subtipo ajustado para o nome da origem (compatível com T20 Hayd GMTools) + conversão automática de efeitos onuse no Foundry v14"
+      ],
+      manual: [
+        "Itens físicos iniciais da origem aparecem descritos no texto, mas não são adicionados ao inventário",
+        "Troca por perícia de classe quando o personagem já era treinado na perícia da origem (Heróis/Atlas)"
+      ],
+      integrations: ["tormenta20", "suplementos-de-arton", "t20-sidebar", "importador-fichas-t20"]
+    },
+    {
+      id: "importador-fichas-t20",
+      title: "Importador de Fichas (T20)",
+      shortTitle: "Importador de Fichas",
+      version: "0.6.9",
+      status: "ativo",
+      category: "automacao",
+      style: "t20",
+      compat: "Foundry v13 – v14 (T20 1.5+)",
+      eyebrow: "PDF · Planilha XLSX · Leitor Genérico · API Pública",
+      summary: "Importa fichas completas de personagem a partir de PDF editável (2 páginas), ficha Área de RPG (4 páginas), planilha .xlsx ou qualquer arquivo de texto/PDF/docx com leitura genérica.",
+      manifest: "https://raw.githubusercontent.com/rpgascencion/importador-fichas-t20/main/module.json",
+      github: "https://github.com/rpgascencion/importador-fichas-t20",
+      stats: "API pública · pdf.js embutido · prévia interativa",
+      kpis: [
+        { val: "4+", label: "Formatos lidos", sub: "PDF 2p, PDF 4p, XLSX e genérico" },
+        { val: "100%", label: "Prévia editável", sub: "Revise antes de criar o ator" },
+        { val: "4", label: "Fontes casadas", sub: "Sistema, Suplementos, Origens e Extras" },
+        { val: "API", label: "Exposta no módulo", sub: "importarFicha / lerFicha / planImport" }
+      ],
+      showcaseIcons: [],
+      packs: [],
+      automated: [
+        "Leitura nativa de PDF editável (2 pág.), ficha Área de RPG (4 pág.), planilha .xlsx (com leitura de notas/comentários de célula) e leitor genérico para PDF/docx/txt/md/csv/json/html",
+        "Importa nome, raça, classes e multiclasse, origem (+ poder único via origens-t20), atributos, perícias treinadas e bônus, PV/PM, T$, divindade, poderes, defeitos, magias, armas, armadura/escudo e equipamentos",
+        "Casa nomes nos compêndios do sistema, suplementos-de-arton, origens-t20 e classes-extras-t20 (adicionando habilidades fixas de nível de Cruzado, Sentinela, Comandante, Miragem, Capanga e Místico)",
+        "Extrai melhorias, encantos e materiais direto do nome dos itens, armas, armaduras e escudos e aplica pela API do t20-hayd-itens (ou fallback via classes-extras-t20)",
+        "Expõe API em game.modules.get('importador-fichas-t20').api (importarFicha, lerFicha, planImport, applyImport)"
+      ],
+      manual: [
+        "Conferência final da ficha após importação (o sistema recalcula PV, PM e Defesa)",
+        "Raças com atributos de escolha livre (ex.: Humano) em planilhas sem bônus racial explícito"
+      ],
+      integrations: ["tormenta20", "t20-hayd-itens", "t20-hayd-loja", "classes-extras-t20", "origens-t20", "suplementos-de-arton", "t20-sidebar"]
+    },
+    {
+      id: "reliquias-do-apocalipse",
+      title: "As Relíquias do Apocalipse",
+      shortTitle: "Relíquias do Apocalipse",
+      version: "1.2.2",
+      status: "ativo",
+      category: "campanha",
+      style: "reliquias",
+      compat: "Foundry v13 (T20 1.5+)",
+      eyebrow: "Ambientação Própria · Gudar · Energia Divina & Forja",
+      summary: "Módulo completo de ambientação própria sobre o Tormenta20: Energia Divina (ED), Sanidade, Técnicas Divinas, A Forja de Gudar (+1 a +10 + 15 materiais + Runas), crítico próprio em d100, tema visual exclusivo e livro inteiro em diários.",
+      manifest: "https://raw.githubusercontent.com/rpgascencion/Reliquias-do-Apocalipse/main/module.json",
+      github: "https://github.com/rpgascencion/Reliquias-do-Apocalipse",
+      stats: "5 compêndios · 73 documentos · 5 Active Effects",
+      kpis: [
+        { val: "5", label: "Compêndios", sub: "Livro, armas, forja, bênçãos e mestre" },
+        { val: "73", label: "Documentos", sub: "Diários, armas, pedras, materiais e relíquias" },
+        { val: "+10", label: "Forja de Gudar", sub: "15 materiais ancestrais + Runas" },
+        { val: "ED", label: "Energia & Sanidade", sub: "Recursos na ficha e barras de token" }
+      ],
+      showcaseIcons: [],
+      reliquiasArt: {
+        cover: "../assets/reliquias/img/capa-livro.webp",
+        map: "../assets/reliquias/img/mapa-gudar.webp",
+        items: [
+          ["../assets/reliquias/img/espada-do-nada.webp", "Espada do Nada"],
+          ["../assets/reliquias/img/reliquia-do-tempo.webp", "Relíquia do Tempo"],
+          ["../assets/reliquias/img/runa-do-eco-profano.webp", "Runa do Eco Profano"],
+          ["../assets/reliquias/img/runa-do-nada.webp", "Runa do Nada"]
+        ]
+      },
+      packs: [
+        { nome: "Relíquias: Livro Básico", id: "livro", docs: "7 diários", desc: "Livro completo da ambientação com regras, história, mapa de Gudar e links clicáveis para todos os itens." },
+        { nome: "Relíquias: Armas e Armaduras", id: "equipamentos", docs: "10 itens · 3 efeitos", desc: "5 armas de fogo arcanas com pente, 3 armaduras e 2 escudos próprios." },
+        { nome: "Relíquias: Forja e Materiais", id: "forja", docs: "35 itens", desc: "Pedras de Aprimoramento +1 a +10, Ladrilhos +1 a +10 e 15 Materiais Ancestrais." },
+        { nome: "Relíquias: Bênçãos e Técnicas", id: "bencaos", docs: "13 modelos", desc: "Modelos prontos de Bênção, Marca e Técnicas Divinas (Níveis 0 a 5)." },
+        { nome: "Relíquias: Itens do Mestre", id: "reliquias", docs: "8 itens · 2 efeitos", desc: "Relíquias do Apocalipse, Runas (Nada, Eco Profano) e magias exclusivas." }
+      ],
+      automated: [
+        "Energia Divina (ED) e Sanidade calculados e expostos em system.resources.ed e system.resources.sanidade (compatíveis com barras de token)",
+        "Técnicas Divinas ativas descontam ED (bloqueiam sem saldo) e passivas reservam ED do máximo; descanso recupera ED automaticamente",
+        "A Forja de Gudar (+1 a +10) integrada tanto na aba nativa enhancements quanto na aba hayd-itens: consome pedra/ladrilho e Midares, escala passos/Defesa, aplica materiais ancestrais (+1/+4/+7/+10) e slot de Runa",
+        "Crítico do livro: no 20 natural rola d100 de confirmação (≤ 25) e oferece botão de dano multiplicado pelo atributo de ataque",
+        "Distribuidor de atributos do livro (inicia em 1, 6 pontos, faixa –3 a +3) + tema escuro obsidiana/roxo integrado ao t20-sidebar e ao t20-hayd-ui (.t20a-dm)"
+      ],
+      manual: [
+        "Efeitos situacionais de cena (Mirar, Coronha, Pente Estendido, Infusão Elemental, Injeção Alquímica, recarga de armas de fogo e efeitos +10 de materiais)"
+      ],
+      integrations: ["tormenta20", "t20-sidebar", "t20-hayd-itens", "t20-hayd-ui"]
+    },
+    {
+      id: "agrupador-t20",
+      title: "Agrupador de Magias e Poderes (T20)",
+      shortTitle: "Agrupador (T20)",
+      version: "1.0.2",
+      status: "ativo",
+      category: "ui",
+      style: "t20",
+      compat: "Foundry v11 – v14",
+      eyebrow: "Organização na Ficha · Drag-and-Drop · Contraste Automático",
+      summary: "Módulo unificado que organiza Magias (mantendo círculos internos) e Poderes em pastas customizáveis com cor e arrastar-e-soltar direto na ficha do personagem.",
+      manifest: "https://raw.githubusercontent.com/rpgascencion/agrupador-t20/main/module.json",
+      github: "https://github.com/rpgascencion/agrupador-t20",
+      stats: "Drag-and-drop · Cores customizáveis · Contraste automático",
+      kpis: [
+        { val: "2 em 1", label: "Magias e Poderes", sub: "Unifica os dois agrupadores antigos" },
+        { val: "100%", label: "Flags preservadas", sub: "Não perde pastas já criadas" },
+        { val: "v11–14", label: "Compatibilidade", sub: "Sem _templateCache global" },
+        { val: "Auto", label: "Contraste UI", sub: "Compatível com t20-hayd-ui escuro" }
+      ],
+      showcaseIcons: [],
+      packs: [],
+      automated: [
+        "Unifica agrupador-magias-t20 e modulo-agrupamento-poderes sem colisão de classes",
+        "Preserva 100% das pastas já criadas nas fichas existentes (flags legadas em agrupador-magias-t20 e tormenta20)",
+        "Contraste automático no tema escuro t20-hayd-ui via cascata CSS (--t20a-text-* → --t20dm-text-* → --color-text-dark-*)",
+        "Override seguro de templates compatível com Foundry v13/v14 (sem dependência de _templateCache global)"
+      ],
+      manual: [
+        "Organização e nomeação das pastas é livre por personagem na própria ficha"
+      ],
+      integrations: ["tormenta20", "t20-hayd-ui"]
+    },
+    {
+      id: "passo-critico-t20",
+      title: "Passo no Crítico (T20)",
+      shortTitle: "Passo no Crítico",
+      version: "1.0.1",
+      status: "ativo",
+      category: "automacao",
+      style: "t20",
+      compat: "Foundry v12 – v14 (requer lib-wrapper)",
+      eyebrow: "Combate · Escala Oficial de Passos de Dano",
+      summary: "Aumenta automaticamente o passo de dano de armas configuradas (ex.: Espada de Obsidiana) em 1 ou mais passos ANTES da multiplicação de crítico.",
+      manifest: "https://raw.githubusercontent.com/rpgascencion/passo-critico-t20/main/module.json",
+      github: "https://github.com/rpgascencion/passo-critico-t20",
+      stats: "100% automático no acerto crítico",
+      kpis: [
+        { val: "+Passo", label: "Antes do Crítico", sub: "Escala o dado antes de multiplicar" },
+        { val: "libWrapper", label: "Hook seguro", sub: "Sem conflito com outros módulos" },
+        { val: "v12–14", label: "Foundry VTT", sub: "Corrigido para documentClass v13+" },
+        { val: "0", label: "Cliques extras", sub: "Dispara direto na rolagem de dano" }
+      ],
+      showcaseIcons: [],
+      packs: [],
+      automated: [
+        "Intercepta CONFIG.Item.documentClass.prototype.rollDamage via libWrapper (corrigido para Foundry v13+)",
+        "Detecta crítico automaticamente e sobe o dado na tabela oficial de passos de dano de Tormenta20 antes da multiplicação"
+      ],
+      manual: [
+        "Configurar quais armas recebem a regra nas configurações do módulo"
+      ],
+      integrations: ["tormenta20", "lib-wrapper"]
+    },
+    {
+      id: "t20-sidebar",
+      title: "T20 Sidebar",
+      shortTitle: "T20 Sidebar",
+      version: "2.1.3",
+      status: "ativo",
+      category: "ui",
+      style: "t20",
+      compat: "Foundry v13 – v14",
+      eyebrow: "Identidade Visual Livro Básico · Claro & Escuro",
+      summary: "Estiliza todas as abas da barra lateral do Foundry com a identidade visual do Livro Básico de Tormenta20, com modo claro e escuro individual por jogador.",
+      manifest: "https://raw.githubusercontent.com/rpgascencion/t20-sidebar/main/module.json",
+      github: "https://github.com/rpgascencion/t20-sidebar",
+      stats: "Modo claro/escuro por jogador · Kit visual compartilhado",
+      kpis: [
+        { val: "2", label: "Temas nativos", sub: "Pergaminho (claro) e Rubro Escuro" },
+        { val: "6", label: "Fontes oficiais", sub: "Tormenta20, Iowan e Source Sans" },
+        { val: "Todas", label: "Abas estilizadas", sub: "Inclusive abas de módulos novos" },
+        { val: "Hook", label: "Extensível", sub: "Dispara t20-sidebar.tabStyled" }
+      ],
+      showcaseIcons: [],
+      packs: [],
+      automated: [
+        "Aplica automaticamente a classe .t20-tab em todas as abas (inclusive abas de novos módulos) e dispara o hook t20-sidebar.tabStyled",
+        "Fornece o kit de fontes (Tormenta20, Iowan Old Style, Source Sans Pro) e texturas (papel, faixas, botões) reutilizado por origens-t20, importador-fichas-t20 e Relíquias do Apocalipse"
+      ],
+      manual: [
+        "Escolha entre modo claro e escuro nas configurações de cliente de cada jogador"
+      ],
+      integrations: ["reliquias-do-apocalipse", "importador-fichas-t20", "origens-t20"]
+    },
+    {
+      id: "condicoes-automaticas-t20",
+      title: "Condições Automáticas (T20)",
+      shortTitle: "Condições Automáticas",
+      version: "1.1.1",
+      status: "legado",
+      category: "automacao",
+      style: "t20",
+      compat: "Foundry v12 – v14 (absorvido pelo classes-extras-t20)",
+      eyebrow: "Módulo Legado · Embutido no Classes e Extras",
+      summary: "Módulo avulso original do botão 'Aplicar Condição' no chat com duração em rodadas e dano automático por turno. Hoje já está embutido dentro do classes-extras-t20.",
+      manifest: "https://raw.githubusercontent.com/rpgascencion/condicoes-automaticas-t20/main/module.json",
+      github: "https://github.com/rpgascencion/condicoes-automaticas-t20",
+      stats: "Substituído pelo classes-extras-t20 (use só se quiser avulso)",
+      kpis: [
+        { val: "Legado", label: "Status", sub: "Absorvido pelo classes-extras-t20" },
+        { val: "Chat", label: "Botão rápido", sub: "Aplica condições no alvo direto do card" },
+        { val: "Turno", label: "Dano contínuo", sub: "Rola dano e teste de resistência" },
+        { val: "28+", label: "Condições HUD", sub: "Lê condições extras em statusEffects" }
+      ],
+      showcaseIcons: [],
+      packs: [],
+      automated: [
+        "Botão 'Aplicar Condição' no chat (ao lado do dano) com duração em rodadas/cena/manual",
+        "Dano contínuo automático no início do turno do alvo com diálogo de teste de resistência padrão (ex.: Sangrando Fort CD 15)",
+        "Lê também as 28 condições extras registradas em CONFIG.statusEffects"
+      ],
+      manual: [
+        "Desative este módulo se já estiver usando o classes-extras-t20 no mesmo mundo para não duplicar botões"
+      ],
+      integrations: ["tormenta20"]
+    }
+  ],
+
+  catalogo: [
+    { nome: "Místico", icon: "mistico", tipo: "classe", fonte: "Dragão Brasil #233 (p. 22–32)", modulo: "classes-extras-t20", detalhe: "16+4 PV, 4 PM + Sab, 10 habilidades (Afinidade Elemental com RD escalável em 6 elementos, Combate Elemental +1d6/PM + ataque +2×círculo, Sexto Sentido min(@sab,@nvl.mistico), Afinidade Concentrada +2 CD/+1d, Comunhão Suprema), 33 poderes, 13 Ditames e 18 ordens de Guias Elementais." },
+    { nome: "Capanga", icon: "capanga", tipo: "classe", fonte: "Dragão Brasil #223 (p. 63–65)", modulo: "classes-extras-t20", detalhe: "Variante do Ladino (12+3 PV, 4 PM): Ataque Furtivo Brutal ((floor((@nvl.capanga+1)/2))d8), Rápido e Rasteiro (+2/+4/+6 Defesa/Iniciativa/dano), Cara Feia (+5), Flanquear Aprimorado (+2) e Debulhar Inimigos (5 PM)." },
+    { nome: "Cruzado", icon: "cruzado", tipo: "classe", fonte: "Dragão Brasil #223 (p. 65–67)", modulo: "classes-extras-t20", detalhe: "16+4 PV, 5 PM + Sab, conjuração Sabedoria, perícias e habilidades de classe marcadas com nível para o importador." },
+    { nome: "Miragem", icon: "miragem", tipo: "classe", fonte: "Dragão Brasil #211 (p. 49–51)", modulo: "classes-extras-t20", detalhe: "Variante do Caçador (3 PM/nível): Dança da Areia com dado escalando a cada 4 níveis, RD 20 do Mestre do Deserto, mais 5 poderes de caçador." },
+    { nome: "Sentinela", icon: "sentinela", tipo: "classe", fonte: "Dragão Brasil #222 (p. 60–61)", modulo: "classes-extras-t20", detalhe: "12+4 PV, 5 PM + Int, conjuração Inteligência, Gladiomancia (Defesa/Luta/dano com Int + Mago de Combate) e Ataque Extra (2 PM)." },
+    { nome: "Comandante", icon: "comandante", tipo: "classe", fonte: "Dragão Brasil #222 (p. 57–60)", modulo: "classes-extras-t20", detalhe: "Autoconfiança (Car na Defesa), Coordenar (rolagem por patamar), Presença de Liderança (+2 Intimidação / +2 Carisma na cena) e 10 Direcionamentos." },
+
+    { nome: "Gêmeo do Trovão", icon: "gemeo-do-trovao", tipo: "distincao", fonte: "Dragão Brasil #233 (p. 34–37)", modulo: "classes-extras-t20", detalhe: "rolltag @GemeoDoTrovao · Marca Comunhão Elétrica (RD eletricidade 10+5×poderes, vuln. ácido, troca atributo CD) + Dínamo Vivo (raios/cargas), Atração e Repulsão, Escudo Cintilante, Salto Trovejante e Super Choque (d12/ignora RD)." },
+    { nome: "Retalhador Panzajiri", icon: "retalhador-panzajiri", tipo: "distincao", fonte: "Dragão Brasil #233 (p. 38–40)", modulo: "classes-extras-t20", detalhe: "rolltag @RetalhadorPanzajiri · Marca Instinto Assassino (+2+floor/2 Furtividade e dano corte) + Talho Tenebroso (danoMultiplicavel 1d8/1d10/1d12 trevas), Ardil da Lâmina, Cortar Almas, Mortalha Afiada e Passo Instantâneo (+3m, +2 Acrobacia)." },
+    { nome: "Senhor das Chamas", icon: "senhor-das-chamas", tipo: "distincao", fonte: "Dragão Brasil #233 (p. 41–43)", modulo: "classes-extras-t20", detalhe: "rolltag @SenhorDasChamas · Marca Abraço da Chama (RD fogo 10+5×poderes, vuln. frio, troca atributo CD) + Labaredas (flamejante escalável, Bola de Fogo CD Con + passos, rajada), Contos nas Cinzas (–1 PM), Em Chamas (voo/aura), Moldar Fogo (–1 PM) e Obliterar (+1d/PM)." },
+    { nome: "Cavaleiro Cerúleo", icon: "cavaleiro-ceruleo", tipo: "distincao", fonte: "Revista T20 #6 — Duelo de Dragões (p. 16–17)", modulo: "classes-extras-t20", detalhe: "rolltag @CavaleiroCeruleo · Marca Voar é Viver (Voo 12m ou +6m) + Investida Cerúlea (+1d8/+1d10/+1d12), Acrobacia Aérea (pda=false em Acrobacia, +Defesa armadura pesada), Criar o Firmamento, Nuvem de Aço (rolagem Acrobacia –5 acumulável) e Proteger Sempre (aliados +2 Def/Ref + troca com RD/resistências)." },
+
+    { nome: "Naidora", icon: "naidora", tipo: "raca", fonte: "Revista T20 #6 — Duelo de Dragões (p. 15–16)", modulo: "classes-extras-t20", detalhe: "Item type: race completo (Des +2, Car +1, Con –1) com grants automáticos de Alma das Nuvens (+2 vs encantamento), Asas Emplumadas (1 PM → Voo 12m, +2 Def/Ref) e Sentidos Élficos (penumbra, +2 Mist/Perc)." },
+    { nome: "Qareen Ubaneri (Variante)", icon: "mistico", tipo: "raca", fonte: "Dragão Brasil #233 (p. 17)", modulo: "classes-extras-t20", detalhe: "Sab +1, +1 em dois atributos + 6 habilidades Linhagem Kipane (Água, Ar, Fogo, Luz, Terra, Trevas) com perícias, dano psíquico d*1, manobras e resistência a veneno." },
+
+    { nome: "Zipana", icon: "zipana", tipo: "item", fonte: "Dragão Brasil #233 (p. 21)", modulo: "classes-extras-t20", detalhe: "Arma Marcial Leve (T$ 500, 1d4 corte, 19/x2) com 6 efeitos de uso (1 PM) e 6 efeitos de cena para Borir Zipana → 1d8 do elemento escolhido." },
+    { nome: "Espada Enigma", icon: "espada-enigma", tipo: "item", fonte: "Revista T20 #6 (p. 23)", modulo: "classes-extras-t20", detalhe: "Arma Exótica Híbrida (T$ 750, 1d6 corte, 19/x2, ágil/alongada/desbalanceada) com efeitos para Forma Escudo (+1 Def), Forma Lua (arremesso/Pontaria) e Forma Pilar (adaptável 1d8 perfuração)." },
+    { nome: "Cetro do Poder Usurpado", icon: "cetro-usurpado", tipo: "item", fonte: "Revista T20 #6 (p. 24)", modulo: "classes-extras-t20", detalhe: "Acessório menor (T$ 9.000) com Raio Arcano embutido ((max(1,@circulo))d8 essência) + efeitos para +1 passo, Kallyanach, Feiticeiro Dracônico (+2 CD) e Devoto de Kallyadranoch (Raio Elemental)." },
+    { nome: "Controlar Ar", icon: "", tipo: "item", fonte: "Dragão Brasil #233 (p. 33)", modulo: "classes-extras-t20", detalhe: "Magia Divina 2 (Transmutação, 3 PM, médio, cena) com efeitos Ascender/Sopro/Vento, aprimoramento +2 PM (+1 passo de tamanho) e efeito Ascender (–2 ataque)." },
+    { nome: "Armas de Fogo Arcanas, Armaduras e Forja", icon: "", tipo: "item", fonte: "As Relíquias do Apocalipse", modulo: "reliquias-do-apocalipse", detalhe: "5 armas de fogo arcanas com pente, 3 armaduras + 2 escudos, Pedras/Ladrilhos +1 a +10, 15 materiais ancestrais escaláveis e Runas." },
+
+    { nome: "Origens do Livro Básico (35)", icon: "", tipo: "origem", fonte: "Tormenta20 JdA (p. 85–95)", modulo: "origens-t20", detalhe: "Caixa interativa de escolha de 2 benefícios (perícias, ofícios, poderes gerais/combate/Tormenta) + fluxo especial para Amnésico." },
+    { nome: "Origens Especiais — Heróis de Arton (30)", icon: "", tipo: "origem", fonte: "Heróis de Arton (p. 46–53)", modulo: "origens-t20", detalhe: "Adição automática do poder único + diálogos dedicados para escolhas extras (atributo, poder, magia, habilidade de outra classe)." },
+    { nome: "Origens Regionais — Atlas de Arton (66)", icon: "", tipo: "origem", fonte: "Atlas de Arton (p. 470–479)", modulo: "origens-t20", detalhe: "Adição automática do poder único (incluindo Desertor da Supremacia embutido no módulo) + escolhas de Ofício/Carisma." },
+    { nome: "Origens Regionais de Ubani (4)", icon: "", tipo: "origem", fonte: "Dragão Brasil #233 (p. 20–21)", modulo: "origens-t20", detalhe: "Ajudante Nato (caixa de perícia treinada + +10 ajudar), Bori Enredado (+3 PM, +2 Mist, +1 CD), Celebrante da Vida (Dipl/Reli + +5 ubaneris) e Verdugo da Morte (Reli, proficiências, 1 PM +1d corte)." },
+
+    { nome: "Melhorias, Materiais, Encantos e Maldições", icon: "", tipo: "sistema", fonte: "DB / Heróis / Ameaças / Wiki", modulo: "classes-extras-t20", detalhe: "33+ melhorias, 13 materiais, 26 encantos de arma e 31 maldições automatizados no sistema e injetados no t20-hayd-itens (chaves cx-*), visíveis também na T20 Hayd Loja e no Importador." },
+    { nome: "28 Condições Extras (DB) + Aplicador no Chat", icon: "", tipo: "sistema", fonte: "Wiki Tormenta Collab / DB", modulo: "classes-extras-t20", detalhe: "Botão 'Aplicar Condição' no chat, contagem de rodadas, dano por turno com teste de resistência, 28 novas condições no HUD (v13 e v14) e enricher @STATUS[id]." },
+    { nome: "25 Defeitos / Complicações de Idade", icon: "", tipo: "sistema", fonte: "Heróis de Arton (p. 291) + Gerais", modulo: "classes-extras-t20", detalhe: "19 complicações de idade + 6 defeitos gerais com efeitos automáticos de perícias, PV/PM, deslocamento, Carisma e efeitos de uso (Tosse, Paladar Infantil)." },
+    { nome: "Passo de Dano no Crítico", icon: "", tipo: "sistema", fonte: "Regra de arma / homebrew", modulo: "passo-critico-t20", detalhe: "Wrapper global em CONFIG.Item.documentClass.prototype.rollDamage que aumenta o passo do dado antes da multiplicação de crítico." },
+    { nome: "Energia Divina, Sanidade e Forja de Gudar", icon: "", tipo: "sistema", fonte: "As Relíquias do Apocalipse", modulo: "reliquias-do-apocalipse", detalhe: "Recursos automáticos na ficha e token, controle de ED em Técnicas ativas/passivas, aprimoramento +1 a +10 na aba Forja e crítico d100." }
+  ],
+
+  intInternas: [
+    { from: "importador-fichas-t20", to: "classes-extras-t20", mods: ["importador-fichas-t20", "classes-extras-t20"], desc: "Lê melhorias/encantos via API (criarEfeitosMelhorias, chavePorNome) e adiciona automaticamente habilidades fixas de classe (Cruzado, Sentinela, Comandante, Miragem, Capanga e Místico) usando flags de classe/nível." },
+    { from: "importador-fichas-t20", to: "origens-t20", mods: ["importador-fichas-t20", "origens-t20"], desc: "Reconhece as origens importadas da ficha e adiciona o poder único correspondente automaticamente." },
+    { from: "origens-t20 & importador-fichas-t20", to: "t20-sidebar", mods: ["origens-t20", "importador-fichas-t20", "t20-sidebar"], desc: "Reutilizam as fontes (Tormenta20, Iowan, Source Sans) e texturas (papel, faixa, botões) direto da pasta do t20-sidebar." },
+    { from: "reliquias-do-apocalipse", to: "t20-sidebar", mods: ["reliquias-do-apocalipse", "t20-sidebar"], desc: "Estiliza a barra lateral com a paleta escura/roxa e a fonte oficial do livro quando o t20-sidebar está ativo." }
+  ],
+
+  intExternas: [
+    { from: "classes-extras-t20", to: "t20-hayd-itens → t20-hayd-loja", mods: ["classes-extras-t20"], desc: "ponte-itens.mjs injeta melhorias, encantos, materiais e as 31 maldições (chaves cx-*) no catálogo do Hayd Itens; a Hayd Loja e o Importador passam a enxergar tudo sem configuração extra." },
+    { from: "importador-fichas-t20", to: "t20-hayd-itens", mods: ["importador-fichas-t20"], desc: "Quando ativo, aplica melhorias/encantos/materiais direto pela API do t20-hayd-itens (flags, efeitos e preço compatíveis com a T20 Hayd Loja)." },
+    { from: "reliquias-do-apocalipse", to: "t20-hayd-itens & t20-hayd-ui", mods: ["reliquias-do-apocalipse"], desc: "forja.mjs funciona tanto na aba nativa enhancements quanto na aba hayd-itens; reliquias.css sincroniza acentos no modo escuro .t20a-dm." },
+    { from: "agrupador-t20", to: "t20-hayd-ui", mods: ["agrupador-t20"], desc: "Usa cascata CSS (--t20a-text-* → --t20dm-text-* → --color-text-dark-*) para contraste perfeito no tema escuro e no tema padrão." },
+    { from: "origens-t20 & importador-fichas-t20", to: "suplementos-de-arton", mods: ["origens-t20", "importador-fichas-t20"], desc: "Buscam poderes de origem (Heróis/Atlas), poderes de classe, magias e equipamentos nos 7 compêndios do Suplementos de Arton." },
+    { from: "passo-critico-t20", to: "lib-wrapper", mods: ["passo-critico-t20"], desc: "Dependência obrigatória para envolver CONFIG.Item.documentClass.prototype.rollDamage com segurança na v13/v14." }
+  ]
+};
