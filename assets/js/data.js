@@ -319,37 +319,37 @@ window.T20_DATA = {
       id: "duelo-de-dragoes-t20",
       title: "Revista Tormenta20: Duelo de Dragões (T20)",
       shortTitle: "Duelo de Dragões",
-      version: "1.0.0",
+      version: "1.1.0",
       status: "ativo",
       category: "campanha",
       style: "t20",
       compat: "Foundry v13 – v14 (T20 1.5+)",
-      eyebrow: "Campanha Completa #01 a #20 · Importador 1-Clique · 6 Dragões-Reis",
-      summary: "Adaptação completa da campanha Duelo de Dragões (Revista Tormenta20 #01 a #20, do 1º ao 20º nível) para Foundry VTT: 20 Aventuras nativas com botão 'Importar Aventura' e capas oficiais, 185 atores (170 ameaças/NPCs incluindo os 6 Dragões-Reis, Edauros e Uriel + 15 Perigos Complexos), 31 itens/armas/artefatos/culinária/venenos/materiais/poderes, 53 mapas táticos (7 com paredes e iluminação) e 14 diários/handouts ilustrados — 100% local em .webp.",
+      eyebrow: "Campanha Completa #01 a #20 · Assets Oficiais da Revista · Importador 1-Clique",
+      summary: "Adaptação completa da campanha Duelo de Dragões (Revista Tormenta20 #01 a #20, do 1º ao 20º nível) para Foundry VTT: 20 Aventuras nativas com botão 'Importar Aventura' e capas oficiais, 185 atores (170 ameaças/NPCs incluindo os 6 Dragões-Reis, Edauros e Uriel + 15 Perigos Complexos) com 129 tokens oficiais da Jambô, 31 itens/armas/artefatos/pratos/venenos/materiais/poderes, 65 mapas táticos (56 oficiais da revista #01–#19 + 7 cenas com paredes/luz + 2 da #20) e 24 diários com 29 handouts oficiais — 100% local em .webp.",
       manifest: "https://raw.githubusercontent.com/rpgascencion/duelo-de-dragoes-t20/main/module.json",
       github: "https://github.com/rpgascencion/duelo-de-dragoes-t20",
-      stats: "5 compêndios · 20 Aventuras (Importar) · 303 documentos · 53 mapas",
+      stats: "5 compêndios · 20 Aventuras (Importar) · 325 documentos · 65 mapas",
       kpis: [
         { val: "20", label: "Aventuras (Importar)", sub: "Edições #01–#20 com 'Importar Aventura' em 1 clique" },
-        { val: "185", label: "Ameaças & Perigos", sub: "170 criaturas (6 Dragões-Reis + Edauros) + 15 Perigos" },
-        { val: "31", label: "Itens & Poderes", sub: "Armas, artefatos, pratos, venenos, materiais e Método Zaratt" },
-        { val: "53", label: "Mapas & 14 Diários", sub: "7 cenas com paredes/luz + cartas e handouts oficiais" }
+        { val: "185", label: "Ameaças & Perigos", sub: "170 criaturas (129 tokens oficiais Jambô) + 15 Perigos" },
+        { val: "65", label: "Mapas Táticos", sub: "56 oficiais da revista (#01–#19) + 7 com paredes/luz + 2 (#20)" },
+        { val: "24", label: "Diários & 31 Itens", sub: "29 handouts oficiais + armas, artefatos, pratos e Método Zaratt" }
       ],
       showcaseIcons: [],
       packs: [
         { nome: "Duelo de Dragões — Aventuras (Importar)", id: "duelo-de-dragoes-aventuras", docs: "20 Aventuras nativas (type: Adventure)", desc: "Todas as 20 edições (Inverno Inesperado #01 até Duelo de Dragões #20) com capas oficiais, resumo, pastas organizadas e botão nativo 'Importar Aventura' de 1 clique." },
-        { nome: "Duelo de Dragões — Ameaças e Perigos", id: "duelo-de-dragoes-ameacas", docs: "185 atores em 21 pastas", desc: "Todas as ameaças e NPCs de #01 a #20 (incluindo Uriel #07, Trishantyr, Stridnix, Khirollandra, Mojo'sarindi, Ullgrivizztan, Lyuba, Edauros e todos os 6 Dragões-Reis: Sckhar, Benthos, Hydora, Mzzileyn, Zadbblein e Beluhga) + todos os 15 Perigos Complexos." },
+        { nome: "Duelo de Dragões — Ameaças e Perigos", id: "duelo-de-dragoes-ameacas", docs: "185 atores em 21 pastas", desc: "Todas as ameaças e NPCs de #01 a #20 (incluindo Uriel #07, Trishantyr, Stridnix, Khirollandra, Mojo'sarindi, Ullgrivizztan, Lyuba, Edauros e todos os 6 Dragões-Reis: Sckhar, Benthos, Hydora, Mzzileyn, Zadbblein e Beluhga) com 129 tokens oficiais da Jambô + todos os 15 Perigos Complexos." },
         { nome: "Duelo de Dragões — Itens, Armas e Poderes", id: "duelo-de-dragoes-itens", docs: "31 itens em 4 pastas", desc: "Espada Enigma, Lança do Guerreiro Dragão, Pistola-Punhal, Katar, Arpão, Casaco Braseiro, Cetro do Poder Usurpado, Coroa das Serpes, Pentalépide de Kryzzaorin, Hexalépide Draco-Real, Culinária (Pequenos e Sckharjagar), Venenos, Soro Supremo, Vidro Selentino, Quitina Razza, Melhorias Guarda/Tesoura, Método Zaratt e Parceiros." },
-        { nome: "Duelo de Dragões — Mapas e Cenas", id: "duelo-de-dragoes-cenas", docs: "53 cenas em 20 pastas", desc: "Mapas táticos para todas as 20 edições em .webp com grade métrica 1,5m — incluindo 7 cenas com paredes e iluminação pré-configuradas (Prisma Prudente, Estalagem dos Pequenos, Porão, Ermos Gelados, Carruagem Aérea, A Casa Oculta e Floresta Sombria) e mapas oficiais das revistas." },
-        { nome: "Duelo de Dragões — Diários e Handouts", id: "duelo-de-dragoes-diarios", docs: "14 diários em 2 pastas", desc: "Guia geral dos 4 Patamares, notas de aventura importadas (#01 e #02) e handouts ilustrados locais: 4 Cartas no Alojamento, Jogo da Concha, Mapa da Mão de Safira, Carta da Cerise, todas as 6 Correspondências de Edauros e Hexalépide Draco-Real." }
+        { nome: "Duelo de Dragões — Mapas e Cenas", id: "duelo-de-dragoes-cenas", docs: "65 cenas em 20 pastas", desc: "Todos os 56 mapas táticos oficiais da Jambô (#01 a #19, versões limpas sem grid + versão Mestre do Covil dos Cultistas) + 7 cenas extras com paredes e iluminação pré-configuradas + 2 mapas épicos da Edição #20, todos em .webp com grade métrica 1,5m." },
+        { nome: "Duelo de Dragões — Diários e Handouts", id: "duelo-de-dragoes-diarios", docs: "24 diários em 2 pastas", desc: "Guia geral dos 4 Patamares, notas de aventura importadas (#01 e #02) e 29 handouts oficiais ilustrados em .webp: 4 Cartas no Alojamento, Jogo da Concha, Terra dos Pequenos, Carta da Cerise, Aparelho de Mana, Vista de Villent, Brasão Cerúleo, Castelo Monteclaro, Pentalépide, Carta para o Barão, 6 Correspondências de Edauros, Dia do Tributo, Montanha da Tempestade e Hexalépide Draco-Real." }
       ],
       automated: [
         "Compêndio nativo de Aventuras (type: Adventure) com botão 'Importar Aventura' em 1 clique para cada uma das 20 edições (#01 a #20), trazendo pastas organizadas de Atores, Itens, Cenas e Diários",
         "100% das ameaças e NPCs de #01 a #20 (incluindo todas as edições #11 a #20 inéditas no Foundry, os 6 Dragões-Reis, Edauros e Uriel #07) com ataques e habilidades roláveis embutidos",
         "Todos os 15 Perigos Complexos como atores nativos (type: hazard): Jornada pelos Esgotos, Fuga da Torre, Obter Recursos, Avalanche Menor, Ermos Gelados, Céus Hostis, Deslizamento, Tempestade Fluvial, Tyros, Thenarallan, Incêndio, Museu de Durtras, Presentes para Sckhar, Jornada Subaquática e Vagalhão Kobold",
-        "163 tokens locais (.webp) com as molduras oficiais do Tormenta20 conforme o tamanho da criatura (1q Médio, 2q Grande, 3q Enorme, 6q Colossal e PJ para Aliados) — zero links externos",
+        "163 tokens locais (.webp): 129 tokens oficiais da Jambô Editora (já com molduras oficiais T20 por tamanho e efeito pop-out) + 19 tokens com moldura oficial T20 + 15 emblemas de Perigos Complexos — zero links externos",
         "31 itens exclusivos com Active Effects (Casaco Braseiro, Lança do Guerreiro Dragão, Pentalépide, Hexalépide, Coroa das Serpes, Bolo de Linhaça, Licor de Lágrimas, Melhoria Guarda e Parceiros) + compatibilidade transparente v13/v14 via compat-v14.mjs",
-        "53 mapas táticos locais em .webp (7 com paredes e iluminação do Foundry já escaladas) + 14 diários com todas as cartas e handouts oficiais em .webp"
+        "65 mapas táticos locais em .webp (56 mapas oficiais da Jambô #01–#19 + 7 cenas com paredes e iluminação do Foundry já escaladas + 2 da #20) + 24 diários com 29 handouts oficiais"
       ],
       manual: [
         "Escolha de presentes no Dia do Tributo (#16) e aliança entre Stridnix ou Khirollandra conduzidas narrativamente pelo mestre",
@@ -414,6 +414,8 @@ window.T20_DATA = {
     { nome: "Armas de Fogo Arcanas, Armaduras e Forja", icon: "", tipo: "item", fonte: "As Relíquias do Apocalipse", modulo: "reliquias-do-apocalipse", detalhe: "5 armas de fogo arcanas com pente, 3 armaduras + 2 escudos, Pedras/Ladrilhos +1 a +10, 15 materiais ancestrais escaláveis e Runas." },
     { nome: "Coração de Rubi — Armas, Artefatos, Itens e Poderes (81)", icon: "", tipo: "item", fonte: "Jornada Heroica: Coração de Rubi (JdA)", modulo: "coracao-de-rubi-t20", detalhe: "Parvathar, Coração de Rubi (Lança de Aharadak), Espada da Tormenta, Arsenal de Rhond (6 armas lendárias), Armadura Rubra, Mahou-Jutsu, Itens de Salistick, Itens do Leilão de Bac Arat, Parceiros e todas as 28 Propriedades Específicas das Armas de Rhond." },
     { nome: "Coração de Rubi — Ameaças, Perigos (86) e Mapas (71)", icon: "", tipo: "sistema", fonte: "Jornada Heroica: Coração de Rubi (JdA)", modulo: "coracao-de-rubi-t20", detalhe: "Aventuras 1 a 6 completas com 79 ameaças e NPCs, 7 Perigos Complexos (type: hazard), 71 cenas táticas em .webp e 99 tokens locais com molduras oficiais do Tormenta20." },
+    { nome: "Duelo de Dragões — Armas, Artefatos, Pratos e Poderes (31)", icon: "", tipo: "item", fonte: "Revista Tormenta20 #01–#20", modulo: "duelo-de-dragoes-t20", detalhe: "Espada Enigma, Lança do Guerreiro Dragão, Pistola-Punhal, Katar, Arpão, Casaco Braseiro, Cetro do Poder Usurpado, Coroa das Serpes, Pentalépide de Kryzzaorin, Hexalépide Draco-Real, Culinária dos Pequenos e Sckharjagar, Veneno Batráquio, Peçonha Flamejante, Soro Supremo, Vidro Selentino, Quitina Razza, Melhorias Guarda/Tesoura, Método Zaratt e Parceiros." },
+    { nome: "Duelo de Dragões — 20 Aventuras, 185 Atores, 65 Mapas e 24 Diários", icon: "", tipo: "sistema", fonte: "Revista Tormenta20 #01–#20", modulo: "duelo-de-dragoes-t20", detalhe: "Campanha completa do 1º ao 20º nível com importação 1-clique (20 Aventuras), 170 ameaças/NPCs (129 tokens oficiais da Jambô, 6 Dragões-Reis, Edauros, Uriel), 15 Perigos Complexos (type: hazard), 65 mapas (56 oficiais da revista #01–#19 + 7 com paredes/luz + 2 da #20) e 24 diários com 29 handouts oficiais." },
 
     { nome: "Origens do Livro Básico (35)", icon: "", tipo: "origem", fonte: "Tormenta20 JdA (p. 85–95)", modulo: "origens-t20", detalhe: "Caixa interativa de escolha de 2 benefícios (perícias, ofícios, poderes gerais/combate/Tormenta) + fluxo especial para Amnésico." },
     { nome: "Origens Especiais — Heróis de Arton (30)", icon: "", tipo: "origem", fonte: "Heróis de Arton (p. 46–53)", modulo: "origens-t20", detalhe: "Adição automática do poder único + diálogos dedicados para escolhas extras (atributo, poder, magia, habilidade de outra classe)." },
