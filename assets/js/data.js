@@ -8,20 +8,20 @@ window.T20_DATA = {
       id: "classes-extras-t20",
       title: "Classes e Extras (T20)",
       shortTitle: "Classes e Extras",
-      version: "0.15.0",
+      version: "0.15.1",
       status: "ativo",
       category: "conteudo",
       style: "t20",
       compat: "Foundry v13 – v14 (T20 1.5+)",
-      eyebrow: "Compêndios & Automações · Dragão Brasil (#211–#233) & Revista T20",
-      summary: "Núcleo de conteúdo extra e automações para Tormenta20: 6 classes (Miragem revisada DB #231), 8 distinções (DB #215/#232/#233 e RT20 #6), 9 raças/variantes (DB #224/#231/#233 e RT20 #6), 38 poderes de combate (DB #227), Licantropia Artoniana (DB #232), 20 Divinas Organizações (DB #228), Arsenal da Alvorada (DB #221), 10 Lâminas de Sir Duncan (DB #222), Bússola da Sina (DB #217), Origens de Halak-Tûr (DB #231), 25 defeitos, 28 condições extras e melhorias/encantos/maldições com ponte automática para o T20 Hayd Itens.",
+      eyebrow: "Compêndios & Automações · Dragão Brasil (#211–#233)",
+      summary: "Núcleo de conteúdo extra exclusivo das Dragão Brasil para Tormenta20 (sem duplicar itens de Jornadas Heroicas): 6 classes (Miragem revisada DB #231), 7 distinções (DB #215/#232/#233), 8 raças variantes (DB #224/#231/#233), 38 poderes de combate (DB #227), Licantropia Artoniana (DB #232), 20 Divinas Organizações (DB #228), Arsenal da Alvorada (DB #221), 10 Lâminas de Sir Duncan (DB #222), Bússola da Sina (DB #217), Origens de Halak-Tûr (DB #231), 25 defeitos, 28 condições extras e melhorias/encantos/maldições com ponte automática para o T20 Hayd Itens.",
       manifest: "https://raw.githubusercontent.com/rpgascencion/classes-extras-t20/main/module.json",
       github: "https://github.com/rpgascencion/classes-extras-t20",
-      stats: "5 compêndios · 328 documentos · 301 Active Effects",
+      stats: "5 compêndios · 316 documentos · 273 Active Effects",
       kpis: [
         { val: "5", label: "Compêndios", sub: "LevelDB v13/v14" },
-        { val: "328", label: "Documentos", sub: "Classes, 8 distinções, 9 raças, poderes e itens" },
-        { val: "301", label: "Active Effects", sub: "Automação real na ficha" },
+        { val: "316", label: "Documentos", sub: "Classes, 7 distinções, 8 raças, poderes e itens" },
+        { val: "273", label: "Active Effects", sub: "Automação real na ficha" },
         { val: "103+", label: "Melhorias & Condições", sub: "Injetadas no Hayd Itens + HUD" }
       ],
       showcaseIcons: [
@@ -35,7 +35,6 @@ window.T20_DATA = {
         ["centuriao", "Centurião"],
         ["explorador-destemido", "Explorador Destemido"],
         ["andarilho-do-ocaso", "Andarilho do Ocaso"],
-        ["cavaleiro-ceruleo", "Cavaleiro Cerúleo"],
         ["gemeo-do-trovao", "Gêmeo do Trovão"],
         ["retalhador-panzajiri", "Retalhador Panzajiri"],
         ["senhor-das-chamas", "Senhor das Chamas"],
@@ -47,24 +46,21 @@ window.T20_DATA = {
         ["divinas-organizacoes", "Divinas Organizações"],
         ["bussola-da-sina", "Bússola da Sina"],
         ["halak-tur", "Halak-Tûr (DB #231)"],
-        ["naidora", "Naidora"],
-        ["zipana", "Zipana"],
-        ["espada-enigma", "Espada Enigma"],
-        ["cetro-usurpado", "Cetro do Poder Usurpado"]
+        ["zipana", "Zipana"]
       ],
       packs: [
         { nome: "Classes Extras", id: "classes-v2", docs: "134 itens · 95 efeitos", desc: "Sentinela, Comandante, Cruzado, Miragem (revisada DB #231), Capanga e Místico (DB #233 com 10 habilidades, 33 poderes, 13 Ditames e 18 ordens de Guias Elementais)." },
-        { nome: "Classes Extras – Distinções", id: "distincoes", docs: "46 itens · 72 efeitos", desc: "8 Distinções completas com rolltags: Campeão das Guildas, Centurião, Explorador Destemido (DB #215), Andarilho do Ocaso (DB #232), Gêmeo do Trovão, Retalhador Panzajiri, Senhor das Chamas (DB #233) e Cavaleiro Cerúleo (Revista T20 #6)." },
-        { nome: "Classes Extras – Itens, Raças e Magias", id: "itens", docs: "71 itens · 89 efeitos", desc: "Arsenal da Alvorada (DB #221), 10 Lâminas de Sir Duncan (DB #222), Bússola da Sina (DB #217), 13 itens de Divinas Organizações + Memorizar Conhecimento (DB #228), 7 Raças Variantes completas + 21 habilidades (DB #224/#231), Zipana, Espada Enigma, Cetro do Poder Usurpado, Controlar Ar, Naidora e Qareen Ubaneri." },
+        { nome: "Classes Extras – Distinções", id: "distincoes", docs: "40 itens · 60 efeitos", desc: "7 Distinções completas das DBs com rolltags: Campeão das Guildas, Centurião, Explorador Destemido (DB #215), Andarilho do Ocaso (DB #232), Gêmeo do Trovão, Retalhador Panzajiri e Senhor das Chamas (DB #233)." },
+        { nome: "Classes Extras – Itens, Raças e Magias", id: "itens", docs: "65 itens · 73 efeitos", desc: "Arsenal da Alvorada (DB #221), 10 Lâminas de Sir Duncan (DB #222), Bússola da Sina (DB #217), 13 itens de Divinas Organizações + Memorizar Conhecimento (DB #228), 7 Raças Variantes completas + 21 habilidades (DB #224/#231), Zipana, Controlar Ar e Qareen Ubaneri." },
         { nome: "Classes Extras – Poderes e Origens (DB)", id: "poderes", docs: "52 itens · 32 efeitos", desc: "38 Poderes Gerais de Combate (DB #227), Licantropia Artoniana completa com Formas Híbrida/Fera dos 5 animais (DB #232), 3 Origens Regionais de Halak-Tûr + Canção da Pedra (DB #231), 3 poderes e 3 parceiros especiais de Divinas Organizações (DB #228)." },
         { nome: "Classes Extras – Defeitos", id: "complicacoes-v2", docs: "25 itens · 13 efeitos", desc: "19 complicações de idade (Heróis de Arton) + Criado na Cidade, Paladar Infantil, Assombrado, Cria de Nimb, Maneta e Emotivo." }
       ],
       automated: [
         "6 classes completas com PV/PM, perícias, conjuração, flags de classe/nível para o importador e poderes automatizados — incluindo Místico (DB #233) e revisão 2026 da Miragem (DB #231)",
-        "8 distinções completas com rolltags oficiais (@CampeaoDasGuildas, @Centuriao, @ExploradorDestemido, @AndarilhoDoOcaso, @GemeoDoTrovao, @RetalhadorPanzajiri, @SenhorDasChamas, @CavaleiroCeruleo) escalando RD, dano, Defesa e perícias sozinhas",
-        "9 raças/variantes jogáveis: Naidora, Qareen Ubaneri (6 Linhagens Kipane) + 7 Raças Variantes da DB #224 e DB #231 (Anão da Superfície, Elfo-do-Gelo Ω, Elfo-Sombrio Ω, Feérico + 9 Bênçãos das Fadas, Medusa Dracônica, Teju Ω e Sahiri) como itens type: race com grants automáticos",
+        "7 distinções completas das Dragão Brasil com rolltags oficiais (@CampeaoDasGuildas, @Centuriao, @ExploradorDestemido, @AndarilhoDoOcaso, @GemeoDoTrovao, @RetalhadorPanzajiri, @SenhorDasChamas) escalando RD, dano, Defesa e perícias sozinhas",
+        "8 raças variantes jogáveis: Qareen Ubaneri (6 Linhagens Kipane) + 7 Raças Variantes da DB #224 e DB #231 (Anão da Superfície, Elfo-do-Gelo Ω, Elfo-Sombrio Ω, Feérico + 9 Bênçãos das Fadas, Medusa Dracônica, Teju Ω e Sahiri) como itens type: race com grants automáticos",
         "38 Poderes Gerais de Combate (DB #227), Licantropia Artoniana completa (Controlar Licantropia com efeitos toggle de Forma Híbrida/Fera para Lobo, Onça, Rato, Selako e Texugo — DB #232), 3 Origens Regionais de Halak-Tûr + Canção da Pedra (DB #231) e todas as 20 Divinas Organizações (DB #228)",
-        "Armas e Itens mágicos/artefatos: Arsenal da Alvorada (3 armas — DB #221), As 10 Lâminas de Sir Duncan (DB #222), Bússola da Sina (DB #217), Zipana, Espada Enigma, Cetro do Poder Usurpado e magias Controlar Ar e Memorizar Conhecimento",
+        "Armas e Itens mágicos/artefatos: Arsenal da Alvorada (3 armas — DB #221), As 10 Lâminas de Sir Duncan (DB #222), Bússola da Sina (DB #217), Zipana e magias Controlar Ar e Memorizar Conhecimento",
         "Botão 'Aplicar Condição' no chat com duração em rodadas/cena, dano por turno e 28 condições extras (DB) registradas no HUD (compatível v13 e v14) + enricher @STATUS[id]",
         "33+ melhorias novas, 13 materiais, 26 encantos de arma e 31 maldições registrados na ficha do sistema e injetados automaticamente no catálogo do t20-hayd-itens (chaves cx-*)",
         "Conversão automática de efeitos onuse/durationScene para o formato da v14 via compat-v14.mjs"
@@ -333,27 +329,32 @@ window.T20_DATA = {
       id: "duelo-de-dragoes-t20",
       title: "Revista Tormenta20: Duelo de Dragões (T20)",
       shortTitle: "Duelo de Dragões",
-      version: "1.1.0",
+      version: "1.2.0",
       status: "ativo",
       category: "campanha",
       style: "t20",
       compat: "Foundry v13 – v14 (T20 1.5+)",
       eyebrow: "Campanha Completa #01 a #20 · Assets Oficiais da Revista · Importador 1-Clique",
-      summary: "Adaptação completa da campanha Duelo de Dragões (Revista Tormenta20 #01 a #20, do 1º ao 20º nível) para Foundry VTT: 20 Aventuras nativas com botão 'Importar Aventura' e capas oficiais, 185 atores (170 ameaças/NPCs incluindo os 6 Dragões-Reis, Edauros e Uriel + 15 Perigos Complexos) com 129 tokens oficiais da Jambô, 31 itens/armas/artefatos/pratos/venenos/materiais/poderes, 65 mapas táticos (56 oficiais da revista #01–#19 + 7 cenas com paredes/luz + 2 da #20) e 24 diários com 29 handouts oficiais — 100% local em .webp.",
+      summary: "Adaptação completa da campanha Duelo de Dragões (Revista Tormenta20 #01 a #20, do 1º ao 20º nível) para Foundry VTT: 20 Aventuras nativas com botão 'Importar Aventura' e capas oficiais, 185 atores (170 ameaças/NPCs incluindo os 6 Dragões-Reis, Edauros e Uriel + 15 Perigos Complexos) com 129 tokens oficiais da Jambô, 41 itens/opções de jogador (raça Naidora, distinção Cavaleiro Cerúleo, Espada Enigma, Cetro do Poder Usurpado, armas, artefatos, pratos, venenos, materiais e poderes), 65 mapas táticos e 24 diários com 29 handouts oficiais — 100% local em .webp.",
       manifest: "https://raw.githubusercontent.com/rpgascencion/duelo-de-dragoes-t20/main/module.json",
       github: "https://github.com/rpgascencion/duelo-de-dragoes-t20",
-      stats: "5 compêndios · 20 Aventuras (Importar) · 325 documentos · 65 mapas",
+      stats: "5 compêndios · 20 Aventuras (Importar) · 335 documentos · 65 mapas",
       kpis: [
         { val: "20", label: "Aventuras (Importar)", sub: "Edições #01–#20 com 'Importar Aventura' em 1 clique" },
         { val: "185", label: "Ameaças & Perigos", sub: "170 criaturas (129 tokens oficiais Jambô) + 15 Perigos" },
         { val: "65", label: "Mapas Táticos", sub: "56 oficiais da revista (#01–#19) + 7 com paredes/luz + 2 (#20)" },
-        { val: "24", label: "Diários & 31 Itens", sub: "29 handouts oficiais + armas, artefatos, pratos e Método Zaratt" }
+        { val: "41", label: "Itens, Raça & Distinção", sub: "Naidora, Cavaleiro Cerúleo, artefatos + 24 diários (29 handouts)" }
       ],
-      showcaseIcons: [],
+      showcaseIcons: [
+        ["cavaleiro-ceruleo", "Cavaleiro Cerúleo"],
+        ["naidora", "Naidora"],
+        ["espada-enigma", "Espada Enigma"],
+        ["cetro-usurpado", "Cetro do Poder Usurpado"]
+      ],
       packs: [
         { nome: "Duelo de Dragões — Aventuras (Importar)", id: "duelo-de-dragoes-aventuras", docs: "20 Aventuras nativas (type: Adventure)", desc: "Todas as 20 edições (Inverno Inesperado #01 até Duelo de Dragões #20) com capas oficiais, resumo, pastas organizadas e botão nativo 'Importar Aventura' de 1 clique." },
         { nome: "Duelo de Dragões — Ameaças e Perigos", id: "duelo-de-dragoes-ameacas", docs: "185 atores em 21 pastas", desc: "Todas as ameaças e NPCs de #01 a #20 (incluindo Uriel #07, Trishantyr, Stridnix, Khirollandra, Mojo'sarindi, Ullgrivizztan, Lyuba, Edauros e todos os 6 Dragões-Reis: Sckhar, Benthos, Hydora, Mzzileyn, Zadbblein e Beluhga) com 129 tokens oficiais da Jambô + todos os 15 Perigos Complexos." },
-        { nome: "Duelo de Dragões — Itens, Armas e Poderes", id: "duelo-de-dragoes-itens", docs: "31 itens em 4 pastas", desc: "Espada Enigma, Lança do Guerreiro Dragão, Pistola-Punhal, Katar, Arpão, Casaco Braseiro, Cetro do Poder Usurpado, Coroa das Serpes, Pentalépide de Kryzzaorin, Hexalépide Draco-Real, Culinária (Pequenos e Sckharjagar), Venenos, Soro Supremo, Vidro Selentino, Quitina Razza, Melhorias Guarda/Tesoura, Método Zaratt e Parceiros." },
+        { nome: "Duelo de Dragões — Itens, Armas e Poderes", id: "duelo-de-dragoes-itens", docs: "41 itens em 6 pastas", desc: "Raça Naidora (type: race com grants automáticos), Distinção Cavaleiro Cerúleo (6 poderes com rolltags), Espada Enigma (formas Escudo/Lua/Pilar), Cetro do Poder Usurpado (Raio Arcano + sinergias dracônicas), Lança do Guerreiro Dragão, Pistola-Punhal, Katar, Arpão, Casaco Braseiro, Coroa das Serpes, Pentalépide, Hexalépide, Culinária, Venenos, Soro Supremo, Vidro Selentino, Quitina Razza, Melhorias Guarda/Tesoura, Método Zaratt e Parceiros." },
         { nome: "Duelo de Dragões — Mapas e Cenas", id: "duelo-de-dragoes-cenas", docs: "65 cenas em 20 pastas", desc: "Todos os 56 mapas táticos oficiais da Jambô (#01 a #19, versões limpas sem grid + versão Mestre do Covil dos Cultistas) + 7 cenas extras com paredes e iluminação pré-configuradas + 2 mapas épicos da Edição #20, todos em .webp com grade métrica 1,5m." },
         { nome: "Duelo de Dragões — Diários e Handouts", id: "duelo-de-dragoes-diarios", docs: "24 diários em 2 pastas", desc: "Guia geral dos 4 Patamares, notas de aventura importadas (#01 e #02) e 29 handouts oficiais ilustrados em .webp: 4 Cartas no Alojamento, Jogo da Concha, Terra dos Pequenos, Carta da Cerise, Aparelho de Mana, Vista de Villent, Brasão Cerúleo, Castelo Monteclaro, Pentalépide, Carta para o Barão, 6 Correspondências de Edauros, Dia do Tributo, Montanha da Tempestade e Hexalépide Draco-Real." }
       ],
@@ -362,7 +363,7 @@ window.T20_DATA = {
         "100% das ameaças e NPCs de #01 a #20 (incluindo todas as edições #11 a #20 inéditas no Foundry, os 6 Dragões-Reis, Edauros e Uriel #07) com ataques e habilidades roláveis embutidos",
         "Todos os 15 Perigos Complexos como atores nativos (type: hazard): Jornada pelos Esgotos, Fuga da Torre, Obter Recursos, Avalanche Menor, Ermos Gelados, Céus Hostis, Deslizamento, Tempestade Fluvial, Tyros, Thenarallan, Incêndio, Museu de Durtras, Presentes para Sckhar, Jornada Subaquática e Vagalhão Kobold",
         "163 tokens locais (.webp): 129 tokens oficiais da Jambô Editora (já com molduras oficiais T20 por tamanho e efeito pop-out) + 19 tokens com moldura oficial T20 + 15 emblemas de Perigos Complexos — zero links externos",
-        "31 itens exclusivos com Active Effects (Casaco Braseiro, Lança do Guerreiro Dragão, Pentalépide, Hexalépide, Coroa das Serpes, Bolo de Linhaça, Licor de Lágrimas, Melhoria Guarda e Parceiros) + compatibilidade transparente v13/v14 via compat-v14.mjs",
+        "41 itens/opções de jogador exclusivos com Active Effects: Raça Naidora (grants automáticos), Distinção Cavaleiro Cerúleo (rolltag @CavaleiroCeruleo), Espada Enigma, Cetro do Poder Usurpado, Casaco Braseiro, Lança do Guerreiro Dragão, Pentalépide, Hexalépide, Coroa das Serpes, Culinária, Venenos e Parceiros + compatibilidade v13/v14 via compat-v14.mjs",
         "65 mapas táticos locais em .webp (56 mapas oficiais da Jambô #01–#19 + 7 cenas com paredes e iluminação do Foundry já escaladas + 2 da #20) + 24 diários com 29 handouts oficiais"
       ],
       manual: [
@@ -420,10 +421,10 @@ window.T20_DATA = {
     { nome: "Gêmeo do Trovão", icon: "gemeo-do-trovao", tipo: "distincao", fonte: "Dragão Brasil #233 (p. 34–37)", modulo: "classes-extras-t20", detalhe: "rolltag @GemeoDoTrovao · Marca Comunhão Elétrica (RD eletricidade 10+5×poderes, vuln. ácido, troca atributo CD) + Dínamo Vivo (raios/cargas), Atração e Repulsão, Escudo Cintilante, Salto Trovejante e Super Choque (d12/ignora RD)." },
     { nome: "Retalhador Panzajiri", icon: "retalhador-panzajiri", tipo: "distincao", fonte: "Dragão Brasil #233 (p. 38–40)", modulo: "classes-extras-t20", detalhe: "rolltag @RetalhadorPanzajiri · Marca Instinto Assassino (+2+floor/2 Furtividade e dano corte) + Talho Tenebroso (danoMultiplicavel 1d8/1d10/1d12 trevas), Ardil da Lâmina, Cortar Almas, Mortalha Afiada e Passo Instantâneo (+3m, +2 Acrobacia)." },
     { nome: "Senhor das Chamas", icon: "senhor-das-chamas", tipo: "distincao", fonte: "Dragão Brasil #233 (p. 41–43)", modulo: "classes-extras-t20", detalhe: "rolltag @SenhorDasChamas · Marca Abraço da Chama (RD fogo 10+5×poderes, vuln. frio, troca atributo CD) + Labaredas (flamejante escalável, Bola de Fogo CD Con + passos, rajada), Contos nas Cinzas (–1 PM), Em Chamas (voo/aura), Moldar Fogo (–1 PM) e Obliterar (+1d/PM)." },
-    { nome: "Cavaleiro Cerúleo", icon: "cavaleiro-ceruleo", tipo: "distincao", fonte: "Revista T20 #6 — Duelo de Dragões (p. 16–17)", modulo: "classes-extras-t20", detalhe: "rolltag @CavaleiroCeruleo · Marca Voar é Viver (Voo 12m ou +6m) + Investida Cerúlea (+1d8/+1d10/+1d12), Acrobacia Aérea (pda=false em Acrobacia, +Defesa armadura pesada), Criar o Firmamento, Nuvem de Aço (rolagem Acrobacia –5 acumulável) e Proteger Sempre (aliados +2 Def/Ref + troca com RD/resistências)." },
+    { nome: "Cavaleiro Cerúleo", icon: "cavaleiro-ceruleo", tipo: "distincao", fonte: "Revista T20 #6 — Duelo de Dragões (p. 16–17)", modulo: "duelo-de-dragoes-t20", detalhe: "rolltag @CavaleiroCeruleo · Marca Voar é Viver (Voo 12m ou +6m) + Investida Cerúlea (+1d8/+1d10/+1d12), Acrobacia Aérea (pda=false em Acrobacia, +Defesa armadura pesada), Criar o Firmamento, Nuvem de Aço (rolagem Acrobacia –5 acumulável) e Proteger Sempre (aliados +2 Def/Ref + troca com RD/resistências)." },
 
     { nome: "7 Raças Variantes (DB #224 e #231)", icon: "racas-variantes", tipo: "raca", fonte: "Dragão Brasil #224 (p. 58–63) e #231 (p. 29)", modulo: "classes-extras-t20", detalhe: "Itens type: race com atributos e grants automáticos: Anão da Superfície, Elfo-do-Gelo Ω (RD frio 10), Elfo-Sombrio Ω, Feérico (+ todas as 9 Bênçãos das Fadas), Medusa Dracônica (RD 5 + +1d12 elemental), Teju Ω e Sahiri (Dahllan de Halak-Tûr)." },
-    { nome: "Naidora", icon: "naidora", tipo: "raca", fonte: "Revista T20 #6 — Duelo de Dragões (p. 15–16)", modulo: "classes-extras-t20", detalhe: "Item type: race completo (Des +2, Car +1, Con –1) com grants automáticos de Alma das Nuvens (+2 vs encantamento), Asas Emplumadas (1 PM → Voo 12m, +2 Def/Ref) e Sentidos Élficos (penumbra, +2 Mist/Perc)." },
+    { nome: "Naidora", icon: "naidora", tipo: "raca", fonte: "Revista T20 #6 — Duelo de Dragões (p. 15–16)", modulo: "duelo-de-dragoes-t20", detalhe: "Item type: race completo (Des +2, Car +1, Con –1) com grants automáticos de Alma das Nuvens (+2 vs encantamento), Asas Emplumadas (1 PM → Voo 12m, +2 Def/Ref) e Sentidos Élficos (penumbra, +2 Mist/Perc)." },
     { nome: "Qareen Ubaneri (Variante)", icon: "mistico", tipo: "raca", fonte: "Dragão Brasil #233 (p. 17)", modulo: "classes-extras-t20", detalhe: "Sab +1, +1 em dois atributos + 6 habilidades Linhagem Kipane (Água, Ar, Fogo, Luz, Terra, Trevas) com perícias, dano psíquico d*1, manobras e resistência a veneno." },
 
     { nome: "38 Poderes Gerais de Combate (Poderes e Combos)", icon: "poderes-combate-db", tipo: "item", fonte: "Dragão Brasil #227 (p. 57–63)", modulo: "classes-extras-t20", detalhe: "Ataque com Escudo II, Ataque Poderoso II, Costas Largas II (+15 espaços), Defesa Desarmada I–III, Esquiva II (+3 Def/Ref) e III, Flechada de Impacto/Manobra/Precisa Distante I–III, Golpe Aéreo I–III, Golpe Poderoso Explosivo I–II, Retomar Fôlego, Torrente de Flechas I–III e mais." },
@@ -432,13 +433,13 @@ window.T20_DATA = {
     { nome: "Divinas Organizações (20 recompensas) & Bússola da Sina", icon: "divinas-organizacoes", tipo: "item", fonte: "Dragão Brasil #217 (p. 81) e #228 (p. 12–31)", modulo: "classes-extras-t20", detalhe: "Bússola da Sina + todas as 20 mecânicas das Divinas Organizações: Arco dos Arautos, Arma Silente, Máscara do Sol Dourado, Âncora Naufragista, Cítola da Paz, Rosário da Vida, Alma de Dragão, Bomba de Tinta, magia Memorizar Conhecimento, Percepção de Masmorra, Certificado de Conclusão, Previdência da Vigília e parceiros Allihennali, Guaxininjas e Reabilitador." },
     { nome: "Origens Regionais de Halak-Tûr (3) & Canção da Pedra", icon: "halak-tur", tipo: "origem", fonte: "Dragão Brasil #231 (p. 12 e 17)", modulo: "classes-extras-t20", detalhe: "Criança do Crepúsculo, Nascido nas Estepes (+2 Cav/Von/dano), Nômade Ferani (+2 Fort/Furt/dano vs desprevenidos) e Poder Concedido Canção da Pedra (Allihanna/Megalokk, druidas)." },
     { nome: "Zipana", icon: "zipana", tipo: "item", fonte: "Dragão Brasil #233 (p. 21)", modulo: "classes-extras-t20", detalhe: "Arma Marcial Leve (T$ 500, 1d4 corte, 19/x2) com 6 efeitos de uso (1 PM) e 6 efeitos de cena para Borir Zipana → 1d8 do elemento escolhido." },
-    { nome: "Espada Enigma", icon: "espada-enigma", tipo: "item", fonte: "Revista T20 #6 (p. 23)", modulo: "classes-extras-t20", detalhe: "Arma Exótica Híbrida (T$ 750, 1d6 corte, 19/x2, ágil/alongada/desbalanceada) com efeitos para Forma Escudo (+1 Def), Forma Lua (arremesso/Pontaria) e Forma Pilar (adaptável 1d8 perfuração)." },
-    { nome: "Cetro do Poder Usurpado", icon: "cetro-usurpado", tipo: "item", fonte: "Revista T20 #6 (p. 24)", modulo: "classes-extras-t20", detalhe: "Acessório menor (T$ 9.000) com Raio Arcano embutido ((max(1,@circulo))d8 essência) + efeitos para +1 passo, Kallyanach, Feiticeiro Dracônico (+2 CD) e Devoto de Kallyadranoch (Raio Elemental)." },
+    { nome: "Espada Enigma", icon: "espada-enigma", tipo: "item", fonte: "Revista T20 #6 (p. 23)", modulo: "duelo-de-dragoes-t20", detalhe: "Arma Exótica Híbrida (T$ 750, 1d6 corte, 19/x2, ágil/alongada/desbalanceada) com efeitos para Forma Escudo (+1 Def), Forma Lua (arremesso/Pontaria) e Forma Pilar (adaptável 1d8 perfuração)." },
+    { nome: "Cetro do Poder Usurpado", icon: "cetro-usurpado", tipo: "item", fonte: "Revista T20 #6 (p. 24)", modulo: "duelo-de-dragoes-t20", detalhe: "Acessório menor (T$ 9.000) com Raio Arcano embutido ((max(1,@circulo))d8 essência) + efeitos para +1 passo, Kallyanach, Feiticeiro Dracônico (+2 CD) e Devoto de Kallyadranoch (Raio Elemental)." },
     { nome: "Controlar Ar & Memorizar Conhecimento", icon: "", tipo: "item", fonte: "Dragão Brasil #228 (p. 24) e #233 (p. 33)", modulo: "classes-extras-t20", detalhe: "Controlar Ar (Divina 2, Transmutação, DB #233) + Memorizar Conhecimento (Universal 2, Adivinhação, +5/+10 em informações de cenas gravadas, DB #228)." },
     { nome: "Armas de Fogo Arcanas, Armaduras e Forja", icon: "", tipo: "item", fonte: "As Relíquias do Apocalipse", modulo: "reliquias-do-apocalipse", detalhe: "5 armas de fogo arcanas com pente, 3 armaduras + 2 escudos, Pedras/Ladrilhos +1 a +10, 15 materiais ancestrais escaláveis e Runas." },
     { nome: "Coração de Rubi — Armas, Artefatos, Itens e Poderes (81)", icon: "", tipo: "item", fonte: "Jornada Heroica: Coração de Rubi (JdA)", modulo: "coracao-de-rubi-t20", detalhe: "Parvathar, Coração de Rubi (Lança de Aharadak), Espada da Tormenta, Arsenal de Rhond (6 armas lendárias), Armadura Rubra, Mahou-Jutsu, Itens de Salistick, Itens do Leilão de Bac Arat, Parceiros e todas as 28 Propriedades Específicas das Armas de Rhond." },
     { nome: "Coração de Rubi — 6 Aventuras, 86 Atores, 76 Mapas e 7 Diários", icon: "", tipo: "sistema", fonte: "Jornada Heroica: Coração de Rubi (JdA)", modulo: "coracao-de-rubi-t20", detalhe: "Aventuras 1 a 6 completas com capas oficiais do livro e importação 1-clique, 79 ameaças/NPCs (50 tokens oficiais Jambô/T20 com molduras oficiais), 7 Perigos Complexos (type: hazard), 76 mapas (5 oficiais do livro + 71 mapas táticos VTT) e 7 diários com 12 handouts oficiais." },
-    { nome: "Duelo de Dragões — Armas, Artefatos, Pratos e Poderes (31)", icon: "", tipo: "item", fonte: "Revista Tormenta20 #01–#20", modulo: "duelo-de-dragoes-t20", detalhe: "Espada Enigma, Lança do Guerreiro Dragão, Pistola-Punhal, Katar, Arpão, Casaco Braseiro, Cetro do Poder Usurpado, Coroa das Serpes, Pentalépide de Kryzzaorin, Hexalépide Draco-Real, Culinária dos Pequenos e Sckharjagar, Veneno Batráquio, Peçonha Flamejante, Soro Supremo, Vidro Selentino, Quitina Razza, Melhorias Guarda/Tesoura, Método Zaratt e Parceiros." },
+    { nome: "Duelo de Dragões — Armas, Artefatos, Raça, Distinção e Poderes (41)", icon: "", tipo: "item", fonte: "Revista Tormenta20 #01–#20", modulo: "duelo-de-dragoes-t20", detalhe: "Raça Naidora, Distinção Cavaleiro Cerúleo, Espada Enigma, Lança do Guerreiro Dragão, Pistola-Punhal, Katar, Arpão, Casaco Braseiro, Cetro do Poder Usurpado, Coroa das Serpes, Pentalépide de Kryzzaorin, Hexalépide Draco-Real, Culinária dos Pequenos e Sckharjagar, Veneno Batráquio, Peçonha Flamejante, Soro Supremo, Vidro Selentino, Quitina Razza, Melhorias Guarda/Tesoura, Método Zaratt e Parceiros." },
     { nome: "Duelo de Dragões — 20 Aventuras, 185 Atores, 65 Mapas e 24 Diários", icon: "", tipo: "sistema", fonte: "Revista Tormenta20 #01–#20", modulo: "duelo-de-dragoes-t20", detalhe: "Campanha completa do 1º ao 20º nível com importação 1-clique (20 Aventuras), 170 ameaças/NPCs (129 tokens oficiais da Jambô, 6 Dragões-Reis, Edauros, Uriel), 15 Perigos Complexos (type: hazard), 65 mapas (56 oficiais da revista #01–#19 + 7 com paredes/luz + 2 da #20) e 24 diários com 29 handouts oficiais." },
 
     { nome: "Origens do Livro Básico (35)", icon: "", tipo: "origem", fonte: "Tormenta20 JdA (p. 85–95)", modulo: "origens-t20", detalhe: "Caixa interativa de escolha de 2 benefícios (perícias, ofícios, poderes gerais/combate/Tormenta) + fluxo especial para Amnésico." },
