@@ -278,36 +278,37 @@ window.T20_DATA = {
       id: "coracao-de-rubi-t20",
       title: "Jornada Heroica: Coração de Rubi (T20)",
       shortTitle: "Coração de Rubi",
-      version: "1.1.0",
+      version: "1.2.0",
       status: "ativo",
       category: "campanha",
       style: "t20",
       compat: "Foundry v13 – v14 (T20 1.5+)",
-      eyebrow: "Jornada Heroica Completa · Importador 1-Clique · Aventuras 1 a 6",
-      summary: "Adaptação completa da Jornada Heroica: Coração de Rubi (2ª Edição — Jogo do Ano) para Foundry VTT: compêndio nativo de Aventuras com botão 'Importar Aventura' para as 6 aventuras, todas as 79 ameaças e NPCs, todos os 7 Perigos Complexos, 81 itens/armas/artefatos/poderes (incluindo as 28 propriedades das Armas de Rhond), 71 mapas táticos em .webp e tokens locais com molduras oficiais do Tormenta20.",
+      eyebrow: "Jornada Heroica Completa · Assets Oficiais Jambô/T20 · Importador 1-Clique",
+      summary: "Adaptação completa da Jornada Heroica: Coração de Rubi (2ª Edição — Jogo do Ano) para Foundry VTT: 6 Aventuras nativas com botão 'Importar Aventura' e capas oficiais do livro, 86 atores (79 ameaças/NPCs + 7 Perigos Complexos) com 50 tokens oficiais Jambô/T20 e molduras oficiais por tamanho, 81 itens/armas/artefatos/poderes (incluindo as 28 propriedades das Armas de Rhond), 76 mapas (5 oficiais do livro + 71 mapas táticos VTT) e 7 diários com 12 handouts oficiais — 100% local em .webp.",
       manifest: "https://raw.githubusercontent.com/rpgascencion/coracao-de-rubi-t20/main/module.json",
       github: "https://github.com/rpgascencion/coracao-de-rubi-t20",
-      stats: "4 compêndios · 6 Aventuras (Importar) · 238 documentos · 71 mapas",
+      stats: "5 compêndios · 6 Aventuras (Importar) · 256 documentos · 76 mapas",
       kpis: [
-        { val: "6", label: "Aventuras (Importar)", sub: "Botão nativo 'Importar Aventura' em 1 clique" },
-        { val: "86", label: "Ameaças & Perigos", sub: "79 criaturas Av. 1–6 + 7 Perigos Complexos" },
-        { val: "81", label: "Itens & Poderes", sub: "Armas, artefatos, parceiros e 28 prop. Rhond" },
-        { val: "71", label: "Mapas Táticos", sub: "Todas as 6 aventuras + molduras oficiais T20" }
+        { val: "6", label: "Aventuras (Importar)", sub: "Capas oficiais do livro + 'Importar Aventura' em 1 clique" },
+        { val: "86", label: "Ameaças & Perigos", sub: "79 criaturas (50 tokens oficiais Jambô/T20) + 7 Perigos" },
+        { val: "76", label: "Mapas & Cenas", sub: "5 mapas oficiais do livro + 71 mapas táticos VTT" },
+        { val: "81", label: "Itens & 7 Diários", sub: "12 handouts oficiais + artefatos e 28 prop. Rhond" }
       ],
       showcaseIcons: [],
       packs: [
-        { nome: "Coração de Rubi — Aventuras (Importar)", id: "coracao-de-rubi-aventuras", docs: "6 Aventuras nativas (type: Adventure)", desc: "Igual aos módulos oficiais de campanha: abra a Aventura 1 a 6 com capa e resumo e clique em 'Importar Aventura' para trazer automaticamente atores, perigos, itens e mapas já separados em pastas." },
-        { nome: "Coração de Rubi — Ameaças e Perigos", id: "coracao-de-rubi-ameacas", docs: "86 atores em 7 pastas", desc: "Aventuras 1 a 6 completas (incluindo Mamãe Glop, Mago Matador, Três Espectros Invisíveis, ARQUEMIS-B, Príncipe Conrad Kor Kovith, Reator de Tormenta, os 4 Cardeais de Aharadak, Ezequias Heldret e Rhond) + todos os 7 Perigos Complexos." },
+        { nome: "Coração de Rubi — Aventuras (Importar)", id: "coracao-de-rubi-aventuras", docs: "6 Aventuras nativas (type: Adventure)", desc: "Igual aos módulos oficiais de campanha: abra a Aventura 1 a 6 com capa oficial do livro e resumo, e clique em 'Importar Aventura' para trazer automaticamente atores, perigos, itens, mapas e diários de handouts já separados em pastas." },
+        { nome: "Coração de Rubi — Ameaças e Perigos", id: "coracao-de-rubi-ameacas", docs: "86 atores em 7 pastas", desc: "Aventuras 1 a 6 completas (incluindo Mamãe Glop, Mago Matador, Três Espectros Invisíveis, ARQUEMIS-B, Príncipe Conrad Kor Kovith, Reator de Tormenta, os 4 Cardeais de Aharadak, Ezequias Heldret e Rhond) com 50 tokens oficiais Jambô/T20 + todos os 7 Perigos Complexos." },
         { nome: "Coração de Rubi — Itens, Armas e Poderes", id: "coracao-de-rubi-itens", docs: "81 itens em 7 pastas", desc: "13 armas (Arsenal de Rhond, Espada da Tormenta, Adaga do Último Suspiro, Bacamarte), 8 armaduras/acessórios, 2 artefatos (Parvathar e Coração de Rubi), 11 alquímicos/consumíveis, 9 tesouros, 10 poderes/parceiros (Mahou-Jutsu, Reynard, Masaru) e as 28 Propriedades das Armas de Rhond." },
-        { nome: "Coração de Rubi — Mapas e Cenas", id: "coracao-de-rubi-cenas", docs: "71 cenas em 6 pastas", desc: "Todos os mapas das Aventuras 1 a 6 (Yuvalin, Minas Heldret 1º–4º Andar, Bac Arat, Vectora, Sckharshantallas, Uivantes, Batalha ARQUEMIS-B, Arena Rhond, Ahar'kadhan e Ritual da Essência) com grade métrica 1,5m." }
+        { nome: "Coração de Rubi — Mapas e Cenas", id: "coracao-de-rubi-cenas", docs: "76 cenas em 6 pastas", desc: "5 mapas oficiais do livro (Mapa Oficial de Yuvalin + 4 andares oficiais das Minas Heldret) + 71 mapas táticos VTT das Aventuras 1 a 6 (Bac Arat, Vectora, Sckharshantallas, Uivantes, Batalha ARQUEMIS-B, Arena Rhond, Ahar'kadhan e Ritual da Essência) com grade métrica 1,5m." },
+        { nome: "Coração de Rubi — Diários e Handouts", id: "coracao-de-rubi-diarios", docs: "7 diários · 12 handouts oficiais", desc: "Diários ilustrados organizados por aventura contendo 12 handouts oficiais extraídos do livro Coração de Rubi (Yuvalin, Mural de Aventuras, Laboratório de Tallaka, Cassino de Rà, Uivantes, ARQUEMIS-B, Conrad, Cardeais da Tormenta e Ahar'kadhan)." }
       ],
       automated: [
-        "Compêndio nativo de Aventuras (type: Adventure) com botão 'Importar Aventura' em 1 clique para cada uma das 6 aventuras, criando automaticamente pastas organizadas de Atores, Itens e Cenas no mundo",
+        "Compêndio nativo de Aventuras (type: Adventure) com 6 capas oficiais do livro e botão 'Importar Aventura' em 1 clique para cada aventura, criando automaticamente pastas organizadas de Atores, Itens, Cenas e Diários no mundo",
         "100% das 79 ameaças e NPCs das Aventuras 1 a 6 com ataques e habilidades roláveis embutidos, perícias e Defesas calibradas pela 2ª Edição (Jogo do Ano)",
         "Todos os 7 Perigos Complexos como atores nativos (type: hazard) com objetivo, efeitos e ações completas (Fuga dos Papa-Dim, Burocracia Arcana, Jogo de Influências, Desmoronamento, Perseguição Celeste, O Código Lefeu e O Ritual da Essência)",
-        "Tokens circulares locais (.webp) montados com as molduras oficiais do Tormenta20 conforme o tamanho da criatura (1q Médio, 2q Grande, 3q Enorme, 6q Colossal e PJ para Aliados) — zero links externos",
+        "50 tokens atualizados para artes oficiais Jambô/Tormenta20 (artes do livro Coração de Rubi, tokens pop-out nativos de Revista T20 Extras e pacote oficial T20 com molduras oficiais por tamanho 1q/2q/3q/6q/PJ) — zero emblemas genéricos em criaturas e zero links externos",
         "81 itens com efeitos ativos (Mahou-Jutsu, Armadura Rubra, Manopla dos Anões, Couraça Cáustica, Pomada Protetora, Lançador Alquímico, Parceiros e Propriedades das Armas de Rhond) com compatibilidade automática v13/v14 via compat-v14.mjs",
-        "71 mapas táticos das Aventuras 1 a 6 otimizados em .webp com grade métrica pré-configurada em 6 pastas no compêndio de Cenas"
+        "76 mapas locais em .webp (5 mapas oficiais do livro + 71 mapas táticos VTT) com grade métrica pré-configurada + 7 diários com 12 handouts oficiais do livro"
       ],
       manual: [
         "Personalização das melhorias/encantos escolhidos pelos jogadores nas Armas de Rhond e Armaduras Rubras",
@@ -413,7 +414,7 @@ window.T20_DATA = {
     { nome: "Controlar Ar", icon: "", tipo: "item", fonte: "Dragão Brasil #233 (p. 33)", modulo: "classes-extras-t20", detalhe: "Magia Divina 2 (Transmutação, 3 PM, médio, cena) com efeitos Ascender/Sopro/Vento, aprimoramento +2 PM (+1 passo de tamanho) e efeito Ascender (–2 ataque)." },
     { nome: "Armas de Fogo Arcanas, Armaduras e Forja", icon: "", tipo: "item", fonte: "As Relíquias do Apocalipse", modulo: "reliquias-do-apocalipse", detalhe: "5 armas de fogo arcanas com pente, 3 armaduras + 2 escudos, Pedras/Ladrilhos +1 a +10, 15 materiais ancestrais escaláveis e Runas." },
     { nome: "Coração de Rubi — Armas, Artefatos, Itens e Poderes (81)", icon: "", tipo: "item", fonte: "Jornada Heroica: Coração de Rubi (JdA)", modulo: "coracao-de-rubi-t20", detalhe: "Parvathar, Coração de Rubi (Lança de Aharadak), Espada da Tormenta, Arsenal de Rhond (6 armas lendárias), Armadura Rubra, Mahou-Jutsu, Itens de Salistick, Itens do Leilão de Bac Arat, Parceiros e todas as 28 Propriedades Específicas das Armas de Rhond." },
-    { nome: "Coração de Rubi — Ameaças, Perigos (86) e Mapas (71)", icon: "", tipo: "sistema", fonte: "Jornada Heroica: Coração de Rubi (JdA)", modulo: "coracao-de-rubi-t20", detalhe: "Aventuras 1 a 6 completas com 79 ameaças e NPCs, 7 Perigos Complexos (type: hazard), 71 cenas táticas em .webp e 99 tokens locais com molduras oficiais do Tormenta20." },
+    { nome: "Coração de Rubi — 6 Aventuras, 86 Atores, 76 Mapas e 7 Diários", icon: "", tipo: "sistema", fonte: "Jornada Heroica: Coração de Rubi (JdA)", modulo: "coracao-de-rubi-t20", detalhe: "Aventuras 1 a 6 completas com capas oficiais do livro e importação 1-clique, 79 ameaças/NPCs (50 tokens oficiais Jambô/T20 com molduras oficiais), 7 Perigos Complexos (type: hazard), 76 mapas (5 oficiais do livro + 71 mapas táticos VTT) e 7 diários com 12 handouts oficiais." },
     { nome: "Duelo de Dragões — Armas, Artefatos, Pratos e Poderes (31)", icon: "", tipo: "item", fonte: "Revista Tormenta20 #01–#20", modulo: "duelo-de-dragoes-t20", detalhe: "Espada Enigma, Lança do Guerreiro Dragão, Pistola-Punhal, Katar, Arpão, Casaco Braseiro, Cetro do Poder Usurpado, Coroa das Serpes, Pentalépide de Kryzzaorin, Hexalépide Draco-Real, Culinária dos Pequenos e Sckharjagar, Veneno Batráquio, Peçonha Flamejante, Soro Supremo, Vidro Selentino, Quitina Razza, Melhorias Guarda/Tesoura, Método Zaratt e Parceiros." },
     { nome: "Duelo de Dragões — 20 Aventuras, 185 Atores, 65 Mapas e 24 Diários", icon: "", tipo: "sistema", fonte: "Revista Tormenta20 #01–#20", modulo: "duelo-de-dragoes-t20", detalhe: "Campanha completa do 1º ao 20º nível com importação 1-clique (20 Aventuras), 170 ameaças/NPCs (129 tokens oficiais da Jambô, 6 Dragões-Reis, Edauros, Uriel), 15 Perigos Complexos (type: hazard), 65 mapas (56 oficiais da revista #01–#19 + 7 com paredes/luz + 2 da #20) e 24 diários com 29 handouts oficiais." },
 
