@@ -8,21 +8,21 @@ window.T20_DATA = {
       id: "classes-extras-t20",
       title: "Classes e Extras (T20)",
       shortTitle: "Classes e Extras",
-      version: "0.15.1",
+      version: "0.16.0",
       status: "ativo",
       category: "conteudo",
       style: "t20",
       compat: "Foundry v13 – v14 (T20 1.5+)",
-      eyebrow: "Compêndios & Automações · Dragão Brasil (#211–#233)",
-      summary: "Núcleo de conteúdo extra exclusivo das Dragão Brasil para Tormenta20 (sem duplicar itens de Jornadas Heroicas): 6 classes (Miragem revisada DB #231), 7 distinções (DB #215/#232/#233), 8 raças variantes (DB #224/#231/#233), 38 poderes de combate (DB #227), Licantropia Artoniana (DB #232), 20 Divinas Organizações (DB #228), Arsenal da Alvorada (DB #221), 10 Lâminas de Sir Duncan (DB #222), Bússola da Sina (DB #217), Origens de Halak-Tûr (DB #231), 25 defeitos, 28 condições extras e melhorias/encantos/maldições com ponte automática para o T20 Hayd Itens.",
+      eyebrow: "Compêndios, Ameaças & Automações · Dragão Brasil (#211–#233)",
+      summary: "Núcleo de conteúdo extra exclusivo das Dragão Brasil para Tormenta20 (sem duplicar itens de Jornadas Heroicas): 6 classes (Miragem revisada DB #231), 7 distinções (DB #215/#232/#233), 8 raças variantes (DB #224/#231/#233), 38 poderes de combate (DB #227), Licantropia Artoniana (DB #232), 20 Divinas Organizações (DB #228), Arsenal da Alvorada (DB #221), 10 Lâminas de Sir Duncan (DB #222), Bússola da Sina (DB #217), Origens de Halak-Tûr (DB #231), 93 ameaças das DBs #215–#233 com tokens oficiais T20, 25 defeitos, 28 condições extras e melhorias/encantos/maldições com ponte automática para o T20 Hayd Itens.",
       manifest: "https://raw.githubusercontent.com/rpgascencion/classes-extras-t20/main/module.json",
       github: "https://github.com/rpgascencion/classes-extras-t20",
-      stats: "5 compêndios · 316 documentos · 273 Active Effects",
+      stats: "6 compêndios · 409 documentos · 273 Active Effects · 93 ameaças",
       kpis: [
-        { val: "5", label: "Compêndios", sub: "LevelDB v13/v14" },
-        { val: "316", label: "Documentos", sub: "Classes, 7 distinções, 8 raças, poderes e itens" },
+        { val: "6", label: "Compêndios", sub: "LevelDB v13/v14 (5 Itens + 1 Atores)" },
+        { val: "409", label: "Documentos", sub: "316 itens jogáveis + 93 ameaças (DB #215–#233)" },
         { val: "273", label: "Active Effects", sub: "Automação real na ficha" },
-        { val: "103+", label: "Melhorias & Condições", sub: "Injetadas no Hayd Itens + HUD" }
+        { val: "93", label: "Tokens T20", sub: "Molduras oficiais 1q–6q em .webp" }
       ],
       showcaseIcons: [
         ["mistico", "Místico"],
@@ -53,12 +53,14 @@ window.T20_DATA = {
         { nome: "Classes Extras – Distinções", id: "distincoes", docs: "40 itens · 60 efeitos", desc: "7 Distinções completas das DBs com rolltags: Campeão das Guildas, Centurião, Explorador Destemido (DB #215), Andarilho do Ocaso (DB #232), Gêmeo do Trovão, Retalhador Panzajiri e Senhor das Chamas (DB #233)." },
         { nome: "Classes Extras – Itens, Raças e Magias", id: "itens", docs: "65 itens · 73 efeitos", desc: "Arsenal da Alvorada (DB #221), 10 Lâminas de Sir Duncan (DB #222), Bússola da Sina (DB #217), 13 itens de Divinas Organizações + Memorizar Conhecimento (DB #228), 7 Raças Variantes completas + 21 habilidades (DB #224/#231), Zipana, Controlar Ar e Qareen Ubaneri." },
         { nome: "Classes Extras – Poderes e Origens (DB)", id: "poderes", docs: "52 itens · 32 efeitos", desc: "38 Poderes Gerais de Combate (DB #227), Licantropia Artoniana completa com Formas Híbrida/Fera dos 5 animais (DB #232), 3 Origens Regionais de Halak-Tûr + Canção da Pedra (DB #231), 3 poderes e 3 parceiros especiais de Divinas Organizações (DB #228)." },
-        { nome: "Classes Extras – Defeitos", id: "complicacoes-v2", docs: "25 itens · 13 efeitos", desc: "19 complicações de idade (Heróis de Arton) + Criado na Cidade, Paladar Infantil, Assombrado, Cria de Nimb, Maneta e Emotivo." }
+        { nome: "Classes Extras – Defeitos", id: "complicacoes-v2", docs: "25 itens · 13 efeitos", desc: "19 complicações de idade (Heróis de Arton) + Criado na Cidade, Paladar Infantil, Assombrado, Cria de Nimb, Maneta e Emotivo." },
+        { nome: "Classes Extras – Ameaças (DB)", id: "ameacas", docs: "93 atores · 555 itens embutidos", desc: "92 ameaças/NPCs + 1 Perigo Complexo das DBs #215–#233 com 93 tokens locais (.webp) emoldurados nas bordas oficiais T20 (1q–6q), em 7 pastas: Licantropos Artonianos (10), Halak-Tûr (6), Criaturas do Pesadelo (10), Expedição Escarlate (3), Vampiros (6), Breves Jornadas (50) e Chefes de Fase (8)." }
       ],
       automated: [
         "6 classes completas com PV/PM, perícias, conjuração, flags de classe/nível para o importador e poderes automatizados — incluindo Místico (DB #233) e revisão 2026 da Miragem (DB #231)",
         "7 distinções completas das Dragão Brasil com rolltags oficiais (@CampeaoDasGuildas, @Centuriao, @ExploradorDestemido, @AndarilhoDoOcaso, @GemeoDoTrovao, @RetalhadorPanzajiri, @SenhorDasChamas) escalando RD, dano, Defesa e perícias sozinhas",
         "8 raças variantes jogáveis: Qareen Ubaneri (6 Linhagens Kipane) + 7 Raças Variantes da DB #224 e DB #231 (Anão da Superfície, Elfo-do-Gelo Ω, Elfo-Sombrio Ω, Feérico + 9 Bênçãos das Fadas, Medusa Dracônica, Teju Ω e Sahiri) como itens type: race com grants automáticos",
+        "93 ameaças das Dragão Brasil (#215–#233) em compêndio de Atores pronto para o Mestre (92 NPCs + 1 Perigo Complexo, 555 ataques/habilidades/magias roláveis e 93 tokens .webp com moldura oficial T20 por tamanho)",
         "38 Poderes Gerais de Combate (DB #227), Licantropia Artoniana completa (Controlar Licantropia com efeitos toggle de Forma Híbrida/Fera para Lobo, Onça, Rato, Selako e Texugo — DB #232), 3 Origens Regionais de Halak-Tûr + Canção da Pedra (DB #231) e todas as 20 Divinas Organizações (DB #228)",
         "Armas e Itens mágicos/artefatos: Arsenal da Alvorada (3 armas — DB #221), As 10 Lâminas de Sir Duncan (DB #222), Bússola da Sina (DB #217), Zipana e magias Controlar Ar e Memorizar Conhecimento",
         "Botão 'Aplicar Condição' no chat com duração em rodadas/cena, dano por turno e 28 condições extras (DB) registradas no HUD (compatível v13 e v14) + enricher @STATUS[id]",
