@@ -286,11 +286,51 @@ window.T20_DATA = {
       integrations: ["reliquias-do-apocalipse", "importador-fichas-t20", "origens-t20"]
     },
     {
+      id: "jornadas-heroicas-t20",
+      title: "Jornadas Heroicas (T20) — Coleção Unificada",
+      shortTitle: "Jornadas Heroicas (T20)",
+      version: "1.0.0",
+      status: "ativo",
+      category: "campanha",
+      style: "t20",
+      compat: "Foundry v13 – v14 (T20 1.5+)",
+      eyebrow: "3 Campanhas Completas (Nv. 1–20) · Estrutura Limpa em 3 Pastas · Importador 1-Clique",
+      summary: "Módulo unificado que reúne Coração de Rubi (JdA), Duelo de Dragões (#01–#20) e A Libertação de Valkaria (Edição 2025) em uma estrutura limpa de 3 pastas nos compêndios: Importar Aventuras (32 Aventuras 1-clique que criam automaticamente as pastas de Criaturas, Mapas, Diários e Itens no mundo — sem poluir os compêndios com atores soltos), Itens, Armas e Recompensas (138 documentos) e Distinções, Raças e Origens (48 documentos) — 100% local em .webp.",
+      manifest: "https://raw.githubusercontent.com/rpgascencion/jornadas-heroicas-t20/main/module.json",
+      github: "https://github.com/rpgascencion/jornadas-heroicas-t20",
+      stats: "3 pastas · 5 compêndios · 32 Aventuras (Importar) · 186 Itens/Distinções · 369 Atores · 162 Mapas",
+      kpis: [
+        { val: "32", label: "Aventuras (Importar)", sub: "Coração de Rubi (6) · Duelo de Dragões (20) · Libertação de Valkaria (6)" },
+        { val: "138", label: "Itens & Recompensas", sub: "Pasta exclusiva com armas, artefatos, Rhond, alquímicos e Panteão Clássico" },
+        { val: "48", label: "Distinções, Raças & Origens", sub: "Cavaleiro Cerúleo, Andarilho, Cavaleiro Libertador, Naidora e 23 Escolhidos" },
+        { val: "369", label: "Criaturas sob Demanda", sub: "Importadas em pastas próprias ao clicar em 'Importar Aventura' (+ 162 mapas)" }
+      ],
+      showcaseIcons: [],
+      packs: [
+        { nome: "Importar Aventuras — Coração de Rubi", id: "jh-coracao-de-rubi-aventuras", docs: "6 Aventuras nativas (86 atores · 76 mapas · 7 diários)", desc: "Pasta Importar Aventuras: clique em 'Importar Aventura' (Aventuras 1 a 6) para criar automaticamente no mundo as pastas organizadas de Criaturas/Perigos, Mapas VTT, Handouts e Itens." },
+        { nome: "Importar Aventuras — Duelo de Dragões", id: "jh-duelo-de-dragoes-aventuras", docs: "20 Aventuras nativas (185 atores · 65 mapas · 24 diários)", desc: "Pasta Importar Aventuras: todas as 20 edições (#01 a #20) com capas oficiais, 15 Perigos Complexos, 6 Dragões-Reis, 65 mapas táticos e 29 handouts oficiais." },
+        { nome: "Importar Aventuras — Libertação de Valkaria", id: "jh-libertacao-de-valkaria-aventuras", docs: "6 Aventuras nativas (98 atores · 21 mapas · 24 diários)", desc: "Pasta Importar Aventuras: Ato 0 (Prólogo & Candeh'ssa com 29 NPCs) + Atos 1–5 (20 Masmorras Divinas, 2 Perigos Complexos, Avatar de Valkaria ND S e 21 mapas limpos sem numeração de mestre)." },
+        { nome: "Itens, Armas e Recompensas", id: "jh-itens", docs: "138 itens em pastas por campanha", desc: "Pasta dedicada de Itens: armas, armaduras, acessórios, artefatos (Coração de Rubi, Parvathar, Espada Enigma, Cetro do Poder Usurpado, O Desbravador em 6 formas, Lágrima de Valkaria, Ovo da Fênix), 28 propriedades de Rhond, alquímicos, culinária, parceiros e 13 poderes do Panteão Clássico." },
+        { nome: "Distinções, Raças e Origens", id: "jh-distincoes", docs: "48 itens em 5 pastas dedicadas", desc: "Pasta dedicada para fichas de jogador: Distinção Cavaleiro Cerúleo, Raça Naidora, Distinção Andarilho do Horizonte, Distinção Cavaleiro Libertador e Origem Criação dos Deuses + todos os 23 poderes Escolhido dos Deuses." }
+      ],
+      automated: [
+        "Estrutura ultra limpa nos compêndios: apenas 3 pastas (Importar Aventuras, Itens/Recompensas e Distinções/Raças/Origens) — sem compêndio solto de criaturas",
+        "Ao clicar em 'Importar Aventura' em qualquer uma das 32 aventuras, as pastas de Criaturas/Ameaças/Perigos, Mapas/Cenas, Diários e Itens são criadas organizadas diretamente no Mundo",
+        "100% dos assets locais em .webp (2.441 caminhos verificados, 0 URLs externas, 0 arquivos quebrados) com tokens oficiais nas molduras T20 (1q, 2q, 3q, 6q e pj)",
+        "Compatível com Foundry VTT v13 e v14 (scripts/compat-v14.mjs) e aviso automático de conflito se algum módulo avulso antigo estiver ativo"
+      ],
+      manual: [
+        "Desative os módulos avulsos antigos (coracao-de-rubi-t20, duelo-de-dragoes-t20 e libertacao-de-valkaria-t20) ao migrar para este módulo unificado",
+        "Guerra Artoniana não está incluída por ausência de pacote oficial de assets VTT"
+      ],
+      integrations: ["tormenta20"]
+    },
+    {
       id: "coracao-de-rubi-t20",
       title: "Jornada Heroica: Coração de Rubi (T20)",
       shortTitle: "Coração de Rubi",
       version: "1.2.0",
-      status: "ativo",
+      status: "legado",
       category: "campanha",
       style: "t20",
       compat: "Foundry v13 – v14 (T20 1.5+)",
@@ -332,7 +372,7 @@ window.T20_DATA = {
       title: "Revista Tormenta20: Duelo de Dragões (T20)",
       shortTitle: "Duelo de Dragões",
       version: "1.2.0",
-      status: "ativo",
+      status: "legado",
       category: "campanha",
       style: "t20",
       compat: "Foundry v13 – v14 (T20 1.5+)",
@@ -379,7 +419,7 @@ window.T20_DATA = {
       title: "Jornada Heroica: A Libertação de Valkaria (T20)",
       shortTitle: "Libertação de Valkaria",
       version: "1.0.1",
-      status: "ativo",
+      status: "legado",
       category: "campanha",
       style: "t20",
       compat: "Foundry v13 – v14 (T20 1.5+)",
