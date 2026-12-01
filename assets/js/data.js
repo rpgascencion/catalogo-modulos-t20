@@ -375,6 +375,47 @@ window.T20_DATA = {
       integrations: ["tormenta20"]
     },
     {
+      id: "libertacao-de-valkaria-t20",
+      title: "Jornada Heroica: A Libertação de Valkaria (T20)",
+      shortTitle: "Libertação de Valkaria",
+      version: "1.0.1",
+      status: "ativo",
+      category: "campanha",
+      style: "t20",
+      compat: "Foundry v13 – v14 (T20 1.5+)",
+      eyebrow: "Jornada Heroica Completa (Nv. 1–20) · 20 Masmorras Divinas · Importador 1-Clique",
+      summary: "Adaptação completa da Jornada Heroica: A Libertação de Valkaria (Edição 2025, Níveis 1 a 20) para Foundry VTT: 6 Aventuras nativas (Ato 0 Prólogo & Candeh'ssa + Atos 1–5 com os 20 Desafios Divinos), 98 atores (67 ameaças e guardiões até o Avatar de Valkaria ND S + 20 Réplicas de Guardião, 29 NPCs de Candeh'ssa com sistema de Afinidade e 2 Perigos Complexos: Procurar Covil ND 1 e Oficina Mágica ND 12) com tokens oficiais em molduras T20, 64 itens/poderes (O Desbravador em 6 formas, Lágrima de Valkaria, Ovo da Fênix, Pássaro de Fogo, Distinções Andarilho do Horizonte e Cavaleiro Libertador, Origem Criação dos Deuses + 23 Escolhido dos Deuses e 13 poderes do Panteão Clássico), 21 mapas limpos sem numeração de mestre (10 mapas VTT coloridos + 10 mapas oficiais editados + Candeh'ssa) e 24 diários completos.",
+      manifest: "https://raw.githubusercontent.com/rpgascencion/libertacao-de-valkaria-t20/main/module.json",
+      github: "https://github.com/rpgascencion/libertacao-de-valkaria-t20",
+      stats: "5 compêndios · 6 Aventuras (Importar) · 213 documentos · 21 mapas limpos",
+      kpis: [
+        { val: "6", label: "Aventuras (Importar)", sub: "Ato 0 (Prólogo & Candeh'ssa) + Atos 1–5 em 1 clique" },
+        { val: "98", label: "Ameaças, NPCs & Perigos", sub: "67 criaturas/guardiões + 29 NPCs Candeh'ssa + 2 Perigos" },
+        { val: "21", label: "Mapas Limpos", sub: "10 VTT coloridos (1–10) + 10 oficiais sem numeração (11–20) + Candeh'ssa" },
+        { val: "64", label: "Itens & 24 Diários", sub: "2 Distinções, 23 Escolhidos, Panteão Clássico & 34 Active Effects" }
+      ],
+      showcaseIcons: [],
+      packs: [
+        { nome: "Libertação de Valkaria — Aventuras (Importar)", id: "libertacao-valkaria-aventuras", docs: "6 Aventuras nativas (type: Adventure)", desc: "Ato 0 (Prólogo & Candeh'ssa) e Atos 1 a 5 (Desafios 1–20 + Recompensas) com capas oficiais, pastas organizadas e botão nativo 'Importar Aventura' de 1 clique." },
+        { nome: "Libertação de Valkaria — Ameaças e NPCs", id: "libertacao-valkaria-ameacas", docs: "98 atores em 22 pastas", desc: "Todas as 67 ameaças e guardiões dos 20 Desafios (ND 1/4 a ND S Avatar de Valkaria + 20 Réplicas de Guardião, 496 ataques/habilidades roláveis), os 29 NPCs de Interesse de Candeh'ssa e os 2 Perigos Complexos (Procurar Covil ND 1 e Oficina Mágica ND 12) com tokens oficiais em molduras T20." },
+        { nome: "Libertação de Valkaria — Itens, Distinções e Poderes", id: "libertacao-valkaria-itens", docs: "64 itens em 6 pastas", desc: "O Desbravador (6 formas roláveis), Lágrima de Valkaria, O Ovo da Fênix, Pássaro de Fogo, Flâmula do Libertador, A Torre dos Libertadores, Distinções Andarilho do Horizonte e Cavaleiro Libertador, Origem Criação dos Deuses + 23 poderes Escolhido dos Deuses e 13 poderes concedidos do Panteão Clássico (Glórienn, Keenn, Ragnar e Tauron), com 34 Active Effects." },
+        { nome: "Libertação de Valkaria — Mapas das 20 Masmorras", id: "libertacao-valkaria-cenas", docs: "21 cenas em 6 pastas", desc: "Candeh'ssa + todas as 20 Masmorras Divinas em .webp com grade métrica 1,5m: Desafios 1–10 em mapas VTT coloridos e Desafios 11–20 editados a partir dos mapas oficiais sem numeração de mestre (spreads duplos integrados para Lin-Wu, Wynna, Nimb e Khalmyr)." },
+        { nome: "Libertação de Valkaria — Diários e Guias", id: "libertacao-valkaria-diarios", docs: "24 diários organizados", desc: "Guia da Campanha & Panteão Clássico, Prólogo, Candeh'ssa (locais, interlúdio e 29 NPCs), guias completos dos 20 Desafios Divinos (Agrado aos Deuses, Efeito Ambiental, salas e enigmas) e Epílogo/Recompensas." }
+      ],
+      automated: [
+        "Importador nativo de Aventuras (type: Adventure) dividido em 6 Atos (Prólogo & Candeh'ssa + Desafios 1–20) trazendo Atores, Itens, Cenas e Diários já organizados em pastas",
+        "Todas as 67 ameaças oficiais (496 ataques, poderes e magias roláveis embutidos), os 29 NPCs de Candeh'ssa com benefícios de Afinidade e os 2 Perigos Complexos (Procurar Covil ND 1 e Oficina Mágica ND 12)",
+        "Tokens locais em .webp nas molduras oficiais T20 (1q, 2q, 3q, 6q e pj) usando artes oficiais do livro e pacote oficial da Jambô — zero URLs externas",
+        "21 cenas calibradas em .webp: 10 mapas VTT coloridos (Desafios 1–10) + 10 mapas oficiais do livro editados sem círculos de numeração de mestre (Desafios 11–20) + Candeh'ssa",
+        "64 documentos de jogador e recompensas com 34 Active Effects: O Desbravador (6 formas), Andarilho do Horizonte, Cavaleiro Libertador, Criação dos Deuses, 23 Escolhido dos Deuses e 13 poderes do Panteão Clássico + compat-v14.mjs"
+      ],
+      manual: [
+        "Controle narrativo de pontos de Afinidade (PA) e Últimas Demandas dos 29 NPCs de Candeh'ssa entre as masmorras",
+        "Escolha das 20 variações de Réplica de Guardião no Desafio de Valkaria conforme a composição do grupo"
+      ],
+      integrations: ["tormenta20"]
+    },
+    {
       id: "condicoes-automaticas-t20",
       title: "Condições Automáticas (T20)",
       shortTitle: "Condições Automáticas",
