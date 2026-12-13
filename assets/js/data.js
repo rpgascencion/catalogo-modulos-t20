@@ -263,32 +263,32 @@ window.T20_DATA = {
       id: "tokens-dinamicos-t20",
       title: "Tokens Dinâmicos (T20)",
       shortTitle: "Tokens Dinâmicos",
-      version: "1.1.1",
+      version: "1.2.0",
       status: "ativo",
       category: "ui",
       style: "t20",
       compat: "Foundry v12 – v14",
-      eyebrow: "Troca Rápida · Triggers Automáticos · Tokenizer 1 & 2 · T20 HUD",
-      summary: "Adiciona botão 'Tokens' no cabeçalho da ficha, no Token HUD e no T20 - HUD de Ações (estilos compacto e largo) para trocar presets de token, retrato, escala e anel dinâmico, com triggers por Efeito Ativo e Item Equipado e suporte a Tokenizer 1 & 2.",
+      eyebrow: "Troca Rápida · Triggers (Efeito, Item e PV) · Tokenizer 1 & 2 · T20 HUD",
+      summary: "Adiciona botão 'Tokens' no cabeçalho da ficha, no Token HUD e no T20 - HUD de Ações para trocar presets de token, retrato, dimensões da grade e anel dinâmico, com seletor visual pesquisável, triggers por Efeito Ativo, Item Equipado e Vida (PV % ou fixo) e suporte a Tokenizer 1 & 2.",
       manifest: "https://raw.githubusercontent.com/rpgascencion/tokens-dinamicos-t20/main/module.json",
       github: "https://github.com/rpgascencion/tokens-dinamicos-t20",
-      stats: "Presets 1-clique · Triggers E/OU · Tokenizer 1 & 2 · t20-acoes-hud",
+      stats: "Presets 1-clique · Triggers Efeito/Item/PV · Tokenizer 1 & 2 · t20-acoes-hud",
       kpis: [
         { val: "1 clique", label: "Ficha / HUD", sub: "Cabeçalho, Token HUD e t20-acoes-hud" },
-        { val: "2 tipos", label: "Triggers Automáticos", sub: "Efeito Ativo e Item Equipado" },
-        { val: "E / OU", label: "Combinação + Prio", sub: "Reverte sozinho ao desativar" },
+        { val: "3 tipos", label: "Triggers Automáticos", sub: "Efeito Ativo, Item Equipado e Vida (PV)" },
+        { val: "% ou PV", label: "Fases de Boss", sub: "Funciona até em tokens não-vinculados" },
         { val: "Tk 1 & 2", label: "Integração Nativa", sub: "Preserva camadas e Anel Dinâmico" }
       ],
       showcaseIcons: [],
       packs: [],
       automated: [
         "Botão rápido 'Tokens' no cabeçalho da ficha (Ficha Hayd, ficha padrão T20 e AppV2 na v14), no Token HUD e no cabeçalho do T20 - HUD de Ações (t20-acoes-hud, layouts compacto e largo)",
-        "Troca token na cena + protótipo, com opções por preset para trocar também retrato (avatar), escala/tamanho e Anel Dinâmico",
-        "Triggers automáticos por Efeito Ativo/Condição e Item Equipado/Desequipado com combinação Todas (E) / Qualquer uma (OU), negação, prioridade e reversão automática",
+        "Troca token na cena + protótipo, com opções por preset para trocar retrato (avatar), Dimensões (Espaços da Grade), escala visual e Anel Dinâmico — preservando sempre alterações manuais de tamanho/escala",
+        "Triggers automáticos por Efeito Ativo/Condição, Item Equipado e Vida/PV (% ou PV fixos, ideal para fases de boss inclusive em tokens não-vinculados) com seletor visual pesquisável, combinação E/OU, negação, prioridade e reversão automática",
         "Integração direta com Tokenizer 2 (openEditorStandalone preservando layerStack e ring) e Tokenizer clássico (Tokenizer.launch), além de FilePicker nativo"
       ],
       manual: [
-        "Configurar os presets de imagem e os nomes de efeitos/itens de trigger por personagem no gerenciador"
+        "Configurar os presets de imagem e os triggers por personagem ou ameaça no gerenciador"
       ],
       integrations: ["tormenta20", "t20-hayd-ui", "t20-acoes-hud", "tokenizer-2", "vtta-tokenizer"]
     },
