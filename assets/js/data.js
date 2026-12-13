@@ -260,6 +260,39 @@ window.T20_DATA = {
       integrations: ["tormenta20", "lib-wrapper"]
     },
     {
+      id: "tokens-dinamicos-t20",
+      title: "Tokens Dinâmicos (T20)",
+      shortTitle: "Tokens Dinâmicos",
+      version: "1.0.0",
+      status: "ativo",
+      category: "ui",
+      style: "t20",
+      compat: "Foundry v12 – v14",
+      eyebrow: "Troca Rápida · Triggers Automáticos · Tokenizer 1 & 2",
+      summary: "Adiciona botão 'Tokens' no cabeçalho da ficha (e no Token HUD) para trocar entre presets de token, retrato, escala e anel dinâmico, com triggers automáticos por Efeito Ativo e Item Equipado e suporte a Tokenizer e Tokenizer 2.",
+      manifest: "https://raw.githubusercontent.com/rpgascencion/tokens-dinamicos-t20/main/module.json",
+      github: "https://github.com/rpgascencion/tokens-dinamicos-t20",
+      stats: "Presets 1-clique · Triggers E/OU · Tokenizer 1 & 2",
+      kpis: [
+        { val: "1 clique", label: "Troca na Ficha/HUD", sub: "Popover rápido com miniaturas" },
+        { val: "2 tipos", label: "Triggers Automáticos", sub: "Efeito Ativo e Item Equipado" },
+        { val: "E / OU", label: "Combinação + Prio", sub: "Reverte sozinho ao desativar" },
+        { val: "Tk 1 & 2", label: "Integração Nativa", sub: "Preserva camadas e Anel Dinâmico" }
+      ],
+      showcaseIcons: [],
+      packs: [],
+      automated: [
+        "Botão rápido 'Tokens' no cabeçalho da ficha (compatível com Ficha Hayd, ficha padrão T20 e AppV2 na v14) e atalho no Token HUD",
+        "Troca token na cena + protótipo, com opções por preset para trocar também retrato (avatar), escala/tamanho e Anel Dinâmico",
+        "Triggers automáticos por Efeito Ativo/Condição e Item Equipado/Desequipado com combinação Todas (E) / Qualquer uma (OU), negação, prioridade e reversão automática",
+        "Integração direta com Tokenizer 2 (openEditorStandalone preservando layerStack e ring) e Tokenizer clássico (Tokenizer.launch), além de FilePicker nativo"
+      ],
+      manual: [
+        "Configurar os presets de imagem e os nomes de efeitos/itens de trigger por personagem no gerenciador"
+      ],
+      integrations: ["tormenta20", "t20-hayd-ui", "tokenizer-2", "vtta-tokenizer"]
+    },
+    {
       id: "t20-sidebar",
       title: "T20 Sidebar",
       shortTitle: "T20 Sidebar",
@@ -539,6 +572,7 @@ window.T20_DATA = {
     { nome: "28 Condições Extras (DB) + Aplicador no Chat", icon: "", tipo: "sistema", fonte: "Wiki Tormenta Collab / DB", modulo: "classes-extras-t20", detalhe: "Botão 'Aplicar Condição' no chat, contagem de rodadas, dano por turno com teste de resistência, 28 novas condições no HUD (v13 e v14) e enricher @STATUS[id]." },
     { nome: "25 Defeitos / Complicações de Idade", icon: "", tipo: "sistema", fonte: "Heróis de Arton (p. 291) + Gerais", modulo: "classes-extras-t20", detalhe: "19 complicações de idade + 6 defeitos gerais com efeitos automáticos de perícias, PV/PM, deslocamento, Carisma e efeitos de uso (Tosse, Paladar Infantil)." },
     { nome: "Passo de Dano no Crítico", icon: "", tipo: "sistema", fonte: "Regra de arma / homebrew", modulo: "passo-critico-t20", detalhe: "Wrapper global em CONFIG.Item.documentClass.prototype.rollDamage que aumenta o passo do dado antes da multiplicação de crítico." },
+    { nome: "Troca de Tokens & Triggers Automáticos", icon: "", tipo: "sistema", fonte: "Ferramenta QoL (T20)", modulo: "tokens-dinamicos-t20", detalhe: "Botão rápido no cabeçalho da ficha e no Token HUD para alternar presets (token, retrato, escala e anel dinâmico), com triggers por Efeito Ativo e Item Equipado e ponte nativa para Tokenizer 1 & 2." },
     { nome: "Energia Divina, Sanidade e Forja de Gudar", icon: "", tipo: "sistema", fonte: "As Relíquias do Apocalipse", modulo: "reliquias-do-apocalipse", detalhe: "Recursos automáticos na ficha e token, controle de ED em Técnicas ativas/passivas, aprimoramento +1 a +10 na aba Forja e crítico d100." }
   ],
 
@@ -555,6 +589,7 @@ window.T20_DATA = {
     { from: "reliquias-do-apocalipse", to: "t20-hayd-itens & t20-hayd-ui", mods: ["reliquias-do-apocalipse"], desc: "forja.mjs funciona tanto na aba nativa enhancements quanto na aba hayd-itens; reliquias.css sincroniza acentos no modo escuro .t20a-dm." },
     { from: "agrupador-t20", to: "t20-hayd-ui", mods: ["agrupador-t20"], desc: "Usa cascata CSS (--t20a-text-* → --t20dm-text-* → --color-text-dark-*) para contraste perfeito no tema escuro e no tema padrão." },
     { from: "origens-t20 & importador-fichas-t20", to: "suplementos-de-arton", mods: ["origens-t20", "importador-fichas-t20"], desc: "Buscam poderes de origem (Heróis/Atlas), poderes de classe, magias e equipamentos nos 7 compêndios do Suplementos de Arton." },
-    { from: "passo-critico-t20", to: "lib-wrapper", mods: ["passo-critico-t20"], desc: "Dependência obrigatória para envolver CONFIG.Item.documentClass.prototype.rollDamage com segurança na v13/v14." }
+    { from: "passo-critico-t20", to: "lib-wrapper", mods: ["passo-critico-t20"], desc: "Dependência obrigatória para envolver CONFIG.Item.documentClass.prototype.rollDamage com segurança na v13/v14." },
+    { from: "tokens-dinamicos-t20", to: "tokenizer-2, vtta-tokenizer & t20-hayd-ui", mods: ["tokens-dinamicos-t20"], desc: "Integra Tokenizer 2 (openEditorStandalone preservando layerStack e Dynamic Ring) e Tokenizer clássico (Tokenizer.launch) direto em cada preset, com botão no cabeçalho da Ficha Hayd e contraste adaptativo." }
   ]
 };
