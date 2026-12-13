@@ -263,7 +263,7 @@ window.T20_DATA = {
       id: "tokens-dinamicos-t20",
       title: "Tokens Dinâmicos (T20)",
       shortTitle: "Tokens Dinâmicos",
-      version: "1.0.0",
+      version: "1.0.1",
       status: "ativo",
       category: "ui",
       style: "t20",
